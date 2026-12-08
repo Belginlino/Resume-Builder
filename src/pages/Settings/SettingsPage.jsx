@@ -9,8 +9,8 @@ export const SettingsPage = () => {
   const { user, logout, updateUserProfile } = useAuth();
   const { addNotification, theme, setTheme } = useApp();
 
-  const [displayName, setDisplayName] = useState(user?.displayName || 'Alex Morgan');
-  const [defaultRole, setDefaultRole] = useState(() => localStorage.getItem('careerforge_default_role') || 'Senior Frontend Engineer');
+  const [displayName, setDisplayName] = useState(user?.displayName || '');
+  const [defaultRole, setDefaultRole] = useState(() => localStorage.getItem('careerforge_default_role') || 'Software Engineer');
   const [defaultTemplate, setDefaultTemplate] = useState(() => localStorage.getItem('careerforge_default_template') || 'template_01');
 
   const handleSaveSettings = async (e) => {

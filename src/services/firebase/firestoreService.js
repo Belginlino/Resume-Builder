@@ -53,6 +53,18 @@ const getLocalCollection = (colName) => {
   }
 };
 
+// Returns only what is actually cached locally (never the demo seed data).
+// Used for real accounts so a brand-new Firestore account does not inherit
+// Alex Morgan's demo resumes/analyses/jobs.
+const getLocalRawCollection = (colName) => {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + colName);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+};
+
 const setLocalCollection = (colName, data) => {
   try {
     localStorage.setItem(STORAGE_PREFIX + colName, JSON.stringify(data));
@@ -81,15 +93,10 @@ export const firestoreService = {
           const list = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           setLocalCollection('resumes', list);
           return list;
-        } else if (snapshot && snapshot.empty) {
-          // If Firestore is empty for this user, seed from local storage if available
-          const localList = getLocalCollection('resumes');
-          if (localList && localList.length > 0) {
-            localList.forEach(item => {
-              firestoreService.saveResume(userId, item).catch(() => {});
-            });
-            return localList;
-          }
+        }
+        if (snapshot && snapshot.empty) {
+          // Do NOT seed demo/local data into the user's cloud account.
+          return getLocalRawCollection('resumes');
         }
       } catch (err) {
         console.warn("Firestore getResumes fallback to local:", err.message);
@@ -208,6 +215,9 @@ export const firestoreService = {
           setLocalCollection('analyses', list);
           return list;
         }
+        if (snapshot && snapshot.empty) {
+          return getLocalRawCollection('analyses');
+        }
       } catch (err) {
         console.warn("Firestore getAnalyses fallback to local:", err.message);
       }
@@ -251,6 +261,9 @@ export const firestoreService = {
           const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
           setLocalCollection('jobs', list);
           return list;
+        }
+        if (snapshot && snapshot.empty) {
+          return getLocalRawCollection('jobs');
         }
       } catch (err) {
         console.warn("Firestore getJobs fallback to local:", err.message);

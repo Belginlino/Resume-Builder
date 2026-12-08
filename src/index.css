@@ -122,6 +122,12 @@ html.dark .a4-page [class*="dark:hover:bg-"] {
     box-shadow: none !important;
   }
 
+  #resume-builder-preview-box,
+  #resume-builder-preview-box * {
+    transform: none !important;
+    max-height: none !important;
+  }
+
   @page {
     size: A4;
     margin: 15mm 15mm 15mm 15mm;

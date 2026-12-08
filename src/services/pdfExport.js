@@ -340,4 +340,312 @@ export const exportResumeToJSON = (resume, filename = 'Resume.json') => {
   }
 };
 
+// ---------------------------------------------------------------------------
+// ATS-friendly text PDF
+// Unlike the visual export above (which rasterizes the preview into an image),
+// this renderer writes real, selectable text that applicant tracking systems
+// can parse. Layout is intentionally single-column and standard.
+// ---------------------------------------------------------------------------
+
+const PDF_ACCENTS = {
+  template_01: [17, 17, 17],
+  template_02: [30, 58, 138],
+  template_03: [2, 132, 199],
+  template_04: [21, 128, 61],
+  template_05: [180, 83, 9],
+  template_06: [55, 65, 81]
+};
+
+// jsPDF's built-in fonts cover WinAnsi (Latin-1). Replace common typographic
+// variants and reject text with characters we cannot render faithfully.
+const sanitizePdfText = (value) => String(value ?? '')
+  .replace(/\u00a0/g, ' ')
+  .replace(/[\u2010-\u2015]/g, '-')
+  .replace(/[\u2018\u2019]/g, "'")
+  .replace(/[\u201c\u201d]/g, '"')
+  .replace(/\u2022/g, '-')
+  .replace(/\u2026/g, '...')
+  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+
+export const isTextPdfSupported = (resume) => {
+  try {
+    const { rawText, ...rest } = resume || {};
+    return !/[^\u0000-\u00ff\u2010-\u2015\u2018-\u201d\u2022\u2026\u20ac]/.test(JSON.stringify(rest));
+  } catch (e) {
+    return false;
+  }
+};
+
+const cleanPdfFilename = (rawFilename) => {
+  let cleanName = (rawFilename || 'Resume.pdf').trim().replace(/\.pdf$/i, '');
+  cleanName = cleanName.replace(/[^a-zA-Z0-9_\-\s]/g, '').trim();
+  return `${cleanName || 'Resume'}.pdf`;
+};
+
+export const buildResumeTextPDF = (resume) => {
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+    compress: true
+  });
+
+  const PAGE_W = 210;
+  const PAGE_H = 297;
+  const MARGIN = 15;
+  const CONTENT_W = PAGE_W - MARGIN * 2;
+  const BOTTOM = PAGE_H - MARGIN;
+  const accent = PDF_ACCENTS[resume.templateId] || PDF_ACCENTS.template_01;
+  let y = MARGIN;
+
+  const ensure = (needed = 5) => {
+    if (y + needed > BOTTOM) {
+      doc.addPage();
+      y = MARGIN;
+    }
+  };
+
+  const setFont = (style = 'normal', size = 10, color = [17, 24, 39]) => {
+    doc.setFont('helvetica', style);
+    doc.setFontSize(size);
+    doc.setTextColor(color[0], color[1], color[2]);
+  };
+
+  const heading = (label) => {
+    ensure(11);
+    y += 2.5;
+    setFont('bold', 10.5, accent);
+    doc.text(label.toUpperCase(), MARGIN, y);
+    y += 1.5;
+    doc.setDrawColor(accent[0], accent[1], accent[2]);
+    doc.setLineWidth(0.3);
+    doc.line(MARGIN, y, PAGE_W - MARGIN, y);
+    y += 5;
+  };
+
+  const paragraph = (text, options = {}) => {
+    const {
+      size = 9.8,
+      style = 'normal',
+      color = [31, 41, 55],
+      lineHeight = 4.7,
+      indent = 0,
+      width = CONTENT_W
+    } = options;
+    const value = sanitizePdfText(text);
+    if (!value) return;
+    setFont(style, size, color);
+    const lines = doc.splitTextToSize(value, width - indent);
+    lines.forEach((line) => {
+      ensure(lineHeight);
+      doc.text(line, MARGIN + indent, y);
+      y += lineHeight;
+    });
+  };
+
+  const bullet = (text) => {
+    const value = sanitizePdfText(text);
+    if (!value) return;
+    setFont('normal', 9.5, [31, 41, 55]);
+    const lines = doc.splitTextToSize(value, CONTENT_W - 5);
+    lines.forEach((line, index) => {
+      ensure(4.6);
+      if (index === 0) doc.text('-', MARGIN, y);
+      doc.text(line, MARGIN + 5, y);
+      y += 4.6;
+    });
+  };
+
+  const entryHeader = (left, right = '') => {
+    ensure(6);
+    setFont('bold', 10.2, [17, 24, 39]);
+    const rightText = sanitizePdfText(right);
+    const rightWidth = rightText ? doc.getTextWidth(rightText) + 4 : 0;
+    const leftLines = doc.splitTextToSize(sanitizePdfText(left), CONTENT_W - rightWidth);
+    doc.text(leftLines[0] || '', MARGIN, y);
+    if (rightText) {
+      setFont('normal', 9, [75, 85, 99]);
+      doc.text(rightText, PAGE_W - MARGIN, y, { align: 'right' });
+    }
+    y += 4.9;
+    setFont('bold', 10.2, [17, 24, 39]);
+    for (let i = 1; i < leftLines.length; i += 1) {
+      ensure(4.9);
+      doc.text(leftLines[i], MARGIN, y);
+      y += 4.9;
+    }
+  };
+
+  const info = resume.personalInfo || {};
+
+  // Header
+  setFont('bold', 18, [17, 24, 39]);
+  doc.text(sanitizePdfText(info.fullName || 'YOUR NAME').toUpperCase(), PAGE_W / 2, y, { align: 'center' });
+  y += 6.5;
+
+  if (info.professionalTitle) {
+    ensure(5.5);
+    setFont('normal', 11, [55, 65, 81]);
+    doc.text(sanitizePdfText(info.professionalTitle), PAGE_W / 2, y, { align: 'center' });
+    y += 5;
+  }
+
+  const contacts = [info.email, info.phone, info.location, info.linkedin, info.github, info.portfolio]
+    .filter(Boolean)
+    .map(sanitizePdfText)
+    .join('  |  ');
+
+  if (contacts) {
+    setFont('normal', 9, [75, 85, 99]);
+    const contactLines = doc.splitTextToSize(contacts, CONTENT_W);
+    contactLines.forEach((line) => {
+      ensure(4.2);
+      doc.text(line, PAGE_W / 2, y, { align: 'center' });
+      y += 4.2;
+    });
+  }
+
+  y += 1;
+  doc.setDrawColor(accent[0], accent[1], accent[2]);
+  doc.setLineWidth(0.5);
+  doc.line(MARGIN, y, PAGE_W - MARGIN, y);
+  y += 6;
+
+  // Summary
+  if (resume.summary) {
+    heading('Professional Summary');
+    paragraph(resume.summary);
+  }
+
+  // Experience
+  const experience = resume.experience || [];
+  if (experience.length > 0) {
+    heading('Work Experience');
+    experience.forEach((exp) => {
+      const dates = [exp.startDate, exp.currentPosition ? 'Present' : exp.endDate].filter(Boolean).join(' - ');
+      const company = exp.company ? ` | ${exp.company}` : '';
+      entryHeader(`${exp.jobTitle || ''}${company}`, dates);
+      if (exp.location) paragraph(exp.location, { size: 9, color: [107, 114, 128], lineHeight: 4.4 });
+      if (exp.description) paragraph(exp.description, { size: 9.5 });
+      (exp.achievements || []).filter(Boolean).forEach(bullet);
+      y += 2.2;
+    });
+  }
+
+  // Skills
+  const skills = resume.skills;
+  const skillRows = [];
+  if (Array.isArray(skills)) {
+    if (skills.filter(Boolean).length > 0) skillRows.push({ label: 'Skills', items: skills.filter(Boolean) });
+  } else if (skills && typeof skills === 'object') {
+    const labels = {
+      programming: 'Languages',
+      frameworks: 'Frameworks & Libraries',
+      tools: 'Tools & Platforms',
+      cloud: 'Cloud & DevOps',
+      softSkills: 'Core Competencies'
+    };
+    Object.entries(skills).forEach(([key, value]) => {
+      const items = (Array.isArray(value) ? value : [value]).filter(Boolean);
+      if (items.length > 0) skillRows.push({ label: labels[key] || key, items });
+    });
+  }
+
+  if (skillRows.length > 0) {
+    heading('Skills & Competencies');
+    skillRows.forEach((row) => {
+      setFont('bold', 9.5, [17, 24, 39]);
+      const label = `${row.label}: `;
+      const labelWidth = doc.getTextWidth(label);
+      setFont('normal', 9.5, [31, 41, 55]);
+      const lines = doc.splitTextToSize(sanitizePdfText(row.items.join(', ')), CONTENT_W - labelWidth);
+      ensure(4.7);
+      doc.text(sanitizePdfText(label), MARGIN, y);
+      doc.text(lines[0] || '', MARGIN + labelWidth, y);
+      y += 4.7;
+      for (let i = 1; i < lines.length; i += 1) {
+        ensure(4.7);
+        doc.text(lines[i], MARGIN, y);
+        y += 4.7;
+      }
+    });
+  }
+
+  // Education
+  const education = resume.education || [];
+  if (education.length > 0) {
+    heading('Education');
+    education.forEach((edu) => {
+      const dates = [edu.startDate, edu.endDate].filter(Boolean).join(' - ');
+      const institution = edu.institution ? ` | ${edu.institution}` : '';
+      entryHeader(`${edu.degree || ''}${institution}`, dates);
+      const extras = [];
+      if (edu.gpa) extras.push(`GPA: ${edu.gpa}`);
+      if (edu.coursework) extras.push(`Coursework: ${edu.coursework}`);
+      if (edu.location) extras.push(edu.location);
+      if (extras.length > 0) paragraph(extras.join('  |  '), { size: 9, color: [75, 85, 99] });
+      y += 2;
+    });
+  }
+
+  // Projects
+  const projects = resume.projects || [];
+  if (projects.length > 0) {
+    heading('Key Projects');
+    projects.forEach((project) => {
+      entryHeader(project.name || 'Project');
+      const tech = Array.isArray(project.technologies)
+        ? project.technologies.join(', ')
+        : project.technologies;
+      if (tech) paragraph(tech, { size: 9, color: [75, 85, 99] });
+      if (project.description) paragraph(project.description, { size: 9.5 });
+      const links = [project.projectUrl, project.githubUrl].filter(Boolean).join('  |  ');
+      if (links) paragraph(links, { size: 9, color: [29, 78, 216] });
+      (project.achievements || []).filter(Boolean).forEach(bullet);
+      y += 2;
+    });
+  }
+
+  // Certifications
+  const certifications = resume.certifications || [];
+  if (certifications.length > 0) {
+    heading('Certifications');
+    certifications.forEach((cert) => {
+      const organization = cert.organization ? ` | ${cert.organization}` : '';
+      entryHeader(`${cert.name || ''}${organization}`, cert.date || '');
+      if (cert.credentialUrl) paragraph(cert.credentialUrl, { size: 8.5, color: [29, 78, 216] });
+      y += 1;
+    });
+  }
+
+  // Languages
+  const languages = resume.languages || [];
+  if (languages.length > 0) {
+    heading('Languages');
+    paragraph(languages
+      .filter(Boolean)
+      .map((lang) => `${lang.name}${lang.proficiency ? ` (${lang.proficiency})` : ''}`)
+      .join(', '));
+  }
+
+  // Footer page numbers
+  const totalPages = doc.getNumberOfPages();
+  for (let page = 1; page <= totalPages; page += 1) {
+    doc.setPage(page);
+    setFont('normal', 8, [156, 163, 175]);
+    doc.text(`${page} / ${totalPages}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
+  }
+
+  return doc;
+};
+
+// Returns false when the resume contains characters the built-in PDF fonts
+// cannot encode (e.g. Tamil/CJK), so the caller can fall back to visual export.
+export const exportResumeToTextPDF = (resume, rawFilename = 'Resume_ATS.pdf') => {
+  if (!resume || !isTextPdfSupported(resume)) return false;
+  const doc = buildResumeTextPDF(resume);
+  doc.save(cleanPdfFilename(rawFilename));
+  return true;
+};
+
 

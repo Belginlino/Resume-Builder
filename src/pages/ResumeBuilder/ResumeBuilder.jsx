@@ -1,12 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { aiService } from '../../services/aiService';
+import { analyzeResumeATS } from '../../services/ats/atsEngine';
 import { 
   exportResumeToPDF, 
+  exportResumeToTextPDF,
   printResume, 
-  exportResumeToPlainText, 
-  exportResumeToJSON 
+  exportResumeToPlainText 
 } from '../../services/pdfExport';
 import { ResumeRenderer } from '../../components/templates/ResumeTemplates';
 import { 
@@ -35,13 +36,14 @@ import {
   Award,
   Globe,
   Cloud,
-  Loader2
+  Loader2,
+  ShieldCheck
 } from 'lucide-react';
 import { demoTemplates, demoResumes } from '../../data/demoData';
 
 export const ResumeBuilder = () => {
   const { id } = useParams();
-  const { resumes, activeResume, saveResume, setActiveResume, addNotification, createNewResume } = useApp();
+  const { resumes, activeResume, saveResume, setActiveResume, addNotification } = useApp();
   const navigate = useNavigate();
 
   // Mobile View Tab state ('editor' | 'preview')
@@ -96,6 +98,10 @@ export const ResumeBuilder = () => {
   const isMountedRef = useRef(false);
   const autoSaveTimerRef = useRef(null);
 
+  // Live ATS score from the same engine the analyzer uses. rawText is ignored so
+  // edits to structured fields always affect the score.
+  const liveAts = useMemo(() => analyzeResumeATS({ ...resumeData, rawText: '' }), [resumeData]);
+
   // Track the ID of the resume that has been loaded into state
   const loadedIdRef = useRef(id || null);
 
@@ -140,7 +146,12 @@ export const ResumeBuilder = () => {
     autoSaveTimerRef.current = setTimeout(async () => {
       setLastSavedTime('Saving...');
       try {
-        await saveResume(resumeData, true);
+        const saved = await saveResume({ ...resumeData, atsScore: liveAts.atsScore }, true);
+        // Write the generated id back into form state so later auto-saves
+        // update the same record instead of creating duplicates.
+        if (saved?.id) {
+          setResumeData(prev => (prev.id === saved.id ? prev : { ...prev, id: saved.id }));
+        }
         setLastSavedTime(`Saved at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`);
       } catch (err) {
         setLastSavedTime(`Saved locally at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
@@ -152,7 +163,7 @@ export const ResumeBuilder = () => {
         clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [resumeData, saveResume]);
+  }, [resumeData, saveResume, liveAts.atsScore]);
 
   // Flush save on page navigation / unmount
   useEffect(() => {
@@ -199,6 +210,16 @@ export const ResumeBuilder = () => {
       addNotification('Failed to generate PDF. Opening print dialog.', 'error');
     } finally {
       setExportingPdf(false);
+    }
+  };
+
+  const handleDownloadATSPDF = () => {
+    const baseName = (resumeData.name || 'Resume').replace(/\.pdf$/i, '');
+    const success = exportResumeToTextPDF(resumeData, `${baseName}_ATS.pdf`);
+    if (success) {
+      addNotification('ATS text PDF downloaded (selectable, parser-friendly).', 'success');
+    } else {
+      addNotification('This resume has characters the text PDF cannot encode. Use Print or the visual PDF.', 'error');
     }
   };
 
@@ -461,7 +482,7 @@ export const ResumeBuilder = () => {
     setSaving(true);
     setLastSavedTime('Saving...');
     try {
-      const saved = await saveResume(resumeData, false);
+      const saved = await saveResume({ ...resumeData, atsScore: liveAts.atsScore }, false);
       if (saved) {
         setResumeData(saved);
       }
@@ -554,7 +575,7 @@ export const ResumeBuilder = () => {
     <div className="space-y-6 pb-20">
       
       {/* Top Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-xs">
+      <div className="no-print flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-xs">
         <div className="flex items-center gap-3">
           <FileText className="w-5 h-5 text-blue-600 shrink-0" />
           <div>
@@ -574,7 +595,7 @@ export const ResumeBuilder = () => {
                 <span>{lastSavedTime}</span>
               </span>
               <span>•</span>
-              <span className="text-emerald-600 font-semibold">{readinessScore}% ATS Ready</span>
+              <span className="text-emerald-600 font-semibold">{liveAts.atsScore}% ATS Score</span>
             </div>
           </div>
         </div>
@@ -613,12 +634,21 @@ export const ResumeBuilder = () => {
           <button
             onClick={handleDownloadPDF}
             disabled={exportingPdf}
+            title="Download visual PDF (exact preview styling)"
             className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 text-white hover:bg-neutral-800 flex items-center gap-1.5 shadow-xs disabled:opacity-60"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{exportingPdf ? 'Exporting...' : 'PDF'}</span>
           </button>
 
+          <button
+            onClick={handleDownloadATSPDF}
+            title="Download text-based PDF (selectable text, ATS parseable)"
+            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 flex items-center gap-1"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">ATS PDF</span>
+          </button>
 
           <button
             onClick={() => exportResumeToPlainText(resumeData, `${(resumeData.name || 'Resume').replace(/\.[^/.]+$/, '')}_ATS.txt`)}
@@ -640,7 +670,7 @@ export const ResumeBuilder = () => {
       </div>
 
       {/* Mobile Tab Switcher */}
-      <div className="flex md:hidden border-b border-neutral-200 dark:border-neutral-800">
+      <div className="no-print flex md:hidden border-b border-neutral-200 dark:border-neutral-800">
         <button
           onClick={() => setMobileTab('editor')}
           className={`flex-1 py-2.5 text-xs font-semibold text-center border-b-2 ${mobileTab === 'editor' ? 'border-neutral-900 text-neutral-900' : 'border-transparent text-neutral-400'}`}
@@ -661,13 +691,13 @@ export const ResumeBuilder = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* LEFT COLUMN: Collapsible Section Forms */}
-        <div className={`lg:col-span-6 space-y-4 ${mobileTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+        <div className={`no-print lg:col-span-6 space-y-4 ${mobileTab === 'preview' ? 'hidden md:block' : 'block'}`}>
           
           {/* Readiness Health Checklist Bar */}
           <div className="p-3.5 rounded-xl bg-neutral-900 text-white text-xs space-y-2">
             <div className="flex justify-between items-center font-semibold">
-              <span>Resume ATS Readiness</span>
-              <span className="font-mono text-emerald-400">{readinessScore}% Ready</span>
+              <span>Resume Completeness</span>
+              <span className="font-mono text-emerald-400">{readinessScore}% Complete</span>
             </div>
             <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
               <div className="bg-emerald-400 h-full transition-all duration-300" style={{ width: `${readinessScore}%` }}></div>
@@ -1337,9 +1367,9 @@ export const ResumeBuilder = () => {
         </div>
 
         {/* RIGHT COLUMN: Live A4 Resume Preview */}
-        <div className={`lg:col-span-6 sticky top-20 ${mobileTab === 'editor' ? 'hidden md:block' : 'block'}`}>
-          <div className="p-3 bg-neutral-200 dark:bg-neutral-800/70 rounded-xl overflow-auto max-h-[84vh] flex justify-center shadow-inner">
-            <div id="resume-builder-preview-box" className="transform scale-[0.85] origin-top">
+        <div className={`lg:col-span-6 sticky top-20 print:static ${mobileTab === 'editor' ? 'hidden md:block' : 'block'}`}>
+          <div className="p-3 bg-neutral-200 dark:bg-neutral-800/70 rounded-xl overflow-auto max-h-[84vh] flex justify-center shadow-inner print:p-0 print:bg-white print:shadow-none print:max-h-none print:overflow-visible">
+            <div id="resume-builder-preview-box" className="transform scale-[0.85] origin-top print:transform-none">
               <ResumeRenderer resume={resumeData} templateId={resumeData.templateId || 'template_01'} />
             </div>
           </div>

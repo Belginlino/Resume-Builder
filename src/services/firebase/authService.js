@@ -96,5 +96,13 @@ export const authService = {
     } catch (e) {
       return null;
     }
+  },
+
+  // Update the signed-in user's profile (display name / photo)
+  updateUserProfile: async (updates) => {
+    if (isFirebaseConfigured && auth?.currentUser) {
+      await updateProfile(auth.currentUser, updates);
+    }
+    return updates;
   }
 };

@@ -27,7 +27,7 @@ export const AppLayout = () => {
   }
 
   return (
-    <div className="h-screen w-full flex overflow-hidden bg-[#F8F8F6] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans">
+    <div className="h-screen w-full flex overflow-hidden bg-[#F8F8F6] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans print:h-auto print:overflow-visible">
       {/* Sidebar */}
       <Sidebar
         collapsed={sidebarCollapsed}
@@ -37,12 +37,12 @@ export const AppLayout = () => {
       />
 
       {/* Main Workspace Container */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden print:overflow-visible">
         <Header onToggleMobileSidebar={() => setMobileSidebarOpen(true)} />
         
         {/* Main Content Viewport */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-8">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 print:overflow-visible print:p-0">
+          <div className="max-w-7xl mx-auto space-y-6 print:max-w-none print:space-y-0">
             <Outlet />
           </div>
         </main>

@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { Search, FileText, Scan, Layers, Settings, ArrowRight, X, Cpu } from 'lucide-react';
 
 export const CommandPalette = () => {
-  const { isCommandPaletteOpen, setIsCommandPaletteOpen, resumes, jobs } = useApp();
+  const { isCommandPaletteOpen, setIsCommandPaletteOpen, resumes } = useApp();
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
@@ -110,7 +110,7 @@ export const CommandPalette = () => {
                     <span className="text-xs text-neutral-400">({res.targetRole || 'General'})</span>
                   </div>
                   <span className="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono">
-                    ATS {res.atsScore || 82}
+                    ATS {res.atsScore ?? '—'}
                   </span>
                 </button>
               ))}

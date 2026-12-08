@@ -19,6 +19,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { exportResumeToPDF } from '../../services/pdfExport';
+import { formatDate } from '../../utils/date';
 
 export const Dashboard = () => {
   const { user } = useAuth();
@@ -31,6 +32,8 @@ export const Dashboard = () => {
   };
 
   const userName = user?.displayName || user?.email?.split('@')[0] || 'Alex';
+  const currentHour = new Date().getHours();
+  const greeting = currentHour < 12 ? 'Good morning' : currentHour < 18 ? 'Good afternoon' : 'Good evening';
   const latestAnalysis = analyses[0] || null;
   const latestJob = jobs[0] || null;
 
@@ -41,7 +44,7 @@ export const Dashboard = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
-            Good morning, {userName}
+            {greeting}, {userName}
           </h1>
           <p className="text-xs text-neutral-500 mt-1">Your career workspace and ATS resume health at a glance.</p>
         </div>
@@ -126,12 +129,12 @@ export const Dashboard = () => {
           <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">ATS Resume Score</p>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">
-              {latestAnalysis ? latestAnalysis.atsScore : 84}
+              {latestAnalysis ? latestAnalysis.atsScore : '—'}
             </span>
-            <span className="text-xs text-neutral-400">/ 100</span>
+            {latestAnalysis && <span className="text-xs text-neutral-400">/ 100</span>}
           </div>
-          <span className="inline-block mt-2 text-[10px] font-medium text-emerald-700 bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded">
-            Strong Compatibility
+          <span className={`inline-block mt-2 text-[10px] font-medium px-2 py-0.5 rounded ${latestAnalysis ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-300' : 'text-neutral-500 bg-neutral-100 dark:bg-neutral-800'}`}>
+            {latestAnalysis?.compatibilityLabel || 'Not analyzed yet'}
           </span>
         </div>
 
@@ -139,11 +142,11 @@ export const Dashboard = () => {
           <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Target Job Match</p>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">
-              {latestJob ? `${latestJob.matchScore}%` : '87%'}
+              {latestJob ? `${latestJob.matchScore}%` : '—'}
             </span>
           </div>
-          <span className="inline-block mt-2 text-[10px] font-medium text-blue-700 bg-blue-50 dark:bg-blue-950 dark:text-blue-300 px-2 py-0.5 rounded">
-            Senior Frontend Engineer
+          <span className={`inline-block mt-2 text-[10px] font-medium px-2 py-0.5 rounded ${latestJob ? 'text-blue-700 bg-blue-50 dark:bg-blue-950 dark:text-blue-300' : 'text-neutral-500 bg-neutral-100 dark:bg-neutral-800'}`}>
+            {latestJob?.jobTitle || latestJob?.title || 'No match yet'}
           </span>
         </div>
 
@@ -160,12 +163,12 @@ export const Dashboard = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
-          <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Applications Optimized</p>
+          <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Job Matches Run</p>
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">12</span>
+            <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">{jobs.length}</span>
           </div>
-          <span className="inline-block mt-2 text-[10px] font-medium text-emerald-600">
-            +3 this week
+          <span className="inline-block mt-2 text-[10px] font-medium text-neutral-500">
+            Target roles compared
           </span>
         </div>
       </div>
@@ -192,23 +195,23 @@ export const Dashboard = () => {
                 className="text-neutral-900 dark:text-white stroke-current transition-all duration-1000 ease-out"
                 strokeWidth="10"
                 strokeDasharray={2 * Math.PI * 42}
-                strokeDashoffset={2 * Math.PI * 42 * (1 - (latestAnalysis?.atsScore || 84) / 100)}
+                strokeDashoffset={2 * Math.PI * 42 * (1 - (latestAnalysis?.atsScore ?? 0) / 100)}
                 strokeLinecap="round"
                 fill="transparent"
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">
-                {latestAnalysis?.atsScore || 84}
+                {latestAnalysis?.atsScore ?? 0}
               </span>
               <span className="text-[10px] text-neutral-400 font-mono">/ 100</span>
             </div>
           </div>
           <p className="mt-3 text-sm font-bold text-neutral-900 dark:text-white">
-            {latestAnalysis?.compatibilityLabel || 'Strong ATS Compatibility'}
+            {latestAnalysis?.compatibilityLabel || 'No analysis yet'}
           </p>
           <p className="text-xs text-neutral-500 mt-1 max-w-xs">
-            Standard single column format with clear headings.
+            {latestAnalysis ? 'Standard single column format with clear headings.' : 'Run a resume scan to see your health breakdown.'}
           </p>
         </div>
 
@@ -219,11 +222,11 @@ export const Dashboard = () => {
           </p>
 
           {[
-            { label: 'ATS Compatibility', score: latestAnalysis?.scores?.atsCompatibility || 92 },
-            { label: 'Content Quality', score: latestAnalysis?.scores?.contentQuality || 85 },
-            { label: 'Keyword Coverage', score: latestAnalysis?.scores?.keywordMatch || 78 },
-            { label: 'Formatting Hierarchy', score: latestAnalysis?.scores?.formatting || 94 },
-            { label: 'Skills Coverage', score: latestAnalysis?.scores?.skillsCoverage || 81 },
+            { label: 'ATS Compatibility', score: latestAnalysis?.scores?.atsCompatibility ?? 0 },
+            { label: 'Content Quality', score: latestAnalysis?.scores?.contentQuality ?? 0 },
+            { label: 'Keyword Coverage', score: latestAnalysis?.scores?.keywordMatch ?? 0 },
+            { label: 'Formatting Hierarchy', score: latestAnalysis?.scores?.formatting ?? 0 },
+            { label: 'Skills Coverage', score: latestAnalysis?.scores?.skillsCoverage ?? 0 },
           ].map((item, idx) => (
             <div key={idx} className="space-y-1">
               <div className="flex justify-between text-xs font-medium text-neutral-700 dark:text-neutral-300">
@@ -294,11 +297,11 @@ export const Dashboard = () => {
                     </td>
                     <td className="p-3.5">
                       <span className="px-2 py-0.5 rounded font-mono text-[11px] bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-semibold">
-                        {res.atsScore || 84}
+                        {res.atsScore ?? '—'}
                       </span>
                     </td>
                     <td className="p-3.5 text-neutral-400 font-mono text-[11px]">
-                      {new Date(res.updatedAt).toLocaleDateString()}
+                      {formatDate(res.updatedAt)}
                     </td>
                     <td className="p-3.5 text-right pr-4 space-x-2">
                       <button

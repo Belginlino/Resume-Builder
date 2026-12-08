@@ -19,9 +19,10 @@ import {
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { demoResumes } from '../../data/demoData';
+import { formatDate } from '../../utils/date';
 
 export const ResumeAnalyzer = () => {
-  const { runATSAnalysis, activeAnalysis, saveResume, setActiveResume, addNotification } = useApp();
+  const { runATSAnalysis, activeAnalysis, activeResume, saveResume, setActiveResume, addNotification } = useApp();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -30,6 +31,7 @@ export const ResumeAnalyzer = () => {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [jobDescriptionInput, setJobDescriptionInput] = useState('');
   const [currentAnalysis, setCurrentAnalysis] = useState(activeAnalysis);
+  const [scannedResume, setScannedResume] = useState(null);
   const [activeTab, setActiveTab] = useState(searchParams.get('tab') === 'keywords' ? 'keywords' : 'overview');
   const [keywordFilter, setKeywordFilter] = useState('all'); // 'all' | 'found' | 'missing'
 
@@ -97,6 +99,7 @@ export const ResumeAnalyzer = () => {
       });
 
       setActiveResume(saved);
+      setScannedResume(saved);
       setCurrentAnalysis(analysisResult);
       setUploadProgress(100);
     } catch (err) {
@@ -114,6 +117,7 @@ export const ResumeAnalyzer = () => {
       const sample = JSON.parse(JSON.stringify(demoResumes[0]));
       const analysisResult = await runATSAnalysis(sample, jobDescriptionInput);
       setCurrentAnalysis(analysisResult);
+      setScannedResume(sample);
       setUploadProgress(100);
       addNotification('Sample ATS Analysis completed', 'success');
     } catch (err) {
@@ -132,7 +136,7 @@ export const ResumeAnalyzer = () => {
     setAnalyzing(true);
     setUploadProgress(40);
     try {
-      const targetResume = demoResumes[0];
+      const targetResume = scannedResume || activeResume || demoResumes[0];
       const analysisResult = await runATSAnalysis(targetResume, jobDescriptionInput);
       setCurrentAnalysis(analysisResult);
       setUploadProgress(100);
@@ -253,7 +257,7 @@ export const ResumeAnalyzer = () => {
                 <span className="text-xs font-mono font-medium text-neutral-500">{analysis.resumeName || 'Software_Developer_Resume.pdf'}</span>
               </div>
               <h2 className="text-xl font-bold text-neutral-900 dark:text-white">Resume Analysis Report</h2>
-              <p className="text-xs text-neutral-500">Evaluated on {new Date(analysis.createdAt || Date.now()).toLocaleDateString()}</p>
+              <p className="text-xs text-neutral-500">Evaluated on {formatDate(analysis.createdAt || Date.now())}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">

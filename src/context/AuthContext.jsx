@@ -86,6 +86,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateUserProfile = async (updates) => {
+    await authService.updateUserProfile(updates);
     setUser(prev => {
       const updated = { ...(prev || {}), ...updates };
       if (updated.isDemo || !isFirebaseConfigured) {

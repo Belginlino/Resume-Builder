@@ -246,12 +246,33 @@ export const AppProvider = ({ children }) => {
     setNotifications([]);
   }, []);
 
-  const createNewResume = useCallback((templateId = 'template_01') => {
+  const createNewResume = useCallback((templateId) => {
+    // Respect the user's default role/template preferences from Settings.
+    let resolvedTemplate = templateId || 'template_01';
+    let resolvedRole = 'Software Engineer';
+    try {
+      resolvedTemplate = templateId || localStorage.getItem('careerforge_default_template') || 'template_01';
+      resolvedRole = localStorage.getItem('careerforge_default_role') || resolvedRole;
+    } catch (e) {}
+
+    const now = new Date().toISOString();
     const newBlank = {
+      id: 'resume_' + Date.now(),
       name: 'Untitled_Resume.pdf',
-      targetRole: 'Software Engineer',
-      templateId,
-      personalInfo: { fullName: user?.displayName || 'Alex Morgan', professionalTitle: 'Software Engineer', email: user?.email || 'alex.morgan@example.com', phone: '', location: '', linkedin: '', github: '', portfolio: '' },
+      targetRole: resolvedRole,
+      templateId: resolvedTemplate,
+      createdAt: now,
+      updatedAt: now,
+      personalInfo: {
+        fullName: user?.displayName || '',
+        professionalTitle: resolvedRole,
+        email: user?.email || '',
+        phone: '',
+        location: '',
+        linkedin: '',
+        github: '',
+        portfolio: ''
+      },
       summary: '',
       experience: [],
       education: [],
@@ -260,9 +281,11 @@ export const AppProvider = ({ children }) => {
       certifications: [],
       languages: []
     };
-    setActiveResumeState(null);
+    // Make the blank resume the active draft so the builder loads it instead of
+    // falling back to the first saved resume.
+    setActiveResume(newBlank);
     return newBlank;
-  }, [user]);
+  }, [user, setActiveResume]);
 
   return (
     <AppContext.Provider value={{
