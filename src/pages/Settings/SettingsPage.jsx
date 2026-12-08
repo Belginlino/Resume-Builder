@@ -193,7 +193,7 @@ export const SettingsPage = () => {
                 <span>AI Writing Provider</span>
               </h2>
               <p className="text-xs text-neutral-500 mt-1">
-                Power the summary and bullet generators with your own AI key. Without a key, CareerForge uses truthful offline templates.
+                Power the summary and bullet generators with your own AI key. Without a key, resumebuild uses truthful offline templates.
               </p>
             </div>
             <span className={`self-start text-[10px] font-semibold px-2 py-1 rounded-full ${aiLive ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300'}`}>

@@ -1,5 +1,5 @@
 /**
- * CareerForge Cover Letter Engine (offline)
+ * resumebuild Cover Letter Engine (offline)
  * Builds a truthful, role-tailored letter using only facts that already exist in
  * the resume and the job match result. Nothing here invents employers, degrees,
  * or numeric metrics — missing facts become clear bracketed placeholders.

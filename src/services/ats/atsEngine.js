@@ -1,5 +1,5 @@
 /**
- * CareerForge Explainable ATS Scoring Engine
+ * resumebuild Explainable ATS Scoring Engine
  * Analyzes resume data and provides multi-dimensional ATS evaluation scores,
  * severity-classified issues, recommended fixes, and keyword distribution.
  *

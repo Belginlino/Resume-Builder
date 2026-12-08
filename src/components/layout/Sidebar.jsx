@@ -65,11 +65,11 @@ export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
           <div className="h-16 px-4 flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center font-bold text-sm tracking-tight shrink-0 shadow-xs">
-                CF
+                RB
               </div>
               {(!collapsed || mobileOpen) && (
                 <div className="flex flex-col">
-                  <span className="font-semibold text-neutral-900 dark:text-white text-sm tracking-tight">CareerForge</span>
+                  <span className="font-semibold text-neutral-900 dark:text-white text-sm tracking-tight">resumebuild</span>
                   <span className="text-[10px] text-neutral-400 font-mono tracking-wider uppercase">ATS Intelligence</span>
                 </div>
               )}

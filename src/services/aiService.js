@@ -1,5 +1,5 @@
 /**
- * CareerForge Modular AI Service Layer
+ * resumebuild Modular AI Service Layer
  * Uses a configured live provider (OpenAI / Gemini / OpenAI-compatible) when an
  * API key is available, and falls back to deterministic offline templates.
  *

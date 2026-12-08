@@ -20,9 +20,9 @@ export const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-              CF
+              RB
             </div>
-            <span className="font-semibold text-neutral-900 text-base tracking-tight">CareerForge</span>
+            <span className="font-semibold text-neutral-900 text-base tracking-tight">resumebuild</span>
           </div>
 
           <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-600">
@@ -94,7 +94,7 @@ export const LandingPage = () => {
               <div className="w-3 h-3 rounded-full bg-rose-400"></div>
               <div className="w-3 h-3 rounded-full bg-amber-400"></div>
               <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
-              <span className="ml-2 text-xs font-mono text-neutral-400">careerforge.app/analyzer/report</span>
+              <span className="ml-2 text-xs font-mono text-neutral-400">resumebuild.app/analyzer/report</span>
             </div>
             <div className="flex items-center gap-2 text-xs font-medium text-neutral-500">
               <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[11px]">ATS Score: 84/100</span>
@@ -178,10 +178,10 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 4. Why CareerForge */}
+      {/* 4. Why resumebuild */}
       <section id="analyzer" className="py-20 max-w-7xl mx-auto px-6 space-y-12">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">Why CareerForge?</h2>
+          <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">Why resumebuild?</h2>
           <p className="text-neutral-600 text-sm mt-2">
             Designed by product engineers and recruiters to eliminate automated rejection loops.
           </p>
@@ -278,8 +278,8 @@ export const LandingPage = () => {
       <footer className="py-8 bg-neutral-950 border-t border-neutral-800 text-neutral-500 text-xs px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-white">CareerForge</span>
-            <span>© {new Date().getFullYear()} CareerForge Inc. All rights reserved.</span>
+            <span className="font-semibold text-white">resumebuild</span>
+            <span>© {new Date().getFullYear()} resumebuild Inc. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6">
             <a href="#privacy" className="hover:text-neutral-300">Privacy Policy</a>

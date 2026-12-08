@@ -18,7 +18,7 @@ export const ForgotPassword = () => {
     <div className="min-h-screen bg-[#F8F8F6] flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <div className="w-10 h-10 rounded-xl bg-neutral-900 text-white flex items-center justify-center font-bold text-base mx-auto mb-3 shadow-xs">
-          CF
+          RB
         </div>
         <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Reset your password</h2>
         <p className="mt-1.5 text-xs text-neutral-500">We'll send password reset instructions to your email.</p>

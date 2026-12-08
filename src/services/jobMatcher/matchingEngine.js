@@ -1,5 +1,5 @@
 /**
- * CareerForge Job Matching Engine
+ * resumebuild Job Matching Engine
  * Compares candidate resume profiles against targeted job descriptions using
  * weighted scoring metrics. Uses the shared keyword engine so required vs
  * preferred skills are scored consistently with the ATS analyzer.

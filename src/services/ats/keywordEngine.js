@@ -1,5 +1,5 @@
 /**
- * CareerForge Keyword Engine
+ * resumebuild Keyword Engine
  * Shared skill/keyword extraction used by both the ATS analyzer and the job
  * matcher so both tools report consistent numbers.
  *

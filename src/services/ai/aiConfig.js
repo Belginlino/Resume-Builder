@@ -1,7 +1,7 @@
 /**
  * AI provider configuration.
  * Stored in localStorage because this app runs fully client-side. The key is
- * only ever sent to the provider you choose — never to CareerForge servers.
+ * only ever sent to the provider you choose — never to resumebuild servers.
  */
 
 export const AI_PROVIDERS = {
