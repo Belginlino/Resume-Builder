@@ -272,6 +272,41 @@ export const firestoreService = {
     return getLocalCollection('jobs');
   },
 
+  updateJob: async (userId, jobId, patch = {}) => {
+    const now = new Date().toISOString();
+    const cleanPatch = sanitizeForFirestore({ ...patch, updatedAt: now });
+
+    if (shouldCallRemoteFirestore(userId)) {
+      try {
+        await withTimeout(updateDoc(doc(db, `users/${userId}/jobs/${jobId}`), cleanPatch));
+      } catch (err) {
+        console.warn("Firestore updateJob fallback to local:", err.message);
+      }
+    }
+
+    const list = getLocalCollection('jobs');
+    const idx = list.findIndex(job => job.id === jobId);
+    if (idx === -1) return null;
+
+    const updated = { ...list[idx], ...cleanPatch };
+    list[idx] = updated;
+    setLocalCollection('jobs', list);
+    return updated;
+  },
+
+  deleteJob: async (userId, jobId) => {
+    if (shouldCallRemoteFirestore(userId)) {
+      try {
+        await withTimeout(deleteDoc(doc(db, `users/${userId}/jobs/${jobId}`)));
+      } catch (err) {
+        console.warn("Firestore deleteJob fallback to local:", err.message);
+      }
+    }
+    const list = getLocalCollection('jobs').filter(job => job.id !== jobId);
+    setLocalCollection('jobs', list);
+    return true;
+  },
+
   // Clear all local data
   clearLocalData: () => {
     localStorage.removeItem(STORAGE_PREFIX + 'resumes');

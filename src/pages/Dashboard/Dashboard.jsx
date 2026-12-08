@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { exportResumeToPDF } from '../../services/pdfExport';
 import { formatDate } from '../../utils/date';
+import { APPLICATION_STATUSES, normalizeStatus } from '../../services/applications/statuses';
 
 export const Dashboard = () => {
   const { user } = useAuth();
@@ -36,6 +37,10 @@ export const Dashboard = () => {
   const greeting = currentHour < 12 ? 'Good morning' : currentHour < 18 ? 'Good afternoon' : 'Good evening';
   const latestAnalysis = analyses[0] || null;
   const latestJob = jobs[0] || null;
+  const pipeline = APPLICATION_STATUSES.map((status) => ({
+    ...status,
+    count: jobs.filter((job) => normalizeStatus(job.status) === status.id).length
+  }));
 
   return (
     <div className="space-y-8 pb-12">
@@ -173,7 +178,43 @@ export const Dashboard = () => {
         </div>
       </div>
 
-      {/* 4. Resume Health Widget */}
+      {/* 4. Application Pipeline */}
+      <div className="p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="font-semibold text-sm text-neutral-900 dark:text-white">Application Pipeline</h2>
+            <p className="text-xs text-neutral-500">
+              {jobs.length === 0 ? 'Match a job to start tracking applications.' : `${jobs.length} tracked role${jobs.length === 1 ? '' : 's'} across your pipeline.`}
+            </p>
+          </div>
+          <button
+            onClick={() => navigate('/applications')}
+            className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+          >
+            <span>Open tracker</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+          {pipeline.map((status) => (
+            <div
+              key={status.id}
+              className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800"
+              title={status.hint}
+            >
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
+                {status.label}
+              </span>
+              <span className="block mt-1 text-xl font-bold font-mono text-neutral-900 dark:text-white">
+                {status.count}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 5. Resume Health Widget */}
       <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
         
         {/* Circular Gauge Score */}
@@ -244,7 +285,7 @@ export const Dashboard = () => {
         </div>
       </div>
 
-      {/* 5. Recent Resumes Table */}
+      {/* 6. Recent Resumes Table */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xs overflow-hidden">
         <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
           <div>

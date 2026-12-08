@@ -12,25 +12,32 @@ import {
   RefreshCw,
   Edit3,
   Copy,
-  Check
+  Check,
+  Download
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { demoJobs, demoResumes } from '../../data/demoData';
 import { bucketForSkill } from '../../services/ats/keywordEngine';
+import { calculateJobMatch } from '../../services/jobMatcher/matchingEngine';
+import { aiService } from '../../services/aiService';
+import { COVER_LETTER_TONES } from '../../services/coverLetter/letterEngine';
 
 export const JobMatcher = () => {
-  const { resumes, activeResume, saveResume, runJobMatch, activeJob, addNotification } = useApp();
+  const { resumes, activeResume, saveResume, runJobMatch, updateJob, jobs, activeJob, addNotification } = useApp();
   const navigate = useNavigate();
 
   const [selectedResumeId, setSelectedResumeId] = useState(activeResume?.id || resumes[0]?.id || demoResumes[0]?.id || '');
-  const [jobTitle, setJobTitle] = useState(demoJobs[0]?.title || '');
-  const [companyName, setCompanyName] = useState(demoJobs[0]?.company || '');
-  const [jobDescriptionText, setJobDescriptionText] = useState(demoJobs[0]?.description || '');
+  const initialJob = activeJob || demoJobs[0];
+  const [jobTitle, setJobTitle] = useState(initialJob?.jobTitle || initialJob?.title || '');
+  const [companyName, setCompanyName] = useState(initialJob?.company || '');
+  const [jobDescriptionText, setJobDescriptionText] = useState(initialJob?.description || '');
   const [matching, setMatching] = useState(false);
-  const [matchResult, setMatchResult] = useState(activeJob || demoJobs[0]);
+  const [matchResult, setMatchResult] = useState(initialJob);
   const [tailoredText, setTailoredText] = useState('');
   const [generatingTailored, setGeneratingTailored] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [letterTone, setLetterTone] = useState('professional');
+  const [letterMeta, setLetterMeta] = useState(null);
 
   const handleMatchSubmit = async (e) => {
     e.preventDefault();
@@ -100,8 +107,16 @@ export const JobMatcher = () => {
 
       // Re-run job match calculation to update UI state in real-time
       if (jobDescriptionText.trim()) {
-        const newResult = await runJobMatch(updatedResume, jobDescriptionText, companyName || 'Target Company');
-        setMatchResult(newResult);
+        const isTracked = jobData?.id && jobs.some(job => job.id === jobData.id);
+        if (isTracked) {
+          // Keep the existing tracker entry instead of creating a duplicate.
+          const rescored = calculateJobMatch(updatedResume, jobDescriptionText, companyName || 'Target Company');
+          const updated = await updateJob(jobData.id, rescored);
+          setMatchResult(updated || { ...jobData, ...rescored });
+        } else {
+          const newResult = await runJobMatch(updatedResume, jobDescriptionText, companyName || 'Target Company');
+          setMatchResult(newResult);
+        }
       }
 
       addNotification(`Added ${skillsToAdd.length} skill${skillsToAdd.length === 1 ? '' : 's'} to resume and updated match score!`, 'success');
@@ -110,22 +125,49 @@ export const JobMatcher = () => {
     }
   };
 
-  // Generate tailored cover letter / application pitch
+  // Generate a truthful, role-tailored cover letter
   const handleGenerateTailoredPitch = async () => {
     setGeneratingTailored(true);
     try {
       const targetResume = resumes.find(r => r.id === selectedResumeId) || activeResume || demoResumes[0];
-      const title = jobTitle || 'Target Role';
-      const company = companyName || 'Target Company';
-      
-      await new Promise(r => setTimeout(r, 800));
-      const pitch = `Dear Hiring Team at ${company},\n\nI am writing to express my enthusiastic interest in the ${title} position. With a strong track record of engineering high-impact web applications, optimizing performance, and working with modern full-stack architectures (${(jobData?.matchingSkills?.length ? jobData.matchingSkills : ['your core stack']).slice(0, 4).join(', ')}), I am confident in my ability to immediately contribute to your team's engineering goals.\n\nIn my previous roles, I have spearheaded design system refactoring, reduced bundle latency by over 40%, and collaborated in agile cross-functional teams to deliver scalable customer-facing platforms. I look forward to discussing how my experience aligns with ${company}'s roadmap.\n\nSincerely,\n${targetResume.personalInfo?.fullName || 'Candidate'}`;
-      
-      setTailoredText(pitch);
-      addNotification('Generated tailored application letter!', 'success');
+      const jobContext = {
+        ...(jobData || {}),
+        jobTitle: jobTitle || jobData?.jobTitle || jobData?.title || 'Target Role',
+        company: companyName || jobData?.company || 'Target Company',
+        description: jobDescriptionText || jobData?.description || ''
+      };
+
+      const result = await aiService.generateCoverLetter({
+        resume: targetResume,
+        job: jobContext,
+        tone: letterTone
+      });
+
+      setTailoredText(result.text);
+      setLetterMeta(result);
+      addNotification(result.tip || 'Generated tailored application letter', 'success');
+      if (result.warning) addNotification(result.warning, 'info');
+    } catch (err) {
+      addNotification(`Could not generate the letter: ${err.message}`, 'error');
     } finally {
       setGeneratingTailored(false);
     }
+  };
+
+  const handleDownloadLetter = () => {
+    if (!tailoredText) return;
+    const slug = (value) => String(value || '').replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '');
+    const fileName = `Cover_Letter_${slug(companyName || 'Company')}_${slug(jobTitle || 'Role')}.txt`;
+    const blob = new Blob([tailoredText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    addNotification('Cover letter downloaded as a text file', 'info');
   };
 
   return (
@@ -354,41 +396,78 @@ export const JobMatcher = () => {
 
           </div>
 
-          {/* Tailored Cover Letter / Pitch Generator */}
+          {/* Tailored Cover Letter Generator */}
           <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500" />
-                  <span>AI Application Letter & Pitch Generator</span>
+                  <span>Application Letter Generator</span>
                 </h3>
-                <p className="text-xs text-neutral-500">Generate a concise, professional application letter tailored to this role.</p>
+                <p className="text-xs text-neutral-500">
+                  Builds a letter from your real resume facts and this job match. Nothing is invented.
+                </p>
               </div>
-              <button
-                onClick={handleGenerateTailoredPitch}
-                disabled={generatingTailored}
-                className="px-3.5 py-2 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold hover:bg-neutral-800 flex items-center gap-1.5 self-start shadow-xs"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>{generatingTailored ? 'Generating...' : 'Generate Tailored Letter'}</span>
-              </button>
+              <div className="flex items-center gap-2 self-start">
+                <select
+                  value={letterTone}
+                  onChange={(e) => setLetterTone(e.target.value)}
+                  className="px-2.5 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                  aria-label="Letter tone"
+                >
+                  {COVER_LETTER_TONES.map((tone) => (
+                    <option key={tone.id} value={tone.id}>{tone.label}</option>
+                  ))}
+                </select>
+                <button
+                  onClick={handleGenerateTailoredPitch}
+                  disabled={generatingTailored}
+                  className="px-3.5 py-2 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold hover:bg-neutral-800 flex items-center gap-1.5 shadow-xs disabled:opacity-60"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{generatingTailored ? 'Generating...' : 'Generate Letter'}</span>
+                </button>
+              </div>
             </div>
 
             {tailoredText && (
               <div className="space-y-3 p-4 rounded-xl bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-700/60">
-                <div className="flex justify-between items-center pb-2 border-b border-neutral-200 dark:border-neutral-700 text-xs font-semibold">
-                  <span>Tailored Cover Letter Pitch</span>
-                  <button
-                    onClick={() => {
-                      navigator.clipboard.writeText(tailoredText);
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    }}
-                    className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
-                  >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copied ? 'Copied' : 'Copy Text'}</span>
-                  </button>
+                <div className="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-700 text-xs font-semibold">
+                  <div className="flex items-center gap-2">
+                    <span>Tailored Cover Letter</span>
+                    {letterMeta && (
+                      <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                        letterMeta.provider === 'live'
+                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                          : 'bg-neutral-200 text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300'
+                      }`}>
+                        {letterMeta.provider === 'live' ? `Live AI · ${letterMeta.providerLabel}` : 'Offline template'}
+                      </span>
+                    )}
+                    {letterMeta?.wordCount ? (
+                      <span className="text-[10px] text-neutral-400 font-normal">{letterMeta.wordCount} words</span>
+                    ) : null}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(tailoredText);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      }}
+                      className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+                    >
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copied ? 'Copied' : 'Copy'}</span>
+                    </button>
+                    <button
+                      onClick={handleDownloadLetter}
+                      className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download .txt</span>
+                    </button>
+                  </div>
                 </div>
                 <pre className="text-xs font-sans text-neutral-800 dark:text-neutral-200 whitespace-pre-wrap leading-relaxed">
                   {tailoredText}

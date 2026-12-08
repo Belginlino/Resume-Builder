@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { Search, FileText, Scan, Layers, Settings, ArrowRight, X, Cpu } from 'lucide-react';
+import { Search, FileText, Scan, Layers, Settings, ArrowRight, X, Cpu, Briefcase } from 'lucide-react';
 
 export const CommandPalette = () => {
   const { isCommandPaletteOpen, setIsCommandPaletteOpen, resumes } = useApp();
@@ -29,6 +29,7 @@ export const CommandPalette = () => {
     { label: 'Create New Resume', path: '/resume-builder', icon: FileText },
     { label: 'Scan Resume ATS', path: '/analyzer', icon: Scan },
     { label: 'Match Job Description', path: '/job-matcher', icon: Cpu },
+    { label: 'Track Applications', path: '/applications', icon: Briefcase },
     { label: 'Browse ATS Templates', path: '/templates', icon: Layers },
     { label: 'Account Settings', path: '/settings', icon: Settings },
   ];

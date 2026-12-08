@@ -13,7 +13,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
-  Tag
+  Tag,
+  Briefcase
 } from 'lucide-react';
 
 export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile }) => {
@@ -24,6 +25,7 @@ export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
     { label: 'Resume Analyzer', path: '/analyzer', icon: Scan },
     { label: 'Resume Builder', path: '/resume-builder', icon: PlusCircle },
     { label: 'Job Matcher', path: '/job-matcher', icon: Cpu },
+    { label: 'Applications', path: '/applications', icon: Briefcase },
     { label: 'Templates', path: '/templates', icon: Layers },
   ];
 

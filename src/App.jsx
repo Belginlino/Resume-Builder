@@ -11,6 +11,7 @@ import { Dashboard } from './pages/Dashboard/Dashboard';
 import { ResumeAnalyzer } from './pages/ResumeAnalyzer/ResumeAnalyzer';
 import { ResumeBuilder } from './pages/ResumeBuilder/ResumeBuilder';
 import { JobMatcher } from './pages/JobMatcher/JobMatcher';
+import { ApplicationsPage } from './pages/Applications/ApplicationsPage';
 import { TemplatesPage } from './pages/Templates/TemplatesPage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
 
@@ -37,6 +38,7 @@ export function App() {
               <Route path="/analyzer/:id" element={<ResumeAnalyzer />} />
               <Route path="/job-matcher" element={<JobMatcher />} />
               <Route path="/jobs" element={<JobMatcher />} />
+              <Route path="/applications" element={<ApplicationsPage />} />
               <Route path="/templates" element={<TemplatesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
             </Route>

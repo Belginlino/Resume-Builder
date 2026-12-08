@@ -209,7 +209,12 @@ export const AppProvider = ({ children }) => {
     if (!user) return null;
     try {
       const result = calculateJobMatch(resumeObj, jobDescriptionText, companyName);
-      const saved = await firestoreService.saveJob(user.uid, result);
+      const saved = await firestoreService.saveJob(user.uid, {
+        ...result,
+        status: 'saved',
+        notes: '',
+        source: 'job-match'
+      });
       setJobs(prev => [saved, ...prev]);
       setActiveJob(saved);
       addNotification(`Job Match calculation finished (${result.matchScore}% Match)`, 'success');
@@ -217,6 +222,59 @@ export const AppProvider = ({ children }) => {
     } catch (err) {
       addNotification('Job match processing error', 'error');
       throw err;
+    }
+  }, [user, addNotification]);
+
+  // Application tracker updates
+  const updateJob = useCallback(async (jobId, patch) => {
+    if (!user) return null;
+    try {
+      const updated = await firestoreService.updateJob(user.uid, jobId, patch);
+      if (updated) {
+        setJobs(prev => prev.map(job => (job.id === jobId ? updated : job)));
+        setActiveJob(prev => (prev?.id === jobId ? updated : prev));
+      }
+      return updated;
+    } catch (err) {
+      addNotification('Could not update the application', 'error');
+      return null;
+    }
+  }, [user, addNotification]);
+
+  const deleteJob = useCallback(async (jobId) => {
+    if (!user) return;
+    try {
+      await firestoreService.deleteJob(user.uid, jobId);
+      setJobs(prev => prev.filter(job => job.id !== jobId));
+      setActiveJob(prev => (prev?.id === jobId ? null : prev));
+      addNotification('Application removed from tracker', 'info');
+    } catch (err) {
+      addNotification('Could not remove the application', 'error');
+    }
+  }, [user, addNotification]);
+
+  const addApplication = useCallback(async ({ jobTitle, company, status = 'saved', notes = '', url = '' }) => {
+    if (!user) return null;
+    try {
+      const saved = await firestoreService.saveJob(user.uid, {
+        jobTitle: jobTitle.trim(),
+        company: (company || '').trim() || 'Target Company',
+        status,
+        notes,
+        url,
+        source: 'manual',
+        matchScore: null,
+        scoreBreakdown: {},
+        matchingSkills: [],
+        missingSkills: [],
+        recommendations: []
+      });
+      setJobs(prev => [saved, ...prev]);
+      addNotification('Application added to your tracker', 'success');
+      return saved;
+    } catch (err) {
+      addNotification('Could not add the application', 'error');
+      return null;
     }
   }, [user, addNotification]);
 
@@ -310,6 +368,9 @@ export const AppProvider = ({ children }) => {
       activeJob,
       setActiveJob,
       runJobMatch,
+      updateJob,
+      deleteJob,
+      addApplication,
       loading,
       isCommandPaletteOpen,
       setIsCommandPaletteOpen,

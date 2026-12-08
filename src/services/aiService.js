@@ -10,6 +10,7 @@
 
 import { getAIConfig, isLiveAIEnabled, getAIProviderLabel } from './ai/aiConfig.js';
 import { requestAIText } from './ai/providers.js';
+import { buildCoverLetter, buildCoverLetterPrompt } from './coverLetter/letterEngine.js';
 
 const STRONG_VERBS = [
   'Architected', 'Spearheaded', 'Engineered', 'Optimized',
@@ -293,6 +294,35 @@ export const aiService = {
       provider: 'offline',
       ...(live.attempted
         ? { fallback: true, warning: `Live AI unavailable — used the offline summary template (${live.error}).` }
+        : {})
+    };
+  },
+
+  // Truthful, role-tailored cover letter with offline fallback
+  generateCoverLetter: async ({ resume = {}, job = {}, tone = 'professional' }) => {
+    const live = await attemptLive({
+      system: SYSTEM_PROMPT,
+      user: buildCoverLetterPrompt({ resume, job, tone }),
+      maxTokens: 700
+    });
+
+    if (live.ok) {
+      return {
+        text: live.text,
+        provider: 'live',
+        providerLabel: live.providerLabel,
+        tip: `Cover letter written with live AI (${live.providerLabel}).`,
+        wordCount: String(live.text).trim().split(/\s+/).filter(Boolean).length
+      };
+    }
+
+    const offline = buildCoverLetter({ resume, job, tone });
+    return {
+      ...offline,
+      provider: 'offline',
+      tip: 'Generated with the offline letter template.',
+      ...(live.attempted
+        ? { fallback: true, warning: `Live AI unavailable — used the offline letter template (${live.error}).` }
         : {})
     };
   },
