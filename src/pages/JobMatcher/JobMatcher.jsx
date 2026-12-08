@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { demoJobs, demoResumes } from '../../data/demoData';
+import { bucketForSkill } from '../../services/ats/keywordEngine';
 
 export const JobMatcher = () => {
   const { resumes, activeResume, saveResume, runJobMatch, activeJob, addNotification } = useApp();
@@ -70,11 +71,24 @@ export const JobMatcher = () => {
     if (Array.isArray(currentSkills)) {
       updatedSkills = [...new Set([...currentSkills, ...skillsToAdd])];
     } else {
-      const currentProg = currentSkills.programming || [];
-      updatedSkills = {
-        ...currentSkills,
-        programming: [...new Set([...currentProg, ...skillsToAdd])]
+      const base = {
+        programming: [],
+        frameworks: [],
+        tools: [],
+        softSkills: [],
+        ...currentSkills
       };
+      ['programming', 'frameworks', 'tools', 'softSkills'].forEach((key) => {
+        base[key] = Array.isArray(base[key]) ? [...base[key]] : [];
+      });
+
+      skillsToAdd.forEach((skill) => {
+        const bucket = bucketForSkill(skill);
+        const exists = base[bucket].some((existing) => String(existing).toLowerCase() === String(skill).toLowerCase());
+        if (!exists) base[bucket].push(skill);
+      });
+
+      updatedSkills = base;
     }
 
     try {
@@ -90,7 +104,7 @@ export const JobMatcher = () => {
         setMatchResult(newResult);
       }
 
-      addNotification(`Added ${skillsToAdd.length} skills to resume and updated match score!`, 'success');
+      addNotification(`Added ${skillsToAdd.length} skill${skillsToAdd.length === 1 ? '' : 's'} to resume and updated match score!`, 'success');
     } catch (e) {
       addNotification('Failed to update skills on resume', 'error');
     }
@@ -105,7 +119,7 @@ export const JobMatcher = () => {
       const company = companyName || 'Target Company';
       
       await new Promise(r => setTimeout(r, 800));
-      const pitch = `Dear Hiring Team at ${company},\n\nI am writing to express my enthusiastic interest in the ${title} position. With a strong track record of engineering high-impact web applications, optimizing performance, and working with modern full-stack architectures (${(jobData?.matchingSkills || ['React', 'TypeScript', 'Node.js']).slice(0, 4).join(', ')}), I am confident in my ability to immediately contribute to your team's engineering goals.\n\nIn my previous roles, I have spearheaded design system refactoring, reduced bundle latency by over 40%, and collaborated in agile cross-functional teams to deliver scalable customer-facing platforms. I look forward to discussing how my experience aligns with ${company}'s roadmap.\n\nSincerely,\n${targetResume.personalInfo?.fullName || 'Candidate'}`;
+      const pitch = `Dear Hiring Team at ${company},\n\nI am writing to express my enthusiastic interest in the ${title} position. With a strong track record of engineering high-impact web applications, optimizing performance, and working with modern full-stack architectures (${(jobData?.matchingSkills?.length ? jobData.matchingSkills : ['your core stack']).slice(0, 4).join(', ')}), I am confident in my ability to immediately contribute to your team's engineering goals.\n\nIn my previous roles, I have spearheaded design system refactoring, reduced bundle latency by over 40%, and collaborated in agile cross-functional teams to deliver scalable customer-facing platforms. I look forward to discussing how my experience aligns with ${company}'s roadmap.\n\nSincerely,\n${targetResume.personalInfo?.fullName || 'Candidate'}`;
       
       setTailoredText(pitch);
       addNotification('Generated tailored application letter!', 'success');
@@ -251,11 +265,11 @@ export const JobMatcher = () => {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Match Category Breakdown</h3>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               {[
-                { label: 'Required Skills (35%)', val: jobData.scoreBreakdown?.skills || 91 },
-                { label: 'Experience (20%)', val: jobData.scoreBreakdown?.experience || 82 },
-                { label: 'Keywords (20%)', val: jobData.scoreBreakdown?.keywords || 88 },
-                { label: 'Responsibilities (15%)', val: jobData.scoreBreakdown?.responsibilities || 84 },
-                { label: 'Education (5%)', val: jobData.scoreBreakdown?.education || 100 },
+                { label: 'Required Skills (35%)', val: jobData.scoreBreakdown?.skills ?? 0 },
+                { label: 'Experience (20%)', val: jobData.scoreBreakdown?.experience ?? 0 },
+                { label: 'Keywords (20%)', val: jobData.scoreBreakdown?.keywords ?? 0 },
+                { label: 'Responsibilities (15%)', val: jobData.scoreBreakdown?.responsibilities ?? 0 },
+                { label: 'Education (5%)', val: jobData.scoreBreakdown?.education ?? 0 },
               ].map((item, idx) => (
                 <div key={idx} className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
@@ -280,11 +294,15 @@ export const JobMatcher = () => {
                 <span>You Match Well On ({(jobData.matchingSkills || []).length})</span>
               </h3>
               <div className="flex flex-wrap gap-2">
-                {(jobData.matchingSkills || []).map((skill, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-300 text-xs font-medium">
-                    {skill} ✓
-                  </span>
-                ))}
+                {(jobData.matchingSkills || []).length === 0 ? (
+                  <p className="text-xs text-neutral-500">No matched skills detected yet — run the match against this job description.</p>
+                ) : (
+                  (jobData.matchingSkills || []).map((skill, idx) => (
+                    <span key={idx} className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-300 text-xs font-medium">
+                      {skill} ✓
+                    </span>
+                  ))
+                )}
               </div>
             </div>
 
@@ -306,18 +324,31 @@ export const JobMatcher = () => {
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                {(jobData.missingSkills || []).map((skill, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950 dark:border-rose-800 dark:text-rose-300 text-xs font-medium flex items-center gap-1">
-                    <span>{skill}</span>
-                    <button
-                      onClick={() => handleAddMissingSkills([skill])}
-                      title="Add to resume"
-                      className="text-rose-400 hover:text-rose-900 font-bold ml-1"
-                    >
-                      +
-                    </button>
-                  </span>
-                ))}
+                {(jobData.missingSkills || []).length === 0 ? (
+                  <p className="text-xs text-emerald-600 dark:text-emerald-400">No missing skills — your resume covers every detected requirement.</p>
+                ) : (
+                  (jobData.missingSkills || []).map((skill, idx) => {
+                    const hasPriorityData = Array.isArray(jobData.missingRequiredSkills);
+                    const isRequired = hasPriorityData && jobData.missingRequiredSkills.includes(skill);
+                    return (
+                      <span key={idx} className="px-2.5 py-1 rounded bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950 dark:border-rose-800 dark:text-rose-300 text-xs font-medium flex items-center gap-1.5">
+                        <span>{skill}</span>
+                        {hasPriorityData && (
+                          <span className={`text-[9px] uppercase font-bold ${isRequired ? 'text-rose-500' : 'text-amber-600'}`}>
+                            {isRequired ? 'Required' : 'Preferred'}
+                          </span>
+                        )}
+                        <button
+                          onClick={() => handleAddMissingSkills([skill])}
+                          title="Add to resume"
+                          className="text-rose-400 hover:text-rose-900 font-bold ml-0.5"
+                        >
+                          +
+                        </button>
+                      </span>
+                    );
+                  })
+                )}
               </div>
             </div>
 

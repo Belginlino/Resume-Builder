@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from './AuthContext';
 import { firestoreService } from '../services/firebase/firestoreService';
 import { analyzeResumeATS } from '../services/ats/atsEngine';
@@ -103,8 +103,12 @@ export const AppProvider = ({ children }) => {
   }, [loadUserData]);
 
   // Notifications Toast helper
+  const notificationIdRef = useRef(0);
   const addNotification = useCallback((message, type = 'success') => {
-    const id = Date.now();
+    // Date.now() alone collides when two notifications are queued in the same
+    // millisecond (e.g. save + re-score), which duplicates React keys.
+    notificationIdRef.current += 1;
+    const id = `notification_${Date.now()}_${notificationIdRef.current}`;
     setNotifications(prev => [...prev, { id, message, type }]);
     setTimeout(() => {
       setNotifications(prev => prev.filter(n => n.id !== id));
@@ -177,7 +181,7 @@ export const AppProvider = ({ children }) => {
   }, [user, addNotification]);
 
   // Run ATS Analysis on a resume
-  const runATSAnalysis = useCallback(async (resumeObj, jobDescriptionText = '') => {
+  const runATSAnalysis = useCallback(async (resumeObj, jobDescriptionText = '', options = {}) => {
     if (!user) return null;
     try {
       const result = analyzeResumeATS(resumeObj, jobDescriptionText);
@@ -190,7 +194,9 @@ export const AppProvider = ({ children }) => {
       const saved = await firestoreService.saveAnalysis(user.uid, payload);
       setAnalyses(prev => [saved, ...prev]);
       setActiveAnalysis(saved);
-      addNotification('ATS Analysis completed', 'success');
+      if (!options.silent) {
+        addNotification('ATS Analysis completed', 'success');
+      }
       return saved;
     } catch (err) {
       addNotification('ATS Analysis failed. Please try again.', 'error');

@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { extractTextFromPDF } from '../../services/parsers/pdfParser';
 import { extractTextFromDOCX } from '../../services/parsers/docxParser';
 import { parseRawResumeText } from '../../services/parsers/sectionExtractor';
+import { bucketForSkill } from '../../services/ats/keywordEngine';
 import { 
   Upload, 
   FileText, 
@@ -148,7 +149,82 @@ export const ResumeAnalyzer = () => {
     }
   };
 
+  // One-click fix: append missing keywords to the resume's Skills section and
+  // immediately re-run the analysis so the score reflects the change.
+  const handleAddMissingSkills = async (skillsToAdd) => {
+    const targetResume = scannedResume || activeResume;
+    if (!targetResume) {
+      addNotification('Open or scan a resume before applying keyword fixes.', 'info');
+      return;
+    }
+
+    const uniqueSkills = [...new Set(
+      skillsToAdd
+        .map((skill) => String(skill || '').trim())
+        .filter(Boolean)
+    )];
+    if (uniqueSkills.length === 0) return;
+
+    const currentSkills = targetResume.skills;
+    let updatedSkills;
+
+    if (Array.isArray(currentSkills)) {
+      updatedSkills = [...new Set([...currentSkills, ...uniqueSkills])];
+    } else {
+      const base = {
+        programming: [],
+        frameworks: [],
+        tools: [],
+        softSkills: [],
+        ...(currentSkills || {})
+      };
+      ['programming', 'frameworks', 'tools', 'softSkills'].forEach((key) => {
+        base[key] = Array.isArray(base[key]) ? [...base[key]] : [];
+      });
+
+      uniqueSkills.forEach((skill) => {
+        const bucket = bucketForSkill(skill);
+        const exists = base[bucket].some((existing) => String(existing).toLowerCase() === skill.toLowerCase());
+        if (!exists) base[bucket].push(skill);
+      });
+
+      updatedSkills = base;
+    }
+
+    const updatedResume = { ...targetResume, skills: updatedSkills };
+
+    try {
+      const saved = await saveResume(updatedResume, true);
+      setScannedResume(saved);
+      setActiveResume(saved);
+      const analysisResult = await runATSAnalysis(saved, jobDescriptionInput, { silent: true });
+      setCurrentAnalysis(analysisResult);
+
+      // Keep the resume record's stored score in sync with the new analysis.
+      if (analysisResult?.atsScore != null) {
+        const rescored = await saveResume({ ...saved, atsScore: analysisResult.atsScore }, true);
+        setScannedResume(rescored);
+        setActiveResume(rescored);
+      }
+
+      addNotification(`Added ${uniqueSkills.length} skill${uniqueSkills.length === 1 ? '' : 's'} and re-scored the resume.`, 'success');
+    } catch (err) {
+      addNotification('Could not update skills on this resume.', 'error');
+    }
+  };
+
   const analysis = currentAnalysis || activeAnalysis;
+  const targetResume = scannedResume || activeResume;
+  const builderPath = targetResume?.id ? `/resume-builder/${targetResume.id}` : '/resume-builder';
+  const missingSkillKeywords = [...new Set(
+    (analysis?.keywordDistribution || [])
+      .filter((item) => (item.type === 'skill' || !item.type) && item.status === 'missing')
+      .map((item) => item.keyword)
+  )];
+  const hasContactIssue = (analysis?.criticalIssues || []).some((issue) => issue.id === 'crit_contact');
+  const hasBuilderContentFix = (analysis?.improvements || []).some((issue) =>
+    ['imp_verbs', 'imp_metrics', 'imp_summary', 'imp_education'].includes(issue.id)
+  );
 
   return (
     <div className="space-y-8 pb-16">
@@ -291,11 +367,11 @@ export const ResumeAnalyzer = () => {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Score Breakdown</h3>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               {[
-                { label: 'ATS Compatibility', val: analysis.scores?.atsCompatibility || 92 },
-                { label: 'Keyword Match', val: analysis.scores?.keywordMatch || 78 },
-                { label: 'Content Quality', val: analysis.scores?.contentQuality || 85 },
-                { label: 'Skills Coverage', val: analysis.scores?.skillsCoverage || 81 },
-                { label: 'Formatting', val: analysis.scores?.formatting || 94 },
+                { label: 'ATS Compatibility', val: analysis.scores?.atsCompatibility ?? 0 },
+                { label: 'Keyword Match', val: analysis.scores?.keywordMatch ?? 0 },
+                { label: 'Content Quality', val: analysis.scores?.contentQuality ?? 0 },
+                { label: 'Skills Coverage', val: analysis.scores?.skillsCoverage ?? 0 },
+                { label: 'Formatting', val: analysis.scores?.formatting ?? 0 },
               ].map((s, idx) => (
                 <div key={idx} className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
                   <div className="flex justify-between text-xs font-medium text-neutral-700 dark:text-neutral-300">
@@ -309,6 +385,68 @@ export const ResumeAnalyzer = () => {
               ))}
             </div>
           </div>
+
+          {/* One-Click ATS Fixes */}
+          {(missingSkillKeywords.length > 0 || hasContactIssue || hasBuilderContentFix) && (
+            <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">One-Click ATS Fixes</h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {missingSkillKeywords.length > 0 && (
+                  <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 space-y-3">
+                    <div>
+                      <p className="text-sm font-semibold text-neutral-900 dark:text-white">Add missing keywords</p>
+                      <p className="text-xs text-neutral-500 mt-0.5">
+                        Insert {missingSkillKeywords.length} missing skill{missingSkillKeywords.length === 1 ? '' : 's'} into your Skills section and re-score automatically.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {missingSkillKeywords.slice(0, 6).map((keyword) => (
+                        <span key={keyword} className="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-[10px] font-medium text-neutral-700 dark:text-neutral-300">
+                          {keyword}
+                        </span>
+                      ))}
+                      {missingSkillKeywords.length > 6 && (
+                        <span className="px-2 py-0.5 text-[10px] font-medium text-neutral-500">+{missingSkillKeywords.length - 6} more</span>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => handleAddMissingSkills(missingSkillKeywords)}
+                      disabled={!targetResume}
+                      title={targetResume ? 'Add these skills to the active resume' : 'Scan or open a resume first'}
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Add to resume &amp; re-scan</span>
+                    </button>
+                  </div>
+                )}
+
+                {(hasContactIssue || hasBuilderContentFix) && (
+                  <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 space-y-3">
+                    <div>
+                      <p className="text-sm font-semibold text-neutral-900 dark:text-white">Improve resume content</p>
+                      <p className="text-xs text-neutral-500 mt-0.5">
+                        {hasContactIssue
+                          ? 'Add the missing contact details, then strengthen your summary and bullet points in the editor.'
+                          : 'Strengthen your summary and bullet points in the editor to raise content and formatting scores.'}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => navigate(builderPath)}
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 flex items-center gap-1.5"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Open in Builder</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Tabs Control */}
           <div className="flex border-b border-neutral-200 dark:border-neutral-800 gap-6 text-xs font-medium">
@@ -401,8 +539,15 @@ export const ResumeAnalyzer = () => {
           {/* Tab 2: Keyword Analyzer */}
           {activeTab === 'keywords' && (
             <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Required Keywords</h3>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Keyword Analysis</h3>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    {(analysis.keywordCoverage?.required || []).length} required
+                    {(analysis.keywordCoverage?.preferred || []).length > 0 && ` · ${analysis.keywordCoverage.preferred.length} preferred`}
+                    {(analysis.keywordCoverage?.requiredMissing || []).length > 0 && ` · ${analysis.keywordCoverage.requiredMissing.length} required missing`}
+                  </p>
+                </div>
                 <div className="flex gap-2 text-xs">
                   {['all', 'found', 'missing'].map((f) => (
                     <button
@@ -416,21 +561,44 @@ export const ResumeAnalyzer = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {(analysis.keywordDistribution || [])
-                  .filter(k => keywordFilter === 'all' || k.status === keywordFilter)
-                  .map((item, idx) => (
-                    <div
-                      key={idx}
-                      className={`p-3 rounded-lg border text-xs flex justify-between items-center ${item.status === 'found' ? 'bg-emerald-50 border-emerald-200 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300' : 'bg-rose-50 border-rose-200 text-rose-950 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300'}`}
-                    >
-                      <span className="font-medium">{item.keyword}</span>
-                      <span className="font-mono text-[10px] font-bold uppercase">
-                        {item.status === 'found' ? `Found (${item.count})` : 'Missing'}
-                      </span>
-                    </div>
-                  ))}
-              </div>
+              {(() => {
+                const items = (analysis.keywordDistribution || [])
+                  .filter((item) => keywordFilter === 'all' || item.status === keywordFilter);
+
+                if (items.length === 0) {
+                  return (
+                    <p className="text-xs text-neutral-500">No keywords match this filter.</p>
+                  );
+                }
+
+                return (
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {items.map((item, idx) => {
+                      const isFound = item.status === 'found';
+                      const isContext = item.priority === 'context';
+                      const tone = isFound
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300'
+                        : isContext
+                          ? 'bg-neutral-50 border-neutral-200 text-neutral-700 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-300'
+                          : 'bg-rose-50 border-rose-200 text-rose-950 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300';
+
+                      return (
+                        <div key={`${item.keyword}-${idx}`} className={`p-3 rounded-lg border text-xs flex items-start justify-between gap-2 ${tone}`}>
+                          <div className="min-w-0">
+                            <span className="font-medium break-words">{item.keyword}</span>
+                            <span className="block text-[9px] uppercase tracking-wide opacity-60">
+                              {item.priority === 'preferred' ? 'Preferred' : isContext ? 'JD keyword' : 'Required'}
+                            </span>
+                          </div>
+                          <span className="font-mono text-[10px] font-bold uppercase shrink-0">
+                            {isFound ? `Found (${item.count})` : 'Missing'}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           )}
 

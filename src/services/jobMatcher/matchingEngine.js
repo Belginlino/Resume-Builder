@@ -1,13 +1,59 @@
 /**
  * CareerForge Job Matching Engine
- * Compares candidate resume profiles against targeted job descriptions using weighted scoring metrics.
+ * Compares candidate resume profiles against targeted job descriptions using
+ * weighted scoring metrics. Uses the shared keyword engine so required vs
+ * preferred skills are scored consistently with the ATS analyzer.
  */
+
+import { extractJobRequirements, analyzeKeywordCoverage, findSkillInText } from '../ats/keywordEngine.js';
+
+const ROLE_PATTERN = /(engineer|developer|designer|manager|analyst|scientist|architect|consultant|specialist|lead|director|administrator)/i;
+const YEAR_PATTERN = /(19|20)\d{2}/;
+
+const parseYear = (value) => {
+  if (!value) return null;
+  if (typeof value === 'number') return value;
+  const match = String(value).match(YEAR_PATTERN);
+  return match ? parseInt(match[0], 10) : null;
+};
+
+const estimateCandidateYears = (experience = []) => {
+  const currentYear = new Date().getFullYear();
+  let hasDates = false;
+  let total = 0;
+
+  experience.forEach((exp) => {
+    const start = parseYear(exp.startDate);
+    if (!start) return;
+    const end = exp.currentPosition ? currentYear : parseYear(exp.endDate) || currentYear;
+    if (end >= start) {
+      total += end - start;
+      hasDates = true;
+    }
+  });
+
+  if (hasDates) return Math.max(1, total);
+  return experience.filter((exp) => exp && (exp.jobTitle || exp.company)).length * 2;
+};
+
+const extractJobTitle = (text) => {
+  const labelled = text.match(/(?:job\s*title|title|role|position)[:\s-]+([^\n]{2,80})/i);
+  if (labelled) return labelled[1].trim().replace(/[.,;]$/, '');
+
+  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const roleLine = lines.find((line) => ROLE_PATTERN.test(line) && line.length <= 80);
+  return roleLine || 'Target Role';
+};
+
+const dedupe = (values) => [...new Set(values)];
 
 export const calculateJobMatch = (resume, jobDescriptionText, companyName = 'Target Company', customWeights = {}) => {
   const text = (jobDescriptionText || '').trim();
   if (!text) {
     throw new Error('Please provide a job description to calculate job match alignment.');
   }
+
+  const safeResume = resume || {};
 
   // Configurable Weights (defaults to spec section 15)
   const weights = {
@@ -19,53 +65,69 @@ export const calculateJobMatch = (resume, jobDescriptionText, companyName = 'Tar
     preferredSkills: customWeights.preferredSkills ?? 0.05
   };
 
-  // Compile candidate text
-  const resumeSkillsList = Array.isArray(resume.skills) 
-    ? resume.skills 
-    : Object.values(resume.skills || {}).flat();
+  const resumeSkillsList = Array.isArray(safeResume.skills)
+    ? safeResume.skills.filter(Boolean)
+    : Object.values(safeResume.skills || {}).flat().filter(Boolean);
 
   const resumeText = [
-    resume.summary || '',
-    (resume.experience || []).map(e => `${e.jobTitle} ${e.company} ${e.description} ${(e.achievements || []).join(' ')}`).join(' '),
-    (resume.education || []).map(e => `${e.degree} ${e.institution}`).join(' '),
-    resumeSkillsList.join(' ')
-  ].join(' ').toLowerCase();
+    safeResume.summary || '',
+    (safeResume.experience || []).map((exp) => `${exp.jobTitle || ''} ${exp.company || ''} ${exp.description || ''} ${(exp.achievements || []).join(' ')}`).join(' '),
+    (safeResume.education || []).map((edu) => `${edu.degree || ''} ${edu.institution || ''} ${edu.coursework || ''}`).join(' '),
+    resumeSkillsList.join(' '),
+    (safeResume.projects || []).map((project) => `${project.name || ''} ${project.description || ''} ${(project.achievements || []).join(' ')}`).join(' ')
+  ].join(' ');
 
-  // Extract job requirements from text
-  const commonTechSkills = [
-    'React', 'JavaScript', 'TypeScript', 'Node.js', 'Python', 'Java', 'C++', 'Go',
-    'HTML', 'CSS', 'Tailwind CSS', 'Next.js', 'Redux', 'GraphQL', 'REST APIs',
-    'SQL', 'PostgreSQL', 'MongoDB', 'AWS', 'Docker', 'Kubernetes', 'Git', 'CI/CD',
-    'Jest', 'Testing', 'Agile', 'Figma', 'WebSockets', 'Microservices'
-  ];
+  const resumeLower = resumeText.toLowerCase();
 
-  const lowerJob = text.toLowerCase();
+  // Extract requirements with required/preferred separation
+  const requirements = extractJobRequirements(text);
+  const required = requirements.requiredSkills || [];
+  const preferred = requirements.preferredSkills || [];
+  const contextKeywords = requirements.contextKeywords || [];
 
-  const requiredSkillsFound = [];
-  const missingSkillsFound = [];
+  const isPresent = (skill) => findSkillInText(resumeText, skill).found;
 
-  commonTechSkills.forEach(skill => {
-    const isDemanded = lowerJob.includes(skill.toLowerCase());
-    if (isDemanded) {
-      if (resumeText.includes(skill.toLowerCase()) || resumeSkillsList.some(s => s.toLowerCase().includes(skill.toLowerCase()))) {
-        requiredSkillsFound.push(skill);
-      } else {
-        missingSkillsFound.push(skill);
-      }
-    }
-  });
+  const matchedRequired = required.filter(isPresent);
+  const missingRequired = required.filter((skill) => !isPresent(skill));
+  const matchedPreferred = preferred.filter(isPresent);
+  const missingPreferred = preferred.filter((skill) => !isPresent(skill));
 
-  // Calculate Sub-Scores
-  const totalSkillsDemanded = requiredSkillsFound.length + missingSkillsFound.length;
-  const skillsMatchScore = totalSkillsDemanded > 0 
-    ? Math.round((requiredSkillsFound.length / totalSkillsDemanded) * 100)
-    : 85;
+  // Sub-scores
+  let skillsMatchScore;
+  if (required.length > 0 || preferred.length > 0) {
+    const totalWeight = required.length * 3 + preferred.length;
+    skillsMatchScore = Math.round(((matchedRequired.length * 3 + matchedPreferred.length) / totalWeight) * 100);
+  } else {
+    const foundContext = contextKeywords.filter((keyword) => resumeLower.includes(keyword)).length;
+    skillsMatchScore = contextKeywords.length > 0
+      ? Math.round((foundContext / contextKeywords.length) * 100)
+      : 60;
+  }
 
-  const keywordsScore = Math.min(100, Math.round(skillsMatchScore * 0.9 + 10));
-  const experienceScore = (resume.experience || []).length >= 2 ? 88 : 70;
-  const responsibilitiesScore = Math.round((skillsMatchScore * 0.85) + 15);
-  const educationScore = (resume.education || []).length > 0 ? 100 : 75;
-  const preferredSkillsScore = Math.round(skillsMatchScore * 0.9);
+  const keywordCoverage = analyzeKeywordCoverage(resumeText, text);
+  const keywordsScore = keywordCoverage.score;
+
+  const candidateYears = estimateCandidateYears(safeResume.experience || []);
+  const yearsRequiredMatch = text.match(/(\d+)\s*\+?\s*(?:years|yrs)/i);
+  const yearsRequired = yearsRequiredMatch ? parseInt(yearsRequiredMatch[1], 10) : null;
+
+  let experienceScore;
+  if (yearsRequired) {
+    const ratio = Math.min(1, candidateYears / yearsRequired);
+    experienceScore = Math.round(45 + ratio * 55);
+  } else {
+    const roleCount = (safeResume.experience || []).filter((exp) => exp && (exp.jobTitle || exp.company)).length;
+    experienceScore = roleCount >= 3 ? 92 : roleCount === 2 ? 82 : roleCount === 1 ? 68 : 40;
+  }
+
+  const foundContext = contextKeywords.filter((keyword) => resumeLower.includes(keyword)).length;
+  const responsibilitiesScore = contextKeywords.length > 0
+    ? Math.round(40 + (foundContext / contextKeywords.length) * 60)
+    : Math.round(skillsMatchScore * 0.8 + 10);
+
+  const hasEducation = (safeResume.education || []).length > 0;
+  const degreeRequired = /(bachelor|master|degree|b\.?s\.?|m\.?s\.?|phd|doctorate)/i.test(text);
+  const educationScore = hasEducation ? 100 : degreeRequired ? 45 : 70;
 
   // Overall Weighted Score
   const totalMatchScore = Math.round(
@@ -74,27 +136,33 @@ export const calculateJobMatch = (resume, jobDescriptionText, companyName = 'Tar
     keywordsScore * weights.keywords +
     responsibilitiesScore * weights.responsibilities +
     educationScore * weights.education +
-    preferredSkillsScore * weights.preferredSkills
+    skillsMatchScore * weights.preferredSkills
   );
-
-  // Extract approximate title & company if available
-  const titleMatch = text.match(/(?:title|role|position)[:\s]+([^\n]+)/i);
-  const extractedTitle = titleMatch ? titleMatch[1].trim() : 'Software Engineer';
 
   // Specific actionable recommendations
   const recommendations = [];
-  if (missingSkillsFound.length > 0) {
-    recommendations.push(`Naturally add missing high-priority skills (${missingSkillsFound.slice(0, 3).join(', ')}) to your summary or project bullet points.`);
+
+  if (missingRequired.length > 0) {
+    recommendations.push(`Add missing required skills (${missingRequired.slice(0, 4).join(', ')}) to your Skills section and reference them in relevant bullets.`);
   }
-  if (experienceScore < 80) {
-    recommendations.push('Expand your work experience descriptions to include more specific project outcomes matching job responsibilities.');
+  if (missingPreferred.length > 0) {
+    recommendations.push(`If you have hands-on experience with ${missingPreferred.slice(0, 3).join(', ')}, add these as preferred skills to improve tie-break strength.`);
   }
-  recommendations.push('Tailor your professional summary to explicitly reference key qualifications requested in this role.');
+  if (experienceScore < 75) {
+    recommendations.push('Expand your work experience descriptions with outcomes that match the responsibilities in this role.');
+  }
+  if (educationScore < 60) {
+    recommendations.push('This role references a degree requirement that your resume does not show — add relevant education or certifications.');
+  }
+  if (responsibilitiesScore < 60) {
+    recommendations.push(`Mirror the role's language in your bullets${contextKeywords.length ? ` (e.g. ${contextKeywords.slice(0, 3).join(', ')})` : ''}.`);
+  }
+  recommendations.push('Tailor your professional summary to explicitly reference the key qualifications requested in this role.');
 
   return {
-    jobTitle: extractedTitle,
+    jobTitle: extractJobTitle(text),
     company: companyName,
-    matchScore: totalMatchScore,
+    matchScore: Math.min(100, Math.max(0, totalMatchScore)),
     scoreBreakdown: {
       skills: skillsMatchScore,
       experience: experienceScore,
@@ -102,8 +170,14 @@ export const calculateJobMatch = (resume, jobDescriptionText, companyName = 'Tar
       education: educationScore,
       responsibilities: responsibilitiesScore
     },
-    matchingSkills: requiredSkillsFound.length > 0 ? requiredSkillsFound : ['React', 'JavaScript', 'REST APIs', 'Git'],
-    missingSkills: missingSkillsFound.length > 0 ? missingSkillsFound : ['GraphQL', 'Docker', 'AWS'],
+    requiredSkills: required,
+    preferredSkills: preferred,
+    matchingSkills: dedupe([...matchedRequired, ...matchedPreferred]),
+    missingSkills: dedupe([...missingRequired, ...missingPreferred]),
+    missingRequiredSkills: missingRequired,
+    missingPreferredSkills: missingPreferred,
+    candidateYears,
+    yearsRequired,
     recommendations,
     description: text
   };

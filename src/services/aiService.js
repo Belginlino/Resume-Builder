@@ -1,57 +1,59 @@
 /**
  * CareerForge Modular AI Service Layer
- * Generates ATS-optimized achievement bullets, professional summaries, 
- * and impact rewrites with measurable metrics and active verbs.
+ * Uses a configured live provider (OpenAI / Gemini / OpenAI-compatible) when an
+ * API key is available, and falls back to deterministic offline templates.
+ *
+ * The offline templates intentionally avoid inventing metrics or employers, so
+ * generated content stays truthful. Metrics are only added when the user
+ * provides them.
  */
 
+import { getAIConfig, isLiveAIEnabled, getAIProviderLabel } from './ai/aiConfig.js';
+import { requestAIText } from './ai/providers.js';
+
 const STRONG_VERBS = [
-  'Architected', 'Spearheaded', 'Engineered', 'Optimized', 
-  'Delivered', 'Orchestrated', 'Refactored', 'Accelerated', 
+  'Architected', 'Spearheaded', 'Engineered', 'Optimized',
+  'Delivered', 'Orchestrated', 'Refactored', 'Accelerated',
   'Implemented', 'Automated', 'Streamlined', 'Pioneered', 'Scaled'
 ];
 
-const METRICS_POOL = [
-  'improving performance and user engagement by 35%',
-  'reducing initial page load times and bundle latency by 40%',
-  'increasing automated test coverage from 45% to 92%',
-  'cutting infrastructure cloud execution costs by 28%',
-  'accelerating CI/CD deployment pipeline cycles by 45%',
-  'reducing bundle size by 38KB and achieving 100% WCAG accessibility compliance',
-  'serving over 100k+ daily requests with sub-50ms render latency',
-  'decreasing production bug reports by 30% through structured code reviews',
-  'accelerating cross-functional team delivery velocity by 25%'
-];
+const SYSTEM_PROMPT = `You are an expert resume writer and ATS specialist.
+Return only the finished resume text — no preamble, no markdown, no quotation marks.
+Never invent employers, degrees, dates, tools, or numeric metrics that are not present or clearly implied by the input.
+Use concise professional English in the third person and start bullets with strong past-tense action verbs.`;
 
-// Role-specific bullet templates for instant intelligent generation
+const PLACEHOLDER_TIP = 'Replace the bracketed placeholder with a real result before exporting.';
+
+// Role-specific bullet templates without fabricated metrics.
 const ROLE_BULLET_PATTERNS = {
   frontend: [
-    (title, company) => `Engineered responsive, accessible user interfaces using React, TypeScript, and modern component architecture, improving user engagement by 35%${company ? ` at ${company}` : ''}.`,
-    (title, company) => `Spearheaded design system refactoring and bundle optimization, cutting initial load times by 40% and elevating Core Web Vitals to 95+ score.`,
-    (title, company) => `Architected micro-frontend modules and client-side caching strategies, reducing network payload size by 45% and eliminating layout shifts.`,
-    (title, company) => `Collaborated closely with UX designers and product managers in agile sprints to deliver 15+ production features with 100% WCAG accessibility compliance.`
+    (title, company) => `Engineered responsive, accessible user interfaces using React, TypeScript, and reusable component architecture${company ? ` at ${company}` : ''}.`,
+    () => 'Refactored the design system to improve consistency, accessibility, and maintainability across product surfaces.',
+    () => 'Optimized rendering and bundle performance, improving Core Web Vitals and reducing unnecessary client-side work.',
+    () => 'Collaborated with designers and product managers in agile sprints to ship accessible production features.'
   ],
   backend: [
-    (title, company) => `Architected and deployed scalable RESTful and GraphQL microservices, handling over 50k requests/sec with sub-40ms latency${company ? ` at ${company}` : ''}.`,
-    (title, company) => `Optimized database indexing and asynchronous caching pipelines with Redis/PostgreSQL, cutting query response times by 55%.`,
-    (title, company) => `Engineered robust authentication, rate limiting, and RBAC authorization workflows, safeguarding sensitive user data and meeting strict security standards.`,
-    (title, company) => `Automated CI/CD container deployment pipelines using Docker and Kubernetes, reducing production release rollback rate to under 0.5%.`
+    (title, company) => `Architected and deployed scalable RESTful and GraphQL services with clear observability and error handling${company ? ` at ${company}` : ''}.`,
+    () => 'Optimized database queries and caching layers to reduce response times under production load.',
+    () => 'Implemented authentication, rate limiting, and role-based access controls to protect sensitive data.',
+    () => 'Automated containerized deployments with CI/CD, improving release reliability.'
   ],
   fullstack: [
-    (title, company) => `Engineered end-to-end full stack web platforms utilizing React, Node.js, and cloud backends, accelerating user workflow completion by 45%${company ? ` at ${company}` : ''}.`,
-    (title, company) => `Spearheaded API architectural redesign, reducing server response times by 38% while expanding cross-service telemetry monitoring.`,
-    (title, company) => `Implemented automated testing pipelines (Jest, Playwright, CI/CD), elevating test coverage from 50% to 92% across all core platform services.`,
-    (title, company) => `Mentored junior engineers through technical design reviews and pair programming, elevating overall team delivery velocity by 25%.`
+    (title, company) => `Engineered end-to-end web platforms using React, Node.js, and cloud services${company ? ` at ${company}` : ''}.`,
+    () => 'Redesigned API boundaries and data flows to improve reliability and reduce response times.',
+    () => 'Implemented automated testing and CI/CD pipelines to raise coverage and release confidence.',
+    () => 'Mentored engineers through design reviews and pair programming.'
   ],
   devops: [
-    (title, company) => `Orchestrated scalable cloud infrastructure using Terraform, Kubernetes, and AWS, achieving 99.99% service availability${company ? ` at ${company}` : ''}.`,
-    (title, company) => `Automated zero-downtime deployment pipelines with GitHub Actions, reducing build and release cycle times by 60%.`,
-    (title, company) => `Configured Prometheus and Grafana real-time monitoring and alerting, reducing mean time to detection (MTTD) by 45%.`
+    (title, company) => `Orchestrated cloud infrastructure with Terraform, Kubernetes, and AWS for high availability${company ? ` at ${company}` : ''}.`,
+    () => 'Automated zero-downtime deployments with GitHub Actions and infrastructure-as-code.',
+    () => 'Configured monitoring and alerting to reduce detection time for production incidents.'
   ],
   general: [
-    (title, company) => `Spearheaded development of high-impact features as ${title || 'Software Engineer'}${company ? ` at ${company}` : ''}, accelerating delivery velocity by 30%.`,
-    (title, company) => `Engineered scalable architectures and optimized key system bottlenecks, reducing processing latency by 40%.`,
-    (title, company) => `Collaborated across cross-functional engineering, design, and product teams to deliver high-quality production releases on schedule.`,
-    (title, company) => `Automated testing and continuous delivery workflows, improving code quality and decreasing production defect rates by 35%.`
+    (title, company) => `Spearheaded development of high-impact features as ${title || 'a Software Engineer'}${company ? ` at ${company}` : ''}.`,
+    () => 'Engineered scalable architectures and optimized key system bottlenecks.',
+    () => 'Collaborated across engineering, design, and product teams to deliver production releases on schedule.',
+    () => 'Automated testing and delivery workflows to improve code quality.'
   ]
 };
 
@@ -64,118 +66,271 @@ const getRoleCategory = (jobTitle = '') => {
   return 'general';
 };
 
-export const aiService = {
-  // Polish or generate bullet point / text section
-  improveText: async ({ text = '', action = 'add_impact', jobContext = '', jobTitle = '', company = '', skills = [] }) => {
-    // Simulate natural AI thinking time (300ms)
-    await new Promise(res => setTimeout(res, 300));
+const cleanModelOutput = (value) => String(value || '')
+  .trim()
+  .replace(/^```[a-z]*\s*/i, '')
+  .replace(/```$/i, '')
+  .trim()
+  .replace(/^["'“”]+/, '')
+  .replace(/["'“”]+$/, '')
+  .trim();
 
-    const trimmed = (text || '').trim();
+const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
-    // 1. If text is EMPTY: Auto-generate an impactful bullet point tailored to the role
-    if (!trimmed || trimmed.length === 0) {
-      const category = getRoleCategory(jobTitle || jobContext);
-      const patterns = ROLE_BULLET_PATTERNS[category] || ROLE_BULLET_PATTERNS.general;
-      const randomPattern = patterns[Math.floor(Math.random() * patterns.length)];
-      const generated = randomPattern(jobTitle, company);
+// Common past-tense verbs that are not in STRONG_VERBS. Used to avoid awkward
+// double verbs such as "Automated built the dashboard".
+const PAST_TENSE_VERBS = new Set([
+  'built', 'led', 'ran', 'made', 'wrote', 'drove', 'grew', 'won', 'sent',
+  'set', 'cut', 'brought', 'taught', 'sold', 'found', 'held', 'kept',
+  'began', 'became', 'chose', 'spent', 'took', 'gave', 'got', 'saw', 'said',
+  'told', 'thought', 'understood', 'rewrote', 'rebuilt', 'shipped', 'created',
+  'managed', 'owned', 'drove', 'scaled', 'launched'
+]);
 
-      return {
-        improvedText: generated,
-        tip: `Generated ATS achievement bullet for ${jobTitle || 'your role'}.`
-      };
+const startsWithVerb = (word = '') => {
+  const lower = word.toLowerCase();
+  return STRONG_VERBS.some((verb) => verb.toLowerCase() === lower)
+    || PAST_TENSE_VERBS.has(lower)
+    || /(ed|ing)$/.test(lower);
+};
+
+const attemptLive = async ({ system, user, maxTokens = 500 }) => {
+  const config = getAIConfig();
+  if (!isLiveAIEnabled(config)) {
+    return { attempted: false, ok: false };
+  }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return { attempted: true, ok: false, error: 'You appear to be offline.' };
+  }
+
+  try {
+    const raw = await requestAIText({
+      config,
+      system,
+      user,
+      temperature: 0.4,
+      maxTokens
+    });
+    const text = cleanModelOutput(raw);
+    if (!text) {
+      return { attempted: true, ok: false, error: 'The provider returned an empty response.' };
     }
+    return { attempted: true, ok: true, text, providerLabel: getAIProviderLabel(config.provider) };
+  } catch (err) {
+    const message = String(err?.message || 'Unknown provider error');
+    return {
+      attempted: true,
+      ok: false,
+      error: message.length > 180 ? `${message.slice(0, 177)}...` : message
+    };
+  }
+};
 
-    // 2. Action: Make Concise
-    if (action === 'make_concise') {
-      let concise = trimmed
-        .replace(/\b(responsible for|in order to|worked on|helped with|tasked with|assisted in|was involved in)\b/gi, '')
-        .replace(/^(I |We |They )/i, '')
-        .trim();
-      
-      concise = concise.charAt(0).toUpperCase() + concise.slice(1);
-      if (!concise.endsWith('.')) concise += '.';
+const buildImprovePrompt = ({ text, action, jobContext, jobTitle, company, skills }) => {
+  const instructions = {
+    add_impact: 'Rewrite the resume bullet so it is ATS-friendly, starts with a strong past-tense action verb, and emphasizes measurable impact. If the input has no metric, do not invent one — use a single [quantify impact] placeholder.',
+    make_concise: 'Rewrite the resume bullet concisely (under 24 words) while preserving every factual detail and action verb.',
+    action_verb: 'Rewrite the resume bullet so it begins with a strong, varied past-tense action verb.',
+    tailor_to_job: 'Rewrite the resume bullet so its language mirrors the target role and job context, without inventing experience.',
+    generate: `Write one strong achievement bullet for a ${jobTitle || 'professional'} role. Do not invent employers or numeric metrics.`
+  };
 
-      return {
-        improvedText: concise,
-        tip: 'Removed passive filler phrases for stronger ATS impact.'
-      };
-    }
+  return [
+    instructions[action] || instructions.add_impact,
+    '',
+    `Target role: ${jobTitle || 'Not specified'}`,
+    `Company: ${company || 'Not specified'}`,
+    `Job context: ${jobContext || 'Not provided'}`,
+    `Candidate skills: ${(Array.isArray(skills) ? skills : []).join(', ') || 'Not provided'}`,
+    '',
+    text ? `Resume text to rewrite:\n${text}` : 'No existing text was provided.',
+    '',
+    'Return only the rewritten text.'
+  ].join('\n');
+};
 
-    // 3. Action: Action Verb
-    if (action === 'action_verb') {
-      const words = trimmed.replace(/^(I |We |They |Was |Have )\b/i, '').split(' ');
-      const randomVerb = STRONG_VERBS[Math.floor(Math.random() * STRONG_VERBS.length)];
-      
-      words[0] = randomVerb;
-      let result = words.join(' ');
-      if (!result.endsWith('.')) result += '.';
+const buildSummaryPrompt = ({ title, experienceYears, topSkills }) => [
+  `Write a 2-3 sentence professional summary for a ${title || 'Software Engineer'} with ${experienceYears || 'several'} years of experience.`,
+  `Key skills: ${(Array.isArray(topSkills) ? topSkills : []).join(', ') || 'Not provided'}.`,
+  'Do not invent employers, degrees, or specific numeric metrics.',
+  'Return only the summary.'
+].join('\n');
 
-      return {
-        improvedText: result,
-        tip: `Replaced starting phrase with high-impact action verb "${randomVerb}".`
-      };
-    }
+const offlineImprove = ({ text, action, jobContext, jobTitle, company }) => {
+  const trimmed = (text || '').trim();
 
-    // 4. Action: Add Impact / Quantifiable Metric (Default for bullet points)
-    if (action === 'add_impact') {
-      // Clean filler opening
-      let polished = trimmed
-        .replace(/\b(responsible for|in order to|worked on|helped with|tasked with|assisted in|was involved in)\b/gi, '')
-        .replace(/^(I |We |They |Was )\b/i, '')
-        .trim();
+  if (!trimmed) {
+    const category = getRoleCategory(jobTitle || jobContext);
+    const patterns = ROLE_BULLET_PATTERNS[category] || ROLE_BULLET_PATTERNS.general;
+    return {
+      improvedText: pick(patterns)(jobTitle, company),
+      tip: `Generated an ATS achievement bullet for ${jobTitle || 'your role'} (offline template).`
+    };
+  }
 
-      // Ensure starts with strong action verb
-      const firstWord = polished.split(' ')[0] || '';
-      const startsWithStrongVerb = STRONG_VERBS.some(v => v.toLowerCase() === firstWord.toLowerCase());
-      if (!startsWithStrongVerb) {
-        const randomVerb = STRONG_VERBS[Math.floor(Math.random() * STRONG_VERBS.length)];
-        polished = `${randomVerb} ${polished.charAt(0).toLowerCase() + polished.slice(1)}`;
-      } else {
-        polished = polished.charAt(0).toUpperCase() + polished.slice(1);
-      }
+  if (action === 'make_concise') {
+    let concise = trimmed
+      .replace(/\b(responsible for|in order to|worked on|helped with|tasked with|assisted in|was involved in)\b/gi, '')
+      .replace(/^(I |We |They )/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
 
-      // Check if text already has numeric metrics (%, numbers, etc.)
-      const hasNumber = /\d+/.test(polished);
-      if (!hasNumber) {
-        const randomMetric = METRICS_POOL[Math.floor(Math.random() * METRICS_POOL.length)];
-        polished = polished.replace(/\.$/, '');
-        polished = `${polished}, ${randomMetric}.`;
-      } else {
-        if (!polished.endsWith('.')) polished += '.';
-      }
-
-      return {
-        improvedText: polished,
-        tip: 'Enhanced achievement bullet with active verbs and quantifiable impact.'
-      };
-    }
-
-    // 5. Action: Tailor to Job
-    if (action === 'tailor_to_job' && jobContext) {
-      return {
-        improvedText: `${trimmed.replace(/\.$/, '')} (aligned with ${jobContext.slice(0, 30)} requirements).`,
-        tip: 'Tailored terminology to match target role expectations.'
-      };
-    }
-
-    // Default general improvement
-    let formatted = trimmed.replace(/^(I |We |They )/i, '').replace(/\.$/, '') + '.';
-    formatted = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    concise = concise.charAt(0).toUpperCase() + concise.slice(1);
+    if (!concise.endsWith('.')) concise += '.';
 
     return {
-      improvedText: formatted,
-      tip: 'Formatted into standard professional third-person action statement.'
+      improvedText: concise,
+      tip: 'Removed passive filler phrases for stronger ATS impact.'
+    };
+  }
+
+  if (action === 'action_verb') {
+    const words = trimmed.replace(/^(I |We |They |Was |Have )\b/i, '').split(' ');
+    const verb = pick(STRONG_VERBS);
+    words[0] = verb;
+    let result = words.join(' ');
+    if (!result.endsWith('.')) result += '.';
+
+    return {
+      improvedText: result,
+      tip: `Replaced the opening with the action verb "${verb}".`
+    };
+  }
+
+  if (action === 'tailor_to_job' && jobContext) {
+    return {
+      improvedText: `${trimmed.replace(/\.$/, '')} (aligned with ${jobContext.slice(0, 30)} requirements).`,
+      tip: 'Tailored terminology to match the target role.'
+    };
+  }
+
+  let polished = trimmed
+    .replace(/\b(responsible for|in order to|worked on|helped with|tasked with|assisted in|was involved in)\b/gi, '')
+    .replace(/^(I |We |They |Was )\b/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const firstWord = polished.split(' ')[0] || '';
+
+  if (!startsWithVerb(firstWord)) {
+    const verb = pick(STRONG_VERBS);
+    polished = `${verb} ${polished.charAt(0).toLowerCase() + polished.slice(1)}`;
+  } else {
+    polished = polished.charAt(0).toUpperCase() + polished.slice(1);
+  }
+
+  const hasNumber = /\d/.test(polished);
+  if (!hasNumber) {
+    polished = `${polished.replace(/\.$/, '')}, driving measurable improvements in [quantify impact].`;
+    return {
+      improvedText: polished,
+      tip: `Added a measurable-impact placeholder. ${PLACEHOLDER_TIP}`
+    };
+  }
+
+  if (!polished.endsWith('.')) polished += '.';
+  return {
+    improvedText: polished,
+    tip: 'Enhanced achievement bullet with an active verb while keeping your existing metric.'
+  };
+};
+
+const offlineSummary = ({ title, experienceYears, topSkills }) => {
+  const roleTitle = title || 'Software Engineer';
+  const skillsList = Array.isArray(topSkills) && topSkills.length > 0
+    ? topSkills.slice(0, 5).join(', ')
+    : 'modern web architecture and cross-functional collaboration';
+
+  return `Results-driven ${roleTitle} with ${experienceYears || '5+'} years of experience building high-performance, scalable applications using ${skillsList}. Known for improving reliability and delivery speed through thoughtful architecture, automated testing, and close collaboration with product and design teams.`;
+};
+
+export const aiService = {
+  // Polish or generate a bullet point / text section
+  improveText: async ({ text = '', action = 'add_impact', jobContext = '', jobTitle = '', company = '', skills = [] }) => {
+    const live = await attemptLive({
+      system: SYSTEM_PROMPT,
+      user: buildImprovePrompt({ text, action, jobContext, jobTitle, company, skills }),
+      maxTokens: 450
+    });
+
+    if (live.ok) {
+      return {
+        improvedText: live.text,
+        tip: `Rewritten with live AI (${live.providerLabel}).`,
+        provider: 'live'
+      };
+    }
+
+    const offline = offlineImprove({ text, action, jobContext, jobTitle, company });
+    return {
+      ...offline,
+      provider: 'offline',
+      ...(live.attempted
+        ? { fallback: true, warning: `Live AI unavailable — used an offline template (${live.error}).` }
+        : {})
     };
   },
 
   // AI summary generator assistance
   generateSummary: async ({ title = '', experienceYears = '5+', topSkills = [] }) => {
-    await new Promise(res => setTimeout(res, 400));
-    const roleTitle = title || 'Software Engineer';
-    const skillsList = Array.isArray(topSkills) && topSkills.length > 0
-      ? topSkills.slice(0, 5).join(', ')
-      : 'React, TypeScript, Node.js, and Modern Web Architecture';
+    const live = await attemptLive({
+      system: SYSTEM_PROMPT,
+      user: buildSummaryPrompt({ title, experienceYears, topSkills }),
+      maxTokens: 350
+    });
 
-    return `Results-driven ${roleTitle} with ${experienceYears} of experience engineering high-performance, scalable applications using ${skillsList}. Proven track record of spearheading system optimizations, reducing latency by over 35%, and collaborating in cross-functional agile teams to deliver mission-critical features.`;
+    if (live.ok) {
+      return {
+        text: live.text,
+        tip: `Summary written with live AI (${live.providerLabel}).`,
+        provider: 'live'
+      };
+    }
+
+    return {
+      text: offlineSummary({ title, experienceYears, topSkills }),
+      tip: 'Generated with an offline summary template.',
+      provider: 'offline',
+      ...(live.attempted
+        ? { fallback: true, warning: `Live AI unavailable — used the offline summary template (${live.error}).` }
+        : {})
+    };
+  },
+
+  // Connection check used by Settings. Accepts an unsaved config override.
+  testConnection: async (configOverride = null) => {
+    const config = configOverride || getAIConfig();
+    if (!config || config.provider === 'offline') {
+      throw new Error('Choose a live provider before testing.');
+    }
+    if (!config.apiKey) {
+      throw new Error('Add an API key first.');
+    }
+    if (!config.model) {
+      throw new Error('Add a model name first.');
+    }
+    if (config.provider === 'custom' && !config.baseUrl) {
+      throw new Error('Add a base URL for the custom provider.');
+    }
+
+    const text = await requestAIText({
+      config,
+      system: 'You are a connection test.',
+      user: 'Reply with the single word OK.',
+      temperature: 0,
+      maxTokens: 10
+    });
+
+    return cleanModelOutput(text) || 'OK';
+  },
+
+  getStatus: () => {
+    const config = getAIConfig();
+    return {
+      provider: config.provider,
+      live: isLiveAIEnabled(config),
+      label: getAIProviderLabel(config.provider),
+      model: config.model
+    };
   }
 };

@@ -522,6 +522,7 @@ export const ResumeBuilder = () => {
         onResult(res.improvedText);
         if (res.tip) setAiFeedbackMessage(res.tip);
         addNotification(res.tip || 'AI generated / improved text successfully', 'success');
+        if (res.warning) addNotification(res.warning, 'info');
       } else if (res.suggestion) {
         setAiFeedbackMessage(res.suggestion);
         addNotification(res.suggestion, 'info');
@@ -543,13 +544,18 @@ export const ResumeBuilder = () => {
         ? resumeData.skills 
         : Object.values(resumeData.skills || {}).flat();
       
-      const generated = await aiService.generateSummary({
+      const result = await aiService.generateSummary({
         title: resumeData.personalInfo?.professionalTitle || resumeData.targetRole || 'Software Engineer',
         experienceYears: '5+',
         topSkills: topSkills.slice(0, 5)
       });
-      setResumeData(prev => ({ ...prev, summary: generated }));
-      setAiFeedbackMessage('Generated tailored summary based on your target role and skills.');
+
+      const generated = typeof result === 'string' ? result : result?.text;
+      if (generated) {
+        setResumeData(prev => ({ ...prev, summary: generated }));
+      }
+      setAiFeedbackMessage(result?.tip || 'Generated tailored summary based on your target role and skills.');
+      if (result?.warning) addNotification(result.warning, 'info');
     } finally {
       setAiLoading(false);
     }
