@@ -8,7 +8,6 @@ import {
   Cpu, 
   Layers, 
   Settings, 
-  HelpCircle, 
   Sparkles,
   ChevronLeft,
   ChevronRight,

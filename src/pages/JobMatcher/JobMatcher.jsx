@@ -4,8 +4,6 @@ import {
   Cpu, 
   CheckCircle2, 
   AlertCircle, 
-  ArrowRight, 
-  FileText, 
   Building, 
   Sparkles, 
   Plus, 

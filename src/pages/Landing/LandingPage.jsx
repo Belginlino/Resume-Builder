@@ -2,18 +2,10 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   ShieldCheck, 
-  Sparkles, 
   ArrowRight, 
-  CheckCircle2, 
   Scan, 
   FileText, 
-  Cpu, 
-  Layers, 
-  Zap, 
-  Check,
-  TrendingUp,
-  Search,
-  Lock
+  Cpu
 } from 'lucide-react';
 import { demoTemplates } from '../../data/demoData';
 

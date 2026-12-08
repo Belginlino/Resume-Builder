@@ -7,18 +7,10 @@ import {
   PlusCircle, 
   Cpu, 
   FileText, 
-  TrendingUp, 
-  ShieldCheck, 
-  MoreHorizontal, 
-  ExternalLink, 
   Copy, 
-  Download, 
   Trash2,
-  ArrowRight,
-  Sparkles,
-  AlertCircle
+  ArrowRight
 } from 'lucide-react';
-import { exportResumeToPDF } from '../../services/pdfExport';
 import { formatDate } from '../../utils/date';
 import { APPLICATION_STATUSES, normalizeStatus } from '../../services/applications/statuses';
 

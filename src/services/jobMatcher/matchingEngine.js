@@ -36,13 +36,31 @@ const estimateCandidateYears = (experience = []) => {
   return experience.filter((exp) => exp && (exp.jobTitle || exp.company)).length * 2;
 };
 
-const extractJobTitle = (text) => {
-  const labelled = text.match(/(?:job\s*title|title|role|position)[:\s-]+([^\n]{2,80})/i);
-  if (labelled) return labelled[1].trim().replace(/[.,;]$/, '');
+const ROLE_PHRASE = /((?:[A-Z][a-zA-Z]*\s+){0,3}(?:Engineer|Developer|Designer|Manager|Analyst|Scientist|Architect|Consultant|Specialist|Lead|Director|Administrator)\b)/i;
+const SENTENCE_HINT = /\b(we are|you will|join our|looking for|responsible for|work with|team of|our team)\b/i;
 
-  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  const roleLine = lines.find((line) => ROLE_PATTERN.test(line) && line.length <= 80);
-  return roleLine || 'Target Role';
+const looksLikeSentence = (value) => SENTENCE_HINT.test(value);
+
+const extractJobTitle = (text) => {
+  const cleanTitle = (value) => value.trim().replace(/[.,;:]$/, '').replace(/\s+/g, ' ');
+
+  const labelled = text.match(/(?:job\s*title|title|role|position)[:\s-]+([^\n]+)/i);
+  if (labelled) {
+    const captured = cleanTitle(labelled[1]);
+    if (!looksLikeSentence(captured) && captured.length <= 60) return captured;
+
+    // Long "About the Role: We are looking for a Senior Frontend Engineer…"
+    // style lines: pull out the capitalized role phrase instead of truncating
+    // the sentence.
+    const phrase = captured.match(ROLE_PHRASE);
+    if (phrase) return cleanTitle(phrase[1]);
+  }
+
+  const lines = text.split(/\r?\n/).map((line) => cleanTitle(line)).filter(Boolean);
+  const candidates = lines
+    .filter((line) => ROLE_PATTERN.test(line) && line.length <= 60 && !looksLikeSentence(line))
+    .sort((a, b) => a.length - b.length);
+  return candidates[0] || 'Target Role';
 };
 
 const dedupe = (values) => [...new Set(values)];

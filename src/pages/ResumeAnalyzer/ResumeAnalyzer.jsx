@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { extractTextFromPDF } from '../../services/parsers/pdfParser';
-import { extractTextFromDOCX } from '../../services/parsers/docxParser';
+// pdfParser/docxParser are lazy-loaded in processFile so pdfjs-dist/mammoth
+// only download when a user actually uploads a file.
 import { parseRawResumeText } from '../../services/parsers/sectionExtractor';
 import { bucketForSkill } from '../../services/ats/keywordEngine';
 import { 
@@ -11,9 +11,6 @@ import {
   AlertCircle, 
   CheckCircle2, 
   Info, 
-  ArrowRight, 
-  ShieldCheck, 
-  Tag, 
   Sparkles,
   Edit3,
   RefreshCw
@@ -74,8 +71,10 @@ export const ResumeAnalyzer = () => {
       const ext = file.name.split('.').pop().toLowerCase();
 
       if (ext === 'pdf') {
+        const { extractTextFromPDF } = await import('../../services/parsers/pdfParser');
         extractedData = await extractTextFromPDF(file);
       } else if (ext === 'docx') {
+        const { extractTextFromDOCX } = await import('../../services/parsers/docxParser');
         extractedData = await extractTextFromDOCX(file);
       } else {
         throw new Error('Unsupported file format. Please upload a valid PDF or DOCX resume file.');

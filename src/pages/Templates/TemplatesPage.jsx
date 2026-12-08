@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { demoTemplates } from '../../data/demoData';
-import { ShieldCheck, ArrowRight, CheckCircle2, FileText } from 'lucide-react';
+import { ShieldCheck, ArrowRight } from 'lucide-react';
 
 export const TemplatesPage = () => {
   const navigate = useNavigate();

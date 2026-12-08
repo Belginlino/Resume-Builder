@@ -6,10 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/test-engines.mjs"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
     "firebase": "^10.12.5",
     "html2canvas": "^1.4.1",
     "jspdf": "^2.5.1",
@@ -18,9 +18,7 @@
     "pdfjs-dist": "^3.11.174",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.1",
-    "recharts": "^2.12.7",
-    "tailwind-merge": "^2.5.2"
+    "react-router-dom": "^6.26.1"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useApp } from '../../context/AppContext';
-import { Search, Bell, Menu, User, LogOut, Settings, HelpCircle, CheckCircle2, Sun, Moon } from 'lucide-react';
+import { Search, Bell, Menu, User, LogOut, Settings, CheckCircle2, Sun, Moon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export const Header = ({ onToggleMobileSidebar }) => {

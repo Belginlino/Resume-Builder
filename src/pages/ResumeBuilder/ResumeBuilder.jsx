@@ -3,12 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { aiService } from '../../services/aiService';
 import { analyzeResumeATS } from '../../services/ats/atsEngine';
-import { 
-  exportResumeToPDF, 
-  exportResumeToTextPDF,
-  printResume, 
-  exportResumeToPlainText 
-} from '../../services/pdfExport';
+// pdfExport (jspdf/html2canvas) is lazy-loaded in the export handlers so it
+// does not weigh down the initial bundle.
 import { ResumeRenderer } from '../../components/templates/ResumeTemplates';
 import { 
   FileText, 
@@ -20,13 +16,10 @@ import {
   Trash2, 
   ChevronDown, 
   ChevronUp, 
-  CheckCircle2, 
-  AlertCircle,
   Eye,
   Edit3,
   Layers,
   FileCode,
-  Copy,
   RefreshCw,
   X,
   BookOpen,
@@ -201,6 +194,7 @@ export const ResumeBuilder = () => {
     try {
       const rawName = resumeData.name || 'Resume';
       const baseName = rawName.replace(/\.pdf$/i, '');
+      const { exportResumeToPDF } = await import('../../services/pdfExport');
       const success = await exportResumeToPDF('resume-builder-preview-box', `${baseName}.pdf`);
       if (success) {
         addNotification('PDF downloaded successfully!', 'success');
@@ -213,8 +207,9 @@ export const ResumeBuilder = () => {
     }
   };
 
-  const handleDownloadATSPDF = () => {
+  const handleDownloadATSPDF = async () => {
     const baseName = (resumeData.name || 'Resume').replace(/\.pdf$/i, '');
+    const { exportResumeToTextPDF } = await import('../../services/pdfExport');
     const success = exportResumeToTextPDF(resumeData, `${baseName}_ATS.pdf`);
     if (success) {
       addNotification('ATS text PDF downloaded (selectable, parser-friendly).', 'success');
@@ -657,7 +652,10 @@ export const ResumeBuilder = () => {
           </button>
 
           <button
-            onClick={() => exportResumeToPlainText(resumeData, `${(resumeData.name || 'Resume').replace(/\.[^/.]+$/, '')}_ATS.txt`)}
+            onClick={async () => {
+              const { exportResumeToPlainText } = await import('../../services/pdfExport');
+              exportResumeToPlainText(resumeData, `${(resumeData.name || 'Resume').replace(/\.[^/.]+$/, '')}_ATS.txt`);
+            }}
             title="Export Plain Text (Safe for Workday / Taleo forms)"
             className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 text-neutral-700 dark:text-neutral-300 flex items-center gap-1"
           >
@@ -666,7 +664,10 @@ export const ResumeBuilder = () => {
           </button>
 
           <button
-            onClick={printResume}
+            onClick={async () => {
+              const { printResume } = await import('../../services/pdfExport');
+              printResume();
+            }}
             className="p-1.5 rounded-lg text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800"
             title="Print"
           >
