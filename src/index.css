@@ -4,11 +4,20 @@
 
 @layer base {
   :root {
-    --color-bg: #F8F8F6;
+    --color-bg: #F4F6FB;
     --color-surface: #FFFFFF;
-    --color-primary: #111111;
-    --color-text-muted: #6B7280;
-    --color-border: #E5E7EB;
+    --color-primary: #0F172A;
+    --color-accent: #4F46E5;
+    --color-navy: #1E3A8A;
+    --color-text-muted: #64748B;
+    --color-border: #E2E8F0;
+  }
+
+  html.dark {
+    --color-bg: #0B1120;
+    --color-surface: #111827;
+    --color-primary: #F8FAFC;
+    --color-border: #1E293B;
   }
 
   html,
@@ -28,7 +37,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #2563EB;
+    outline: 2px solid #4F46E5;
     outline-offset: 2px;
   }
 }
@@ -42,11 +51,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E5E7EB;
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9CA3AF;
+  background: #94A3B8;
 }
 
 /* A4 Print & PDF Preview Dimensions */
