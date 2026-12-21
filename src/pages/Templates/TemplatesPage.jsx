@@ -23,7 +23,7 @@ export const TemplatesPage = () => {
       {/* Header */}
       <div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold mb-2">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#0891B2]" />
           <span>100% Parser Tested Standard Layouts</span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -41,10 +41,10 @@ export const TemplatesPage = () => {
           return (
           <div 
             key={tpl.id}
-            className={`group p-5 rounded-xl bg-white dark:bg-[#111827] border transition-colors flex flex-col justify-between space-y-4 ${
+            className={`group p-5 rounded-xl bg-white dark:bg-[#1F2937] border transition-colors flex flex-col justify-between space-y-4 ${
               isActive
-                ? 'border-indigo-600 dark:border-indigo-400 ring-1 ring-indigo-600 dark:ring-indigo-400'
-                : 'border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500'
+                ? 'border-[#007BFF] ring-1 ring-[#007BFF]'
+                : 'border-slate-200 dark:border-slate-800 hover:border-[#0891B2]'
             }`}
           >
             <div className="space-y-2">
@@ -52,7 +52,7 @@ export const TemplatesPage = () => {
                 <span className="font-bold text-base text-slate-900 dark:text-white">{tpl.name}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {isActive && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#007BFF] text-white font-semibold">
                       Active
                     </span>
                   )}
@@ -85,7 +85,7 @@ export const TemplatesPage = () => {
             <button
               type="button"
               onClick={() => handleSelectTemplate(tpl.id)}
-              className="w-full py-2.5 px-3 rounded-lg text-xs font-medium bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-indigo-700 dark:hover:bg-indigo-400 transition-colors flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 px-3 rounded-lg text-xs font-medium bg-[#007BFF] text-white hover:bg-[#0066D6] transition-colors flex items-center justify-center gap-1.5"
             >
               <span>{isActive ? `Continue with ${tpl.name}` : `Use ${tpl.name} template`}</span>
               <ArrowRight className="w-3.5 h-3.5" />

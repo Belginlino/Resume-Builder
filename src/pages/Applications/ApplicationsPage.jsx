@@ -82,8 +82,8 @@ export const ApplicationsPage = () => {
   const statCards = [
     { label: 'Tracked roles', value: counts.total, icon: Briefcase, tone: 'text-slate-900 dark:text-white' },
     { label: 'Applied', value: counts.applied, icon: CheckCircle2, tone: 'text-blue-600' },
-    { label: 'Interviewing', value: counts.interviewing, icon: CalendarClock, tone: 'text-amber-600' },
-    { label: 'Offers', value: counts.offer, icon: Trophy, tone: 'text-emerald-600' }
+    { label: 'Interviewing', value: counts.interviewing, icon: CalendarClock, tone: 'text-[#F97316]' },
+    { label: 'Offers', value: counts.offer, icon: Trophy, tone: 'text-[#0891B2]' }
   ];
 
   return (
@@ -99,7 +99,7 @@ export const ApplicationsPage = () => {
         </div>
         <button
           onClick={() => setShowForm((prev) => !prev)}
-          className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-slate-800 transition-all shadow-xs flex items-center gap-1.5 self-start"
+          className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#007BFF] text-white hover:bg-slate-800 transition-all shadow-xs flex items-center gap-1.5 self-start"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{showForm ? 'Close form' : 'Add application'}</span>
@@ -108,7 +108,7 @@ export const ApplicationsPage = () => {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {statCards.map(({ label, value, icon: Icon, tone }) => (
-          <div key={label} className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+          <div key={label} className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-slate-500 truncate">{label}</p>
               <Icon className={`w-4 h-4 shrink-0 ${tone}`} />
@@ -121,7 +121,7 @@ export const ApplicationsPage = () => {
       {showForm && (
         <form
           onSubmit={handleAddApplication}
-          className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
+          className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
         >
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">New application</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -181,21 +181,21 @@ export const ApplicationsPage = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-slate-800 disabled:opacity-60"
+            className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#007BFF] text-white hover:bg-slate-800 disabled:opacity-60"
           >
             {saving ? 'Saving...' : 'Save application'}
           </button>
         </form>
       )}
 
-      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => setFilter('all')}
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
                 filter === 'all'
-                  ? 'bg-[#1E3A8A] text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
+                  ? 'bg-[#007BFF] text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
                   : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -208,7 +208,7 @@ export const ApplicationsPage = () => {
                 title={status.hint}
                 className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
                   filter === status.id
-                    ? 'bg-[#1E3A8A] text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
+                    ? 'bg-[#007BFF] text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -246,7 +246,7 @@ export const ApplicationsPage = () => {
               <div className="flex items-center justify-center gap-2">
                 <button
                   onClick={() => navigate('/job-matcher')}
-                  className="px-3.5 py-2 bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white rounded-lg text-xs font-semibold"
+                  className="px-3.5 py-2 bg-[#007BFF] text-white rounded-lg text-xs font-semibold"
                 >
                   Match a job
                 </button>

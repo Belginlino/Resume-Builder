@@ -50,7 +50,7 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate('/analyzer')}
-            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-indigo-700 dark:hover:bg-indigo-400 transition-colors flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-[#007BFF] text-white hover:bg-[#0066D6] transition-colors flex items-center gap-1.5"
           >
             <Scan className="w-3.5 h-3.5" />
             <span>Scan resume</span>
@@ -58,7 +58,7 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={handleCreateNewResume}
-            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#1F2937] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5"
           >
             <PlusCircle className="w-3.5 h-3.5 text-slate-500" />
             <span>New resume</span>
@@ -75,9 +75,9 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate('/analyzer')}
-            className="group w-full text-left p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer space-y-2.5"
+            className="group w-full text-left p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 hover:border-[#0891B2] transition-colors cursor-pointer space-y-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
+            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-[#007BFF] group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
               <Scan className="w-4 h-4" />
             </div>
             <div>
@@ -92,9 +92,9 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate('/resume-builder')}
-            className="group w-full text-left p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer space-y-2.5"
+            className="group w-full text-left p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 hover:border-[#0891B2] transition-colors cursor-pointer space-y-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
+            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-[#007BFF] group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
               <PlusCircle className="w-4 h-4" />
             </div>
             <div>
@@ -109,9 +109,9 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate('/job-matcher')}
-            className="group sm:col-span-2 lg:col-span-1 w-full text-left p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer space-y-2.5"
+            className="group sm:col-span-2 lg:col-span-1 w-full text-left p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 hover:border-[#0891B2] transition-colors cursor-pointer space-y-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
+            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-[#007BFF] group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
               <Cpu className="w-4 h-4" />
             </div>
             <div>
@@ -127,7 +127,7 @@ export const Dashboard = () => {
 
       {/* 3. Main Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800">
           <p className="text-xs font-medium text-slate-500">ATS resume score</p>
           <div className="flex items-baseline gap-1.5 mt-2">
             <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white">
@@ -140,7 +140,7 @@ export const Dashboard = () => {
           </span>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800">
           <p className="text-xs font-medium text-slate-500">Target job match</p>
           <div className="flex items-baseline gap-1.5 mt-2">
             <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white">
@@ -152,7 +152,7 @@ export const Dashboard = () => {
           </span>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800">
           <p className="text-xs font-medium text-slate-500">Resumes created</p>
           <div className="flex items-baseline gap-1.5 mt-2">
             <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white">
@@ -164,7 +164,7 @@ export const Dashboard = () => {
           </span>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800">
           <p className="text-xs font-medium text-slate-500">Job matches run</p>
           <div className="flex items-baseline gap-1.5 mt-2">
             <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white">{jobs.length}</span>
@@ -176,7 +176,7 @@ export const Dashboard = () => {
       </div>
 
       {/* 4. Application Pipeline */}
-      <div className="p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+      <div className="p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-semibold text-sm text-slate-900 dark:text-white">Application Pipeline</h2>
@@ -199,7 +199,7 @@ export const Dashboard = () => {
               key={status.id}
               type="button"
               onClick={() => navigate('/applications')}
-              className="text-left p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors"
+              className="text-left p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-[#0891B2] transition-colors"
               title={status.hint}
             >
               <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -214,7 +214,7 @@ export const Dashboard = () => {
       </div>
 
       {/* 5. Resume Health Widget */}
-      <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+      <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 shadow-xs grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
         
         {/* Circular Gauge Score */}
         <div className="flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 pb-6 lg:pb-0 lg:pr-8">
@@ -232,7 +232,7 @@ export const Dashboard = () => {
                 cx="50"
                 cy="50"
                 r="42"
-                className="text-indigo-600 dark:text-indigo-400 stroke-current transition-all duration-1000 ease-out"
+                className="text-[#007BFF] stroke-current transition-all duration-1000 ease-out"
                 strokeWidth="10"
                 strokeDasharray={2 * Math.PI * 42}
                 strokeDashoffset={2 * Math.PI * 42 * (1 - (latestAnalysis?.atsScore ?? 0) / 100)}
@@ -275,7 +275,7 @@ export const Dashboard = () => {
               </div>
               <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                 <div 
-                  className="bg-indigo-600 dark:bg-indigo-400 h-full transition-all duration-500"
+                  className="bg-[#007BFF] h-full transition-all duration-500"
                   style={{ width: `${item.score}%` }}
                 ></div>
               </div>
@@ -285,7 +285,7 @@ export const Dashboard = () => {
       </div>
 
       {/* 6. Recent Resumes Table */}
-      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <h2 className="font-semibold text-sm text-slate-900 dark:text-white">Recent Resumes</h2>
@@ -308,7 +308,7 @@ export const Dashboard = () => {
             <p className="text-xs text-slate-500 max-w-sm mx-auto">Create your first resume or upload an existing file to run ATS analysis.</p>
             <button
               onClick={() => navigate('/resume-builder')}
-              className="px-4 py-2 bg-[#1E3A8A] text-white rounded-lg text-xs font-semibold"
+              className="px-4 py-2 bg-[#007BFF] text-white rounded-lg text-xs font-semibold"
             >
               Create Resume
             </button>
