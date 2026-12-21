@@ -325,46 +325,47 @@ export const ResumeAnalyzer = () => {
         <div className="space-y-6">
           
           {/* Top Score Banner */}
-          <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-1 text-center md:text-left">
-              <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-neutral-400" />
-                <span className="text-xs font-mono font-medium text-neutral-500">{analysis.resumeName || 'Software_Developer_Resume.pdf'}</span>
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-1 text-center lg:text-left">
+              <div className="flex items-center justify-center lg:justify-start gap-2">
+                <FileText className="w-4 h-4 text-neutral-400 shrink-0" />
+                <span className="text-xs font-mono font-medium text-neutral-500 truncate max-w-xs sm:max-w-md">{analysis.resumeName || 'Software_Developer_Resume.pdf'}</span>
               </div>
-              <h2 className="text-xl font-bold text-neutral-900 dark:text-white">Resume Analysis Report</h2>
+              <h2 className="text-xl font-semibold text-neutral-900 dark:text-white">Resume analysis report</h2>
               <p className="text-xs text-neutral-500">Evaluated on {formatDate(analysis.createdAt || Date.now())}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-4 bg-neutral-50 dark:bg-neutral-800/60 p-4 rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <div className="text-center">
-                  <span className="text-4xl font-bold font-mono text-neutral-900 dark:text-white">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full lg:w-auto">
+              <div className="flex items-center justify-center gap-4 bg-neutral-50 dark:bg-neutral-800/60 p-4 rounded-xl border border-neutral-200 dark:border-neutral-700 w-full sm:w-auto">
+                <div className="text-center shrink-0">
+                  <span className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-white">
                     {analysis.atsScore}
                   </span>
-                  <span className="text-xs text-neutral-400 font-mono">/ 100</span>
+                  <span className="text-xs text-neutral-400 font-mono"> / 100</span>
                 </div>
-                <div className="border-l border-neutral-200 dark:border-neutral-700 pl-4">
-                  <span className="px-2.5 py-1 rounded text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                    {analysis.compatibilityLabel || 'Strong ATS Compatibility'}
+                <div className="border-l border-neutral-200 dark:border-neutral-700 pl-4 min-w-0">
+                  <span className="inline-block px-2.5 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:border-emerald-900 dark:text-emerald-300">
+                    {analysis.compatibilityLabel || 'Strong ATS compatibility'}
                   </span>
                   <p className="text-[11px] text-neutral-500 mt-1">High text extraction reliability.</p>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={() => navigate(analysis.resumeId && analysis.resumeId !== 'uploaded_resume' ? `/resume-builder/${analysis.resumeId}` : '/resume-builder')}
-                className="px-4 py-2.5 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 text-xs font-semibold flex items-center gap-2 shadow-xs"
+                className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs font-medium flex items-center gap-2 shrink-0"
               >
                 <Edit3 className="w-4 h-4" />
-                <span>Edit in Builder</span>
+                <span>Edit in builder</span>
               </button>
             </div>
           </div>
 
           {/* Sub-Score Breakdown Bars */}
-          <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Score Breakdown</h3>
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
+            <h3 className="text-xs font-medium text-neutral-500">Score breakdown</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               {[
                 { label: 'ATS Compatibility', val: analysis.scores?.atsCompatibility ?? 0 },
                 { label: 'Keyword Match', val: analysis.scores?.keywordMatch ?? 0 },
