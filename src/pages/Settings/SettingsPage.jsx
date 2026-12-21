@@ -21,6 +21,7 @@ export const SettingsPage = () => {
   const [aiModel, setAiModel] = useState(initialAiConfig.model);
   const [aiBaseUrl, setAiBaseUrl] = useState(initialAiConfig.baseUrl);
   const [aiTestState, setAiTestState] = useState('idle');
+  const [savingSettings, setSavingSettings] = useState(false);
 
   const aiLive = isLiveAIEnabled({
     provider: aiProvider,
@@ -56,6 +57,7 @@ export const SettingsPage = () => {
 
   const handleSaveSettings = async (e) => {
     e.preventDefault();
+    setSavingSettings(true);
     try {
       await updateUserProfile({ displayName });
       localStorage.setItem('careerforge_default_role', defaultRole);
@@ -69,6 +71,8 @@ export const SettingsPage = () => {
       addNotification('Settings and preferences saved successfully', 'success');
     } catch (err) {
       addNotification('Failed to save settings', 'error');
+    } finally {
+      setSavingSettings(false);
     }
   };
 
@@ -103,8 +107,9 @@ export const SettingsPage = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Display Name</label>
+              <label htmlFor="settings-display-name" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Display Name</label>
               <input
+                id="settings-display-name"
                 type="text"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
@@ -112,8 +117,9 @@ export const SettingsPage = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Email Address</label>
+              <label htmlFor="settings-email" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Email Address</label>
               <input
+                id="settings-email"
                 type="email"
                 disabled
                 value={user?.email || 'alex.morgan@example.com'}
@@ -160,8 +166,9 @@ export const SettingsPage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Default Target Role</label>
+              <label htmlFor="settings-default-role" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Default Target Role</label>
               <input
+                id="settings-default-role"
                 type="text"
                 value={defaultRole}
                 onChange={(e) => setDefaultRole(e.target.value)}
@@ -170,8 +177,9 @@ export const SettingsPage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Default Resume Template</label>
+              <label htmlFor="settings-default-template" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Default Resume Template</label>
               <select
+                id="settings-default-template"
                 value={defaultTemplate}
                 onChange={(e) => setDefaultTemplate(e.target.value)}
                 className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
@@ -342,10 +350,11 @@ export const SettingsPage = () => {
 
         <button
           type="submit"
-          className="px-5 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold hover:bg-neutral-800 flex items-center gap-2 shadow-xs"
+          disabled={savingSettings}
+          className="px-5 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold hover:bg-neutral-800 disabled:opacity-60 flex items-center gap-2 shadow-xs"
         >
           <Save className="w-4 h-4" />
-          <span>Save Preferences</span>
+          <span>{savingSettings ? 'Saving...' : 'Save Preferences'}</span>
         </button>
 
       </form>
