@@ -38,50 +38,52 @@ export const Dashboard = () => {
     <div className="space-y-8 pb-12">
       
       {/* 1. Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
             {greeting}, {userName}
           </h1>
-          <p className="text-xs text-neutral-500 mt-1">Your career workspace and ATS resume health at a glance.</p>
+          <p className="text-xs text-neutral-500 mt-1">Your resume workspace and ATS health at a glance</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={() => navigate('/analyzer')}
-            className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 transition-all shadow-xs flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors flex items-center gap-1.5"
           >
             <Scan className="w-3.5 h-3.5" />
-            <span>Scan Resume</span>
+            <span>Scan resume</span>
           </button>
           <button
+            type="button"
             onClick={handleCreateNewResume}
-            className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white hover:bg-neutral-50 transition-all shadow-xs flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors flex items-center gap-1.5"
           >
-            <PlusCircle className="w-3.5 h-3.5 text-blue-600" />
-            <span>New Resume</span>
+            <PlusCircle className="w-3.5 h-3.5 text-neutral-500" />
+            <span>New resume</span>
           </button>
         </div>
       </div>
 
       {/* 2. Quick Actions Bar */}
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
-          What would you like to do?
+        <p className="text-xs font-medium text-neutral-500 mb-3">
+          Quick actions
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <button
             type="button"
             onClick={() => navigate('/analyzer')}
-            className="group w-full text-left p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
+            className="group w-full text-left p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors cursor-pointer space-y-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-900 dark:text-white group-hover:bg-neutral-900 group-hover:text-white transition-colors">
-              <Scan className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-200 group-hover:bg-neutral-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-neutral-900 transition-colors">
+              <Scan className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-sm text-neutral-900 dark:text-white flex items-center justify-between">
-                <span>Analyze Resume</span>
-                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-1 transition-transform" />
+              <h3 className="font-medium text-sm text-neutral-900 dark:text-white flex items-center justify-between">
+                <span>Analyze resume</span>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </h3>
               <p className="text-xs text-neutral-500 mt-1">Upload an existing resume and run explainable ATS scanning.</p>
             </div>
@@ -90,15 +92,15 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate('/resume-builder')}
-            className="group w-full text-left p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
+            className="group w-full text-left p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors cursor-pointer space-y-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <PlusCircle className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-200 group-hover:bg-neutral-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-neutral-900 transition-colors">
+              <PlusCircle className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-sm text-neutral-900 dark:text-white flex items-center justify-between">
-                <span>Build Resume</span>
-                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-1 transition-transform" />
+              <h3 className="font-medium text-sm text-neutral-900 dark:text-white flex items-center justify-between">
+                <span>Build resume</span>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </h3>
               <p className="text-xs text-neutral-500 mt-1">Create an ATS-friendly resume from scratch with live A4 preview.</p>
             </div>
@@ -107,15 +109,15 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate('/job-matcher')}
-            className="group w-full text-left p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
+            className="group sm:col-span-2 lg:col-span-1 w-full text-left p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors cursor-pointer space-y-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <Cpu className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-200 group-hover:bg-neutral-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-neutral-900 transition-colors">
+              <Cpu className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-sm text-neutral-900 dark:text-white flex items-center justify-between">
-                <span>Match a Job</span>
-                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-1 transition-transform" />
+              <h3 className="font-medium text-sm text-neutral-900 dark:text-white flex items-center justify-between">
+                <span>Match a job</span>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </h3>
               <p className="text-xs text-neutral-500 mt-1">Compare your resume against a target role for keyword gaps.</p>
             </div>
@@ -124,50 +126,50 @@ export const Dashboard = () => {
       </div>
 
       {/* 3. Main Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
-          <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">ATS Resume Score</p>
-          <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <p className="text-xs font-medium text-neutral-500">ATS resume score</p>
+          <div className="flex items-baseline gap-1.5 mt-2">
+            <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-white">
               {latestAnalysis ? latestAnalysis.atsScore : '—'}
             </span>
             {latestAnalysis && <span className="text-xs text-neutral-400">/ 100</span>}
           </div>
-          <span className={`inline-block mt-2 text-[10px] font-medium px-2 py-0.5 rounded ${latestAnalysis ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-300' : 'text-neutral-500 bg-neutral-100 dark:bg-neutral-800'}`}>
+          <span className="inline-block mt-2 text-xs text-neutral-500 truncate max-w-full">
             {latestAnalysis?.compatibilityLabel || 'Not analyzed yet'}
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
-          <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Target Job Match</p>
-          <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <p className="text-xs font-medium text-neutral-500">Target job match</p>
+          <div className="flex items-baseline gap-1.5 mt-2">
+            <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-white">
               {latestJob ? `${latestJob.matchScore}%` : '—'}
             </span>
           </div>
-          <span className={`inline-block mt-2 text-[10px] font-medium px-2 py-0.5 rounded ${latestJob ? 'text-blue-700 bg-blue-50 dark:bg-blue-950 dark:text-blue-300' : 'text-neutral-500 bg-neutral-100 dark:bg-neutral-800'}`}>
+          <span className="inline-block mt-2 text-xs text-neutral-500 truncate max-w-full">
             {latestJob?.jobTitle || latestJob?.title || 'No match yet'}
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
-          <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Resumes Created</p>
-          <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <p className="text-xs font-medium text-neutral-500">Resumes created</p>
+          <div className="flex items-baseline gap-1.5 mt-2">
+            <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-white">
               {resumes.length}
             </span>
           </div>
-          <span className="inline-block mt-2 text-[10px] font-medium text-neutral-500">
+          <span className="inline-block mt-2 text-xs text-neutral-500">
             Active versions
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
-          <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Job Matches Run</p>
-          <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono text-neutral-900 dark:text-white">{jobs.length}</span>
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <p className="text-xs font-medium text-neutral-500">Job matches run</p>
+          <div className="flex items-baseline gap-1.5 mt-2">
+            <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-white">{jobs.length}</span>
           </div>
-          <span className="inline-block mt-2 text-[10px] font-medium text-neutral-500">
+          <span className="inline-block mt-2 text-xs text-neutral-500">
             Target roles compared
           </span>
         </div>
@@ -313,7 +315,7 @@ export const Dashboard = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[600px] text-left text-xs">
               <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="p-3.5 pl-4">Resume</th>

@@ -35,16 +35,16 @@ export const TemplatesPage = () => {
       </div>
 
       {/* Grid of Templates */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {demoTemplates.map((tpl) => {
           const isActive = activeResume?.templateId === tpl.id;
           return (
           <div 
             key={tpl.id}
-            className={`group p-5 rounded-xl bg-white dark:bg-neutral-900 border transition-all shadow-xs flex flex-col justify-between space-y-4 ${
+            className={`group p-5 rounded-xl bg-white dark:bg-neutral-900 border transition-colors flex flex-col justify-between space-y-4 ${
               isActive
                 ? 'border-neutral-900 dark:border-white ring-1 ring-neutral-900 dark:ring-white'
-                : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-500'
+                : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600'
             }`}
           >
             <div className="space-y-2">
@@ -85,9 +85,9 @@ export const TemplatesPage = () => {
             <button
               type="button"
               onClick={() => handleSelectTemplate(tpl.id)}
-              className="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 transition-all flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 px-3 rounded-lg text-xs font-medium bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors flex items-center justify-center gap-1.5"
             >
-              <span>{isActive ? `Continue with ${tpl.name}` : `Use ${tpl.name} Template`}</span>
+              <span>{isActive ? `Continue with ${tpl.name}` : `Use ${tpl.name} template`}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
