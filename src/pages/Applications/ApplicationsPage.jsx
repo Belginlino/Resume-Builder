@@ -80,7 +80,7 @@ export const ApplicationsPage = () => {
   };
 
   const statCards = [
-    { label: 'Tracked roles', value: counts.total, icon: Briefcase, tone: 'text-neutral-900 dark:text-white' },
+    { label: 'Tracked roles', value: counts.total, icon: Briefcase, tone: 'text-slate-900 dark:text-white' },
     { label: 'Applied', value: counts.applied, icon: CheckCircle2, tone: 'text-blue-600' },
     { label: 'Interviewing', value: counts.interviewing, icon: CalendarClock, tone: 'text-amber-600' },
     { label: 'Offers', value: counts.offer, icon: Trophy, tone: 'text-emerald-600' }
@@ -90,16 +90,16 @@ export const ApplicationsPage = () => {
     <div className="space-y-8 pb-16">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Application Tracker
           </h1>
-          <p className="text-xs text-neutral-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Keep every matched role, application, and interview stage in one pipeline.
           </p>
         </div>
         <button
           onClick={() => setShowForm((prev) => !prev)}
-          className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 transition-all shadow-xs flex items-center gap-1.5 self-start"
+          className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-slate-800 transition-all shadow-xs flex items-center gap-1.5 self-start"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{showForm ? 'Close form' : 'Add application'}</span>
@@ -108,9 +108,9 @@ export const ApplicationsPage = () => {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {statCards.map(({ label, value, icon: Icon, tone }) => (
-          <div key={label} className="p-4 sm:p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <div key={label} className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-neutral-500 truncate">{label}</p>
+              <p className="text-xs font-medium text-slate-500 truncate">{label}</p>
               <Icon className={`w-4 h-4 shrink-0 ${tone}`} />
             </div>
             <span className={`block mt-2 text-2xl sm:text-3xl font-semibold font-mono tabular-nums ${tone}`}>{value}</span>
@@ -121,36 +121,36 @@ export const ApplicationsPage = () => {
       {showForm && (
         <form
           onSubmit={handleAddApplication}
-          className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4"
+          className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
         >
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">New application</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">New application</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Role title</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Role title</label>
               <input
                 type="text"
                 value={form.jobTitle}
                 onChange={(e) => setForm({ ...form, jobTitle: e.target.value })}
                 placeholder="Senior Product Designer"
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Company</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Company</label>
               <input
                 type="text"
                 value={form.company}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
                 placeholder="Linear, Figma, Shopify..."
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Status</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               >
                 {APPLICATION_STATUSES.map((status) => (
                   <option key={status.id} value={status.id}>{status.label}</option>
@@ -158,45 +158,45 @@ export const ApplicationsPage = () => {
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Notes</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Notes</label>
               <input
                 type="text"
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 placeholder="Referral contact, recruiter name, next step..."
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Posting URL (optional)</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Posting URL (optional)</label>
               <input
                 type="url"
                 value={form.url}
                 onChange={(e) => setForm({ ...form, url: e.target.value })}
                 placeholder="https://..."
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 disabled:opacity-60"
+            className="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-slate-800 disabled:opacity-60"
           >
             {saving ? 'Saving...' : 'Save application'}
           </button>
         </form>
       )}
 
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => setFilter('all')}
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
                 filter === 'all'
-                  ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-white'
-                  : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700'
+                  ? 'bg-[#1E3A8A] text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
+                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
               }`}
             >
               All ({counts.total})
@@ -208,8 +208,8 @@ export const ApplicationsPage = () => {
                 title={status.hint}
                 className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
                   filter === status.id
-                    ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-white'
-                    : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700'
+                    ? 'bg-[#1E3A8A] text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
+                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                 }`}
               >
                 {status.label} ({counts[status.id]})
@@ -218,26 +218,26 @@ export const ApplicationsPage = () => {
           </div>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search roles or companies"
-              className="pl-8 pr-3 py-1.5 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white w-full md:w-64"
+              className="pl-8 pr-3 py-1.5 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white w-full md:w-64"
             />
           </div>
         </div>
 
         {applications.length === 0 ? (
           <div className="p-10 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center mx-auto text-neutral-400">
+            <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400">
               <Briefcase className="w-6 h-6" />
             </div>
-            <p className="text-sm font-semibold text-neutral-900 dark:text-white">
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">
               {jobs.length === 0 ? 'No applications tracked yet.' : 'Nothing matches this filter.'}
             </p>
-            <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+            <p className="text-xs text-slate-500 max-w-sm mx-auto">
               {jobs.length === 0
                 ? 'Run a job match or add a role manually to start your pipeline.'
                 : 'Try a different status filter or clear the search.'}
@@ -246,13 +246,13 @@ export const ApplicationsPage = () => {
               <div className="flex items-center justify-center gap-2">
                 <button
                   onClick={() => navigate('/job-matcher')}
-                  className="px-3.5 py-2 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold"
+                  className="px-3.5 py-2 bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white rounded-lg text-xs font-semibold"
                 >
                   Match a job
                 </button>
                 <button
                   onClick={() => setShowForm(true)}
-                  className="px-3.5 py-2 border border-neutral-300 dark:border-neutral-700 rounded-lg text-xs font-semibold text-neutral-700 dark:text-neutral-200"
+                  className="px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200"
                 >
                   Add manually
                 </button>
@@ -262,7 +262,7 @@ export const ApplicationsPage = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-xs">
-              <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="p-3.5 pl-4">Role</th>
                   <th className="p-3.5">Match</th>
@@ -272,15 +272,15 @@ export const ApplicationsPage = () => {
                   <th className="p-3.5 text-right pr-4">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {applications.map((job) => {
                   const status = normalizeStatus(job.status);
                   const role = job.jobTitle || job.title || 'Untitled role';
                   return (
-                    <tr key={job.id} className="hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40 transition-colors align-top">
+                    <tr key={job.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors align-top">
                       <td className="p-3.5 pl-4">
-                        <div className="font-semibold text-neutral-900 dark:text-white">{role}</div>
-                        <div className="text-neutral-500">{job.company || 'Target Company'}</div>
+                        <div className="font-semibold text-slate-900 dark:text-white">{role}</div>
+                        <div className="text-slate-500">{job.company || 'Target Company'}</div>
                         {job.url && (
                           <a
                             href={job.url}
@@ -294,11 +294,11 @@ export const ApplicationsPage = () => {
                       </td>
                       <td className="p-3.5">
                         {typeof job.matchScore === 'number' ? (
-                          <span className="px-2 py-0.5 rounded font-mono text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-semibold">
+                          <span className="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold">
                             {job.matchScore}%
                           </span>
                         ) : (
-                          <span className="text-neutral-400">—</span>
+                          <span className="text-slate-400">—</span>
                         )}
                       </td>
                       <td className="p-3.5">
@@ -323,10 +323,10 @@ export const ApplicationsPage = () => {
                             }
                           }}
                           placeholder="Add a note"
-                          className="w-full px-2 py-1 border border-transparent hover:border-neutral-300 dark:hover:border-neutral-700 focus:border-neutral-400 rounded bg-transparent text-xs text-neutral-700 dark:text-neutral-300 focus:outline-none"
+                          className="w-full px-2 py-1 border border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-slate-400 rounded bg-transparent text-xs text-slate-700 dark:text-slate-300 focus:outline-none"
                         />
                       </td>
-                      <td className="p-3.5 text-neutral-400 font-mono text-[11px] whitespace-nowrap">
+                      <td className="p-3.5 text-slate-400 font-mono text-[11px] whitespace-nowrap">
                         {formatDate(job.updatedAt || job.createdAt)}
                       </td>
                       <td className="p-3.5 text-right pr-4 whitespace-nowrap">
@@ -335,7 +335,7 @@ export const ApplicationsPage = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenMatch(job)}
-                              className="px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium"
+                              className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-medium"
                             >
                               View match
                             </button>
@@ -344,7 +344,7 @@ export const ApplicationsPage = () => {
                             type="button"
                             onClick={() => deleteJob(job.id)}
                             aria-label={`Remove ${role}`}
-                            className="p-1.5 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                            className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
                             title="Remove application"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
