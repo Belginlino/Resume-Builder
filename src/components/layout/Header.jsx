@@ -45,15 +45,15 @@ export const Header = ({ onToggleMobileSidebar }) => {
   const latestAnalysis = analyses?.[0];
 
   return (
-    <header className="no-print h-16 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-4 md:px-6 flex items-center justify-between sticky top-0 z-30">
+    <header className="no-print h-14 sm:h-16 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
       
       {/* Left: Mobile Menu Button & Search Trigger */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         <button
           type="button"
           onClick={onToggleMobileSidebar}
           aria-label="Open navigation menu"
-          className="md:hidden p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          className="md:hidden p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 shrink-0 transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -63,10 +63,10 @@ export const Header = ({ onToggleMobileSidebar }) => {
           type="button"
           onClick={() => setIsCommandPaletteOpen(true)}
           aria-label="Open command palette"
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/40 hover:bg-white dark:hover:bg-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all text-xs text-neutral-500 w-44 sm:w-64 md:w-80 shrink-0 text-left select-none shadow-2xs"
+          className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/40 hover:bg-white dark:hover:bg-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors text-xs text-neutral-500 flex-1 min-w-0 max-w-[210px] sm:max-w-xs md:w-80 md:flex-none text-left select-none"
         >
           <Search className="w-4 h-4 text-neutral-400 shrink-0" />
-          <span className="truncate flex-1 text-neutral-400">Search or type command...</span>
+          <span className="truncate flex-1 text-neutral-400">Search or command</span>
           <kbd className="hidden sm:inline-flex items-center gap-1 ml-auto px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-400 shrink-0 whitespace-nowrap leading-none select-none">
             <span>Ctrl</span>
             <span>K</span>
@@ -75,7 +75,7 @@ export const Header = ({ onToggleMobileSidebar }) => {
       </div>
 
       {/* Right: Theme Toggle, Notifications & Profile */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
         {/* Dark / Light Theme Toggle Button */}
         <button
           type="button"
