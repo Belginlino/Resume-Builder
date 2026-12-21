@@ -40,17 +40,17 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F8F6] dark:bg-neutral-950 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B1120] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link to="/" className="w-10 h-10 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-semibold text-base mx-auto mb-3">
+        <Link to="/" className="w-10 h-10 rounded-xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center font-semibold text-base mx-auto mb-3">
           RB
         </Link>
-        <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">Sign in to resumebuild</h2>
-        <p className="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400">Access your ATS resumes, job match reports, and application tracker</p>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Sign in to resumebuild</h2>
+        <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Access your ATS resumes, job match reports, and application tracker</p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-neutral-900 py-7 px-5 shadow-sm border border-neutral-200 dark:border-neutral-800 rounded-xl sm:px-8 space-y-5">
+        <div className="bg-white dark:bg-[#111827] py-7 px-5 shadow-sm border border-slate-200 dark:border-slate-800 rounded-xl sm:px-8 space-y-5">
           
           {error && (
             <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
@@ -62,7 +62,7 @@ export const Login = () => {
           <button
             type="button"
             onClick={handleGoogleLogin}
-            className="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-neutral-300 dark:border-neutral-700 rounded-lg text-xs font-medium text-neutral-800 dark:text-neutral-200 bg-white dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-colors"
+            className="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -74,15 +74,15 @@ export const Login = () => {
           </button>
 
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-neutral-200 dark:border-neutral-800 w-full"></div>
-            <span className="bg-white dark:bg-neutral-900 px-2.5 text-[11px] text-neutral-400 font-medium absolute">
+            <div className="border-t border-slate-200 dark:border-slate-800 w-full"></div>
+            <span className="bg-white dark:bg-[#111827] px-2.5 text-[11px] text-slate-400 font-medium absolute">
               Or with email
             </span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="login-email" className="block text-xs font-medium text-neutral-700 dark:text-neutral-300">Email address</label>
+              <label htmlFor="login-email" className="block text-xs font-medium text-slate-700 dark:text-slate-300">Email address</label>
               <div className="mt-1 relative">
                 <input
                   id="login-email"
@@ -91,15 +91,15 @@ export const Login = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex.morgan@example.com"
-                  className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-700 rounded-lg text-xs bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex justify-between items-center">
-                <label htmlFor="login-password" className="block text-xs font-medium text-neutral-700 dark:text-neutral-300">Password</label>
-                <Link to="/forgot-password" className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400 hover:underline">
+                <label htmlFor="login-password" className="block text-xs font-medium text-slate-700 dark:text-slate-300">Password</label>
+                <Link to="/forgot-password" className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -111,7 +111,7 @@ export const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-700 rounded-lg text-xs bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none"
                 />
               </div>
             </div>
@@ -119,15 +119,15 @@ export const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 rounded-lg text-xs font-medium text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-lg text-xs font-medium text-white dark:text-slate-900 bg-indigo-600 dark:bg-indigo-400 hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
             >
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 
-          <div className="pt-1 text-center text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="pt-1 text-center text-xs text-slate-500 dark:text-slate-400">
             Don't have an account?{' '}
-            <Link to="/register" className="font-medium text-neutral-900 dark:text-white hover:underline">
+            <Link to="/register" className="font-medium text-slate-900 dark:text-white hover:underline">
               Create account
             </Link>
           </div>
