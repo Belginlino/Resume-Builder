@@ -290,7 +290,7 @@ export const AppProvider = ({ children }) => {
   }, [saveResume]);
 
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('careerforge_theme') || 'light';
+    return localStorage.getItem('resumebuild_theme') || 'dark';
   });
 
   useEffect(() => {
@@ -299,7 +299,7 @@ export const AppProvider = ({ children }) => {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('careerforge_theme', theme);
+    localStorage.setItem('resumebuild_theme', theme);
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

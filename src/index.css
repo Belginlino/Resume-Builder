@@ -160,6 +160,17 @@ html.dark .a4-page [class*="dark:hover:bg-"] {
   }
 }
 
+/* NeoFlow Design System card surface */
+.nf-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+
+html.dark .nf-card {
+  background-color: rgba(31, 41, 55, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
 /* Linear-style subtle glass & borders */
 .border-subtle {
   border-color: rgba(229, 231, 235, 0.8);
