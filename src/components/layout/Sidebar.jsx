@@ -30,7 +30,7 @@ export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
 
   const toolsNav = [
     { label: 'ATS Scanner', path: '/analyzer', icon: ShieldCheck },
-    { label: 'Keyword Analyzer', path: '/analyzer', icon: Tag },
+    { label: 'Keyword Analyzer', path: '/job-matcher', icon: Tag },
   ];
 
   const accountNav = [
@@ -42,6 +42,11 @@ export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
     ${isActive 
       ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-xs' 
       : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'}
+  `;
+
+  const toolNavClass = () => `
+    flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-all duration-150
+    text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800
   `;
 
   return (
@@ -77,7 +82,9 @@ export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
 
             {/* Desktop Collapse Toggle */}
             <button
+              type="button"
               onClick={onToggleCollapse}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               className="hidden md:flex p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800"
             >
               {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -121,14 +128,14 @@ export const Sidebar = ({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
                 </p>
               )}
               <nav className="space-y-1">
-                {toolsNav.map((item, idx) => {
+                {toolsNav.map((item) => {
                   const Icon = item.icon;
                   return (
                     <NavLink
-                      key={idx}
+                      key={item.label}
                       to={item.path}
                       onClick={onCloseMobile}
-                      className={navClass}
+                      className={toolNavClass}
                       title={collapsed ? item.label : undefined}
                     >
                       <Icon className="w-4 h-4 shrink-0" />
