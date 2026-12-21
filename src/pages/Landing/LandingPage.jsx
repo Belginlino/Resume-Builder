@@ -26,11 +26,11 @@ export const LandingPage = () => {
           </div>
 
           <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-600">
-            <a href="#analyzer" className="hover:text-neutral-900 transition-colors">Resume Analyzer</a>
-            <a href="#builder" className="hover:text-neutral-900 transition-colors">Resume Builder</a>
-            <a href="#job-matcher" className="hover:text-neutral-900 transition-colors">Job Matcher</a>
+            <a href="#workflow" className="hover:text-neutral-900 transition-colors">How It Works</a>
+            <a href="#features" className="hover:text-neutral-900 transition-colors">Features</a>
             <a href="#templates" className="hover:text-neutral-900 transition-colors">Templates</a>
-            <a href="#pricing" className="hover:text-neutral-900 transition-colors">Pricing</a>
+            <Link to="/analyzer" className="hover:text-neutral-900 transition-colors">Analyzer</Link>
+            <Link to="/job-matcher" className="hover:text-neutral-900 transition-colors">Job Matcher</Link>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -144,9 +144,13 @@ export const LandingPage = () => {
               <p className="text-xs text-neutral-800 font-medium leading-normal">
                 "Add measurable results to your experience bullet points under Vanguard Digital Solutions."
               </p>
-              <span className="inline-block mt-3 text-[11px] text-blue-600 font-medium cursor-pointer hover:underline">
+              <button
+                type="button"
+                onClick={() => navigate('/resume-builder')}
+                className="inline-block mt-3 text-[11px] text-blue-600 font-medium cursor-pointer hover:underline text-left"
+              >
                 Apply Fix in Resume Builder →
-              </span>
+              </button>
             </div>
 
           </div>
@@ -154,7 +158,7 @@ export const LandingPage = () => {
       </section>
 
       {/* 3. Trusted Workflow */}
-      <section className="py-16 bg-white border-y border-neutral-200">
+      <section id="workflow" className="py-16 bg-white border-y border-neutral-200 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Trusted Workflow</h2>
@@ -179,7 +183,7 @@ export const LandingPage = () => {
       </section>
 
       {/* 4. Why resumebuild */}
-      <section id="analyzer" className="py-20 max-w-7xl mx-auto px-6 space-y-12">
+      <section id="features" className="py-20 max-w-7xl mx-auto px-6 space-y-12 scroll-mt-16">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">Why resumebuild?</h2>
           <p className="text-neutral-600 text-sm mt-2">
@@ -215,7 +219,7 @@ export const LandingPage = () => {
       </section>
 
       {/* 5. Templates Preview */}
-      <section id="templates" className="py-16 bg-white border-t border-neutral-200">
+      <section id="templates" className="py-16 bg-white border-t border-neutral-200 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-6 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
@@ -282,9 +286,9 @@ export const LandingPage = () => {
             <span>© {new Date().getFullYear()} resumebuild Inc. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#privacy" className="hover:text-neutral-300">Privacy Policy</a>
-            <a href="#terms" className="hover:text-neutral-300">Terms of Service</a>
-            <a href="#security" className="hover:text-neutral-300">ATS Security Standard</a>
+            <Link to="/analyzer" className="hover:text-neutral-300 transition-colors">ATS Analyzer</Link>
+            <Link to="/resume-builder" className="hover:text-neutral-300 transition-colors">Resume Builder</Link>
+            <Link to="/templates" className="hover:text-neutral-300 transition-colors">Templates</Link>
           </div>
         </div>
       </footer>
