@@ -576,7 +576,7 @@ export const ResumeBuilder = () => {
     <div className="space-y-6 pb-20">
       
       {/* Top Header Bar */}
-      <div className="no-print flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-white dark:bg-[#111827] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+      <div className="no-print flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-white dark:bg-[#1F2937] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-3 min-w-0">
           <FileText className="w-5 h-5 text-slate-500 shrink-0" />
           <div className="min-w-0 flex-1">
@@ -584,7 +584,7 @@ export const ResumeBuilder = () => {
               type="text"
               value={resumeData.name}
               onChange={(e) => setResumeData(prev => ({ ...prev, name: e.target.value }))}
-              className="w-full min-w-0 font-semibold text-sm text-slate-900 dark:text-white bg-transparent border-b border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-indigo-600 dark:focus:border-indigo-400 focus:outline-none truncate"
+              className="w-full min-w-0 font-semibold text-sm text-slate-900 dark:text-white bg-transparent border-b border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-[#007BFF] focus:outline-none truncate"
             />
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-400 mt-0.5 font-mono tabular-nums">
               <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300 font-medium">
@@ -636,7 +636,7 @@ export const ResumeBuilder = () => {
             onClick={handleDownloadPDF}
             disabled={exportingPdf}
             title="Download visual PDF (exact preview styling)"
-            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 flex items-center gap-1.5 shadow-xs disabled:opacity-60"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#007BFF] text-white hover:bg-[#0066D6] flex items-center gap-1.5 shadow-xs disabled:opacity-60"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{exportingPdf ? 'Exporting...' : 'PDF'}</span>
@@ -703,20 +703,20 @@ export const ResumeBuilder = () => {
         <div className={`no-print lg:col-span-6 space-y-4 ${mobileTab === 'preview' ? 'hidden lg:block' : 'block'}`}>
           
           {/* Readiness Health Checklist Bar */}
-          <div className="p-3.5 rounded-xl bg-[#1E3A8A] text-white text-xs space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#007BFF] text-white text-xs space-y-2">
             <div className="flex justify-between items-center font-semibold">
               <span>Resume Completeness</span>
               <span className="font-mono text-emerald-400">{readinessScore}% Complete</span>
             </div>
             <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-emerald-400 h-full transition-all duration-300" style={{ width: `${readinessScore}%` }}></div>
+              <div className="bg-[#0891B2] h-full transition-all duration-300" style={{ width: `${readinessScore}%` }}></div>
             </div>
           </div>
 
           {aiFeedbackMessage && (
             <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200 text-xs flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#F97316] shrink-0" />
                 <span>{aiFeedbackMessage}</span>
               </div>
               <button onClick={() => setAiFeedbackMessage('')} className="text-slate-400 hover:text-slate-600">
@@ -726,7 +726,7 @@ export const ResumeBuilder = () => {
           )}
 
           {/* Section 1: Personal Information */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <button
               onClick={() => setOpenSections(prev => ({ ...prev, personal: !prev.personal }))}
               className="w-full p-4 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30"
@@ -836,7 +836,7 @@ export const ResumeBuilder = () => {
           </div>
 
           {/* Section 2: Professional Summary */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <button
               onClick={() => setOpenSections(prev => ({ ...prev, summary: !prev.summary }))}
               className="w-full p-4 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30"
@@ -862,7 +862,7 @@ export const ResumeBuilder = () => {
                   <button
                     onClick={handleAiGenerateSummary}
                     disabled={aiLoading}
-                    className="px-2.5 py-1 rounded bg-indigo-600 text-white hover:bg-indigo-700 text-[11px] font-medium flex items-center gap-1 shadow-xs"
+                    className="px-2.5 py-1 rounded bg-[#007BFF] text-white hover:bg-[#0066D6] text-[11px] font-medium flex items-center gap-1 shadow-xs"
                   >
                     <Sparkles className="w-3 h-3 text-amber-400" />
                     <span>Generate with AI</span>
@@ -872,7 +872,7 @@ export const ResumeBuilder = () => {
                     disabled={aiLoading}
                     className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-[11px] font-medium flex items-center gap-1"
                   >
-                    <Sparkles className="w-3 h-3 text-amber-500" />
+                    <Sparkles className="w-3 h-3 text-[#F97316]" />
                     <span>Make Concise</span>
                   </button>
                   <button
@@ -880,7 +880,7 @@ export const ResumeBuilder = () => {
                     disabled={aiLoading}
                     className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-[11px] font-medium flex items-center gap-1"
                   >
-                    <Sparkles className="w-3 h-3 text-amber-500" />
+                    <Sparkles className="w-3 h-3 text-[#F97316]" />
                     <span>Action Verbs</span>
                   </button>
                 </div>
@@ -889,7 +889,7 @@ export const ResumeBuilder = () => {
           </div>
 
           {/* Section 3: Work Experience */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <div className="p-4 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30">
               <button
                 onClick={() => setOpenSections(prev => ({ ...prev, experience: !prev.experience }))}
@@ -989,7 +989,7 @@ export const ResumeBuilder = () => {
                           type="button"
                           onClick={() => handleAiAction(exp.description, 'add_impact', (res) => updateExperience(idx, 'description', res), { jobTitle: exp.jobTitle, company: exp.company })}
                           disabled={aiLoading}
-                          className="text-[11px] text-amber-600 hover:text-amber-700 flex items-center gap-1 font-medium disabled:opacity-50"
+                          className="text-[11px] text-[#F97316] hover:text-amber-700 flex items-center gap-1 font-medium disabled:opacity-50"
                           title="Generate or Polish Role Overview with AI"
                         >
                           <Sparkles className="w-3 h-3" />
@@ -1028,7 +1028,7 @@ export const ResumeBuilder = () => {
                           <button
                             onClick={() => handleAiAction(bullet, 'add_impact', (res) => updateAchievementBullet(idx, bIdx, res), { jobTitle: exp.jobTitle, company: exp.company })}
                             disabled={aiLoading}
-                            className="p-1.5 rounded bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900 text-amber-600 dark:text-amber-400 shrink-0 border border-amber-200 dark:border-amber-800 transition-colors disabled:opacity-50"
+                            className="p-1.5 rounded bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900 text-[#F97316] dark:text-amber-400 shrink-0 border border-amber-200 dark:border-amber-800 transition-colors disabled:opacity-50"
                             title={bullet ? "Enhance with AI (Metrics & Action Verbs)" : "Auto-Generate ATS Achievement Bullet with AI"}
                           >
                             <Sparkles className="w-3.5 h-3.5" />
@@ -1051,7 +1051,7 @@ export const ResumeBuilder = () => {
           </div>
 
           {/* Section 4: Skills & Competencies */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <button
               onClick={() => setOpenSections(prev => ({ ...prev, skills: !prev.skills }))}
               className="w-full p-4 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30"
@@ -1111,7 +1111,7 @@ export const ResumeBuilder = () => {
                           <button
                             type="button"
                             onClick={() => addSkillTag(category.key, newSkillInput.tag)}
-                            className="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:opacity-90"
+                            className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#007BFF] text-white hover:opacity-90"
                           >
                             + Add
                           </button>
@@ -1125,7 +1125,7 @@ export const ResumeBuilder = () => {
           </div>
 
           {/* Section 5: Education */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <div className="p-4 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30">
               <button
                 onClick={() => setOpenSections(prev => ({ ...prev, education: !prev.education }))}
@@ -1221,7 +1221,7 @@ export const ResumeBuilder = () => {
           </div>
 
           {/* Section 6: Key Projects */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <div className="p-4 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30">
               <button
                 onClick={() => setOpenSections(prev => ({ ...prev, projects: !prev.projects }))}
@@ -1284,7 +1284,7 @@ export const ResumeBuilder = () => {
                         <button
                           onClick={() => handleAiAction(proj.description, 'add_impact', (res) => updateProject(idx, 'description', res), { jobTitle: proj.name, company: proj.technologies })}
                           disabled={aiLoading}
-                          className="text-[11px] text-amber-600 hover:text-amber-700 flex items-center gap-1 font-medium disabled:opacity-50"
+                          className="text-[11px] text-[#F97316] hover:text-amber-700 flex items-center gap-1 font-medium disabled:opacity-50"
                         >
                           <Sparkles className="w-3 h-3" />
                           <span>{proj.description ? 'Polish with AI' : 'Generate with AI'}</span>
@@ -1308,7 +1308,7 @@ export const ResumeBuilder = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             
             {/* Certifications */}
-            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
               <div className="p-3.5 flex items-center justify-between font-semibold text-xs text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30">
                 <div className="flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5 text-slate-500" />
@@ -1340,7 +1340,7 @@ export const ResumeBuilder = () => {
             </div>
 
             {/* Languages */}
-            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
               <div className="p-3.5 flex items-center justify-between font-semibold text-xs text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30">
                 <div className="flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5 text-slate-500" />

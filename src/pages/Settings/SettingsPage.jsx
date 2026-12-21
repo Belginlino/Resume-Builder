@@ -99,7 +99,7 @@ export const SettingsPage = () => {
       <form onSubmit={handleSaveSettings} className="space-y-6">
         
         {/* Profile Details */}
-        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <User className="w-4 h-4 text-slate-500" />
             <span>Profile Details</span>
@@ -130,9 +130,9 @@ export const SettingsPage = () => {
         </div>
 
         {/* Theme & Appearance */}
-        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Sun className="w-4 h-4 text-amber-500" />
+            <Sun className="w-4 h-4 text-[#F97316]" />
             <span>Appearance & Theme</span>
           </h2>
 
@@ -140,25 +140,25 @@ export const SettingsPage = () => {
             <button
               type="button"
               onClick={() => setTheme('light')}
-              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'light' ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-white dark:bg-slate-800 dark:text-white ring-1 ring-indigo-600 dark:ring-indigo-400' : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'light' ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-white dark:bg-slate-800 dark:text-white ring-1 ring-[#007BFF]' : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
             >
-              <Sun className="w-4 h-4 text-amber-500" />
+              <Sun className="w-4 h-4 text-[#F97316]" />
               <span>Light mode</span>
             </button>
 
             <button
               type="button"
               onClick={() => setTheme('dark')}
-              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'dark' ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-white dark:bg-slate-800 dark:text-white ring-1 ring-indigo-600 dark:ring-indigo-400' : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'dark' ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-white dark:bg-slate-800 dark:text-white ring-1 ring-[#007BFF]' : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
             >
-              <Moon className="w-4 h-4 text-indigo-400" />
+              <Moon className="w-4 h-4 text-[#0891B2]" />
               <span>Dark mode</span>
             </button>
           </div>
         </div>
 
         {/* ATS Preferences */}
-        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-slate-500" />
             <span>ATS Builder Preferences</span>
@@ -193,11 +193,11 @@ export const SettingsPage = () => {
         </div>
 
         {/* AI Writing Provider */}
-        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
+                <Sparkles className="w-4 h-4 text-[#F97316]" />
                 <span>AI Writing Provider</span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">
@@ -288,7 +288,7 @@ export const SettingsPage = () => {
               </button>
 
               {aiTestState === 'ok' && (
-                <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+                <span className="text-[11px] font-semibold text-[#0891B2] flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Connected
                 </span>
@@ -320,7 +320,7 @@ export const SettingsPage = () => {
         </div>
 
         {/* Privacy & Danger Zone */}
-        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-rose-200 dark:border-rose-950 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-rose-200 dark:border-rose-950 space-y-4">
           <h2 className="text-sm font-bold text-rose-700 flex items-center gap-2">
             <Trash2 className="w-4 h-4" />
             <span>Privacy & Data Controls</span>
@@ -351,7 +351,7 @@ export const SettingsPage = () => {
         <button
           type="submit"
           disabled={savingSettings}
-          className="px-5 py-2.5 bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white rounded-lg text-xs font-semibold hover:bg-slate-800 disabled:opacity-60 flex items-center gap-2 shadow-xs"
+          className="px-5 py-2.5 bg-[#007BFF] text-white rounded-lg text-xs font-semibold hover:bg-slate-800 disabled:opacity-60 flex items-center gap-2 shadow-xs"
         >
           <Save className="w-4 h-4" />
           <span>{savingSettings ? 'Saving...' : 'Save Preferences'}</span>

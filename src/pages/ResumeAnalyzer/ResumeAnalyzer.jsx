@@ -245,7 +245,7 @@ export const ResumeAnalyzer = () => {
         onDragOver={handleDrag}
         onDrop={handleDrop}
         className={`
-          border-2 border-dashed rounded-xl p-8 text-center transition-all bg-white dark:bg-[#111827]
+          border-2 border-dashed rounded-xl p-8 text-center transition-all bg-white dark:bg-[#1F2937]
           ${dragActive ? 'border-slate-900 bg-slate-50 dark:bg-slate-800' : 'border-slate-300 dark:border-slate-800'}
         `}
       >
@@ -260,7 +260,7 @@ export const ResumeAnalyzer = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <label className="cursor-pointer px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-slate-800 transition-all shadow-xs inline-flex items-center gap-2">
+            <label className="cursor-pointer px-4 py-2 rounded-lg text-xs font-semibold bg-[#007BFF] text-white hover:bg-slate-800 transition-all shadow-xs inline-flex items-center gap-2">
               <span>Browse Files</span>
               <input
                 type="file"
@@ -291,14 +291,14 @@ export const ResumeAnalyzer = () => {
               <span>{uploadProgress}%</span>
             </div>
             <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-              <div className="bg-indigo-600 dark:bg-indigo-400 h-full transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
+              <div className="bg-[#007BFF] h-full transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
             </div>
           </div>
         )}
       </div>
 
       {/* Target Job Description Optional Input */}
-      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
+      <div className="p-4 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-3">
         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
           Target Job Description (Optional for Tailored Keyword Scan)
         </label>
@@ -313,7 +313,7 @@ export const ResumeAnalyzer = () => {
           type="button"
           onClick={handleRescanWithJobDescription}
           disabled={analyzing}
-          className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-slate-800 flex items-center gap-1.5 shadow-xs"
+          className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#007BFF] text-white hover:bg-slate-800 flex items-center gap-1.5 shadow-xs"
         >
           <Scan className="w-3.5 h-3.5" />
           <span>Run Tailored Keyword Scan</span>
@@ -325,7 +325,7 @@ export const ResumeAnalyzer = () => {
         <div className="space-y-6">
           
           {/* Top Score Banner */}
-          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-1 text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start gap-2">
                 <FileText className="w-4 h-4 text-slate-400 shrink-0" />
@@ -354,7 +354,7 @@ export const ResumeAnalyzer = () => {
               <button
                 type="button"
                 onClick={() => navigate(analysis.resumeId && analysis.resumeId !== 'uploaded_resume' ? `/resume-builder/${analysis.resumeId}` : '/resume-builder')}
-                className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-lg bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-indigo-700 dark:hover:bg-indigo-400 transition-colors text-xs font-medium flex items-center gap-2 shrink-0"
+                className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-lg bg-[#007BFF] text-white hover:bg-[#0066D6] transition-colors text-xs font-medium flex items-center gap-2 shrink-0"
               >
                 <Edit3 className="w-4 h-4" />
                 <span>Edit in builder</span>
@@ -363,7 +363,7 @@ export const ResumeAnalyzer = () => {
           </div>
 
           {/* Sub-Score Breakdown Bars */}
-          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
             <h3 className="text-xs font-medium text-slate-500">Score breakdown</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               {[
@@ -379,7 +379,7 @@ export const ResumeAnalyzer = () => {
                     <span className="font-mono text-slate-900 dark:text-white font-semibold">{s.val}</span>
                   </div>
                   <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
-                    <div className="bg-indigo-600 dark:bg-indigo-400 h-full" style={{ width: `${s.val}%` }}></div>
+                    <div className="bg-[#007BFF] h-full" style={{ width: `${s.val}%` }}></div>
                   </div>
                 </div>
               ))}
@@ -388,9 +388,9 @@ export const ResumeAnalyzer = () => {
 
           {/* One-Click ATS Fixes */}
           {(missingSkillKeywords.length > 0 || hasContactIssue || hasBuilderContentFix) && (
-            <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
+                <Sparkles className="w-4 h-4 text-[#F97316]" />
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">One-Click ATS Fixes</h3>
               </div>
 
@@ -405,7 +405,7 @@ export const ResumeAnalyzer = () => {
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {missingSkillKeywords.slice(0, 6).map((keyword) => (
-                        <span key={keyword} className="px-2 py-0.5 rounded bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 text-[10px] font-medium text-slate-700 dark:text-slate-300">
+                        <span key={keyword} className="px-2 py-0.5 rounded bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-700 text-[10px] font-medium text-slate-700 dark:text-slate-300">
                           {keyword}
                         </span>
                       ))}
@@ -417,7 +417,7 @@ export const ResumeAnalyzer = () => {
                       onClick={() => handleAddMissingSkills(missingSkillKeywords)}
                       disabled={!targetResume}
                       title={targetResume ? 'Add these skills to the active resume' : 'Scan or open a resume first'}
-                      className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-indigo-700 dark:hover:bg-indigo-400 flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#007BFF] text-white hover:bg-[#0066D6] flex items-center gap-1.5 shadow-xs disabled:opacity-50"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Add to resume &amp; re-scan</span>
@@ -499,7 +499,7 @@ export const ResumeAnalyzer = () => {
               {/* Improvements */}
               {(analysis.improvements || []).length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F97316] flex items-center gap-1.5">
                     <Info className="w-4 h-4" />
                     <span>Recommended Improvements ({(analysis.improvements || []).length})</span>
                   </h3>
@@ -518,14 +518,14 @@ export const ResumeAnalyzer = () => {
               {/* Strengths */}
               {(analysis.strengths || []).length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-600 flex items-center gap-1.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0891B2] flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Resume Strengths</span>
                   </h3>
                   <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2 text-xs text-emerald-950">
                     {analysis.strengths.map((str, idx) => (
                       <div key={idx} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0891B2] shrink-0" />
                         <span>{str}</span>
                       </div>
                     ))}
@@ -538,7 +538,7 @@ export const ResumeAnalyzer = () => {
 
           {/* Tab 2: Keyword Analyzer */}
           {activeTab === 'keywords' && (
-            <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="p-6 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Keyword Analysis</h3>
@@ -553,7 +553,7 @@ export const ResumeAnalyzer = () => {
                     <button
                       key={f}
                       onClick={() => setKeywordFilter(f)}
-                      className={`px-2.5 py-1 rounded capitalize font-medium ${keywordFilter === f ? 'bg-[#1E3A8A] text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}
+                      className={`px-2.5 py-1 rounded capitalize font-medium ${keywordFilter === f ? 'bg-[#007BFF] text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}
                     >
                       {f}
                     </button>
