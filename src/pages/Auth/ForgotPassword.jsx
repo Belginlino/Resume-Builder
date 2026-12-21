@@ -15,9 +15,9 @@ export const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B1120] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#F4F7FA] dark:bg-[#0F172A] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link to="/" className="w-10 h-10 rounded-xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center font-semibold text-base mx-auto mb-3">
+        <Link to="/" className="w-10 h-10 rounded-xl bg-[#007BFF] text-white flex items-center justify-center font-semibold text-base mx-auto mb-3">
           RB
         </Link>
         <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Reset your password</h2>
@@ -25,12 +25,12 @@ export const ForgotPassword = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-[#111827] py-7 px-5 shadow-sm border border-slate-200 dark:border-slate-800 rounded-xl sm:px-8 space-y-5">
+        <div className="bg-white dark:bg-[#1F2937] py-7 px-5 shadow-sm border border-slate-200 dark:border-slate-800 rounded-xl sm:px-8 space-y-5">
           
           {submitted ? (
             <div className="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-200 text-xs space-y-2">
               <div className="flex items-center gap-2 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#0891B2] shrink-0" />
                 <span>Reset link sent</span>
               </div>
               <p>Check your inbox ({email}) for instructions to reset your password.</p>
@@ -52,7 +52,7 @@ export const ForgotPassword = () => {
 
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 rounded-lg text-xs font-medium text-white dark:text-slate-900 bg-indigo-600 dark:bg-indigo-400 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+                className="w-full py-2.5 px-4 rounded-lg text-xs font-medium text-white dark:text-slate-900 bg-[#007BFF] hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
               >
                 Send reset link
               </button>

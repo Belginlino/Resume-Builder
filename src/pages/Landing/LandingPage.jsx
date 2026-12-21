@@ -16,13 +16,13 @@ export const LandingPage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] text-slate-900 font-sans selection:bg-slate-900 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#F4F7FA] text-slate-900 font-sans selection:bg-slate-900 selection:text-white overflow-x-hidden">
       
       {/* 1. Header Navigation */}
-      <header className="sticky top-0 z-40 bg-[#F4F6FB]/90 backdrop-blur-md border-b border-slate-200/80">
+      <header className="sticky top-0 z-40 bg-[#F4F7FA]/90 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-[#1E3A8A] text-white flex items-center justify-center font-semibold text-sm">
+            <div className="w-8 h-8 rounded-lg bg-[#007BFF] text-white flex items-center justify-center font-semibold text-sm">
               RB
             </div>
             <span className="font-semibold text-slate-900 text-base tracking-tight">resumebuild</span>
@@ -45,7 +45,7 @@ export const LandingPage = () => {
             </Link>
             <Link
               to="/dashboard"
-              className="px-4 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg text-xs font-medium bg-[#007BFF] text-white hover:bg-[#0066D6] transition-colors flex items-center gap-1.5"
             >
               <span>Open workspace</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -65,7 +65,7 @@ export const LandingPage = () => {
 
         {/* Mobile / Tablet Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-[#F4F6FB] px-4 sm:px-6 py-4 space-y-3">
+          <div className="lg:hidden border-t border-slate-200 bg-[#F4F7FA] px-4 sm:px-6 py-4 space-y-3">
             <nav className="flex flex-col space-y-1 text-sm font-medium text-slate-700">
               <a href="#workflow" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-slate-200/60 transition-colors">How it works</a>
               <a href="#features" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-slate-200/60 transition-colors">Features</a>
@@ -84,7 +84,7 @@ export const LandingPage = () => {
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center px-4 py-2.5 rounded-lg text-xs font-medium bg-[#1E3A8A] text-white"
+                className="w-full text-center px-4 py-2.5 rounded-lg text-xs font-medium bg-[#007BFF] text-white"
               >
                 Open workspace
               </Link>
@@ -115,7 +115,7 @@ export const LandingPage = () => {
             <button
               type="button"
               onClick={() => navigate('/analyzer')}
-              className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-medium bg-[#007BFF] text-white hover:bg-[#0066D6] transition-colors flex items-center justify-center gap-2"
             >
               <Scan className="w-4 h-4" />
               <span>Analyze resume</span>
@@ -237,7 +237,7 @@ export const LandingPage = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <div className="p-6 rounded-xl bg-white border border-slate-200 space-y-3">
-            <ShieldCheck className="w-6 h-6 text-emerald-600" />
+            <ShieldCheck className="w-6 h-6 text-[#0891B2]" />
             <h3 className="text-lg font-semibold text-slate-900">Explainable ATS Scoring</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               We provide explainable compatibility metrics rather than arbitrary percentage promises. Identify column traps, standard section gaps, and missing keywords before submitting.
@@ -304,7 +304,7 @@ export const LandingPage = () => {
       </section>
 
       {/* 6. Footer CTA */}
-      <section className="py-20 bg-[#1E3A8A] text-white text-center px-6">
+      <section className="py-20 bg-[#007BFF] text-white text-center px-6">
         <div className="max-w-3xl mx-auto space-y-6">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Ready to optimize your next job application?</h2>
           <p className="text-slate-400 text-sm">
@@ -323,7 +323,7 @@ export const LandingPage = () => {
       </section>
 
       {/* Minimal Footer */}
-      <footer className="py-8 bg-[#0B1120] border-t border-slate-800 text-slate-500 text-xs px-6">
+      <footer className="py-8 bg-[#0F172A] border-t border-slate-800 text-slate-500 text-xs px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white">resumebuild</span>
