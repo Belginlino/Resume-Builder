@@ -36,17 +36,30 @@ export const TemplatesPage = () => {
 
       {/* Grid of Templates */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {demoTemplates.map((tpl) => (
+        {demoTemplates.map((tpl) => {
+          const isActive = activeResume?.templateId === tpl.id;
+          return (
           <div 
             key={tpl.id}
-            className="group p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-500 transition-all shadow-xs flex flex-col justify-between space-y-4"
+            className={`group p-5 rounded-xl bg-white dark:bg-neutral-900 border transition-all shadow-xs flex flex-col justify-between space-y-4 ${
+              isActive
+                ? 'border-neutral-900 dark:border-white ring-1 ring-neutral-900 dark:ring-white'
+                : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-500'
+            }`}
           >
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-base text-neutral-900 dark:text-white">{tpl.name}</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-semibold">
-                  ATS Safe
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {isActive && (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold">
+                      Active
+                    </span>
+                  )}
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-semibold">
+                    ATS Safe
+                  </span>
+                </div>
               </div>
               <p className="text-xs font-medium text-neutral-500">{tpl.tagline}</p>
               <p className="text-xs text-neutral-400 leading-relaxed">{tpl.description}</p>
@@ -70,14 +83,16 @@ export const TemplatesPage = () => {
             </div>
 
             <button
+              type="button"
               onClick={() => handleSelectTemplate(tpl.id)}
               className="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 transition-all flex items-center justify-center gap-1.5"
             >
-              <span>Use {tpl.name} Template</span>
+              <span>{isActive ? `Continue with ${tpl.name}` : `Use ${tpl.name} Template`}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
-        ))}
+          );
+        })}
       </div>
 
     </div>
