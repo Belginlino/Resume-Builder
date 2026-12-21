@@ -70,9 +70,10 @@ export const Dashboard = () => {
           What would you like to do?
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div 
+          <button
+            type="button"
             onClick={() => navigate('/analyzer')}
-            className="group p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
+            className="group w-full text-left p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
           >
             <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-900 dark:text-white group-hover:bg-neutral-900 group-hover:text-white transition-colors">
               <Scan className="w-5 h-5" />
@@ -84,11 +85,12 @@ export const Dashboard = () => {
               </h3>
               <p className="text-xs text-neutral-500 mt-1">Upload an existing resume and run explainable ATS scanning.</p>
             </div>
-          </div>
+          </button>
 
-          <div 
+          <button
+            type="button"
             onClick={() => navigate('/resume-builder')}
-            className="group p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
+            className="group w-full text-left p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
           >
             <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
               <PlusCircle className="w-5 h-5" />
@@ -100,11 +102,12 @@ export const Dashboard = () => {
               </h3>
               <p className="text-xs text-neutral-500 mt-1">Create an ATS-friendly resume from scratch with live A4 preview.</p>
             </div>
-          </div>
+          </button>
 
-          <div 
+          <button
+            type="button"
             onClick={() => navigate('/job-matcher')}
-            className="group p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
+            className="group w-full text-left p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-600 transition-all cursor-pointer shadow-xs space-y-2"
           >
             <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
               <Cpu className="w-5 h-5" />
@@ -116,7 +119,7 @@ export const Dashboard = () => {
               </h3>
               <p className="text-xs text-neutral-500 mt-1">Compare your resume against a target role for keyword gaps.</p>
             </div>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -188,11 +191,13 @@ export const Dashboard = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
           {pipeline.map((status) => (
-            <div
+            <button
               key={status.id}
-              className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800"
+              type="button"
+              onClick={() => navigate('/applications')}
+              className="text-left p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
               title={status.hint}
             >
               <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
@@ -201,7 +206,7 @@ export const Dashboard = () => {
               <span className="block mt-1 text-xl font-bold font-mono text-neutral-900 dark:text-white">
                 {status.count}
               </span>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -319,47 +324,66 @@ export const Dashboard = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                {resumes.map((res) => (
+                {resumes.map((res) => {
+                  const score = typeof res.atsScore === 'number' ? res.atsScore : null;
+                  const scoreTone = score === null
+                    ? 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'
+                    : score >= 75
+                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                      : score >= 50
+                        ? 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                        : 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
+                  return (
                   <tr key={res.id} className="hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40 transition-colors">
-                    <td className="p-3.5 pl-4 font-medium text-neutral-900 dark:text-white flex items-center gap-2.5">
-                      <FileText className="w-4 h-4 text-neutral-500 shrink-0" />
-                      <span className="truncate max-w-xs">{res.name}</span>
+                    <td className="p-3.5 pl-4 font-medium text-neutral-900 dark:text-white">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <FileText className="w-4 h-4 text-neutral-500 shrink-0" />
+                        <span className="truncate max-w-xs">{res.name}</span>
+                      </div>
                     </td>
                     <td className="p-3.5 text-neutral-600 dark:text-neutral-400">
                       {res.targetRole || 'General'}
                     </td>
                     <td className="p-3.5">
-                      <span className="px-2 py-0.5 rounded font-mono text-[11px] bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-semibold">
-                        {res.atsScore ?? '—'}
+                      <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${scoreTone}`}>
+                        {score ?? '—'}
                       </span>
                     </td>
-                    <td className="p-3.5 text-neutral-400 font-mono text-[11px]">
+                    <td className="p-3.5 text-neutral-400 font-mono text-[11px] whitespace-nowrap">
                       {formatDate(res.updatedAt)}
                     </td>
-                    <td className="p-3.5 text-right pr-4 space-x-2">
-                      <button
-                        onClick={() => { setActiveResume(res); navigate(`/resume-builder/${res.id}`); }}
-                        className="px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => duplicateResume(res)}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                        title="Duplicate"
-                      >
-                        <Copy className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => deleteResume(res.id)}
-                        className="p-1 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
-                        title="Delete"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                    <td className="p-3.5 text-right pr-4 whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => { setActiveResume(res); navigate(`/resume-builder/${res.id}`); }}
+                          className="px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => duplicateResume(res)}
+                          aria-label={`Duplicate ${res.name}`}
+                          className="p-1.5 rounded text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                          title="Duplicate"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteResume(res.id)}
+                          aria-label={`Delete ${res.name}`}
+                          className="p-1.5 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                          title="Delete"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
