@@ -576,18 +576,18 @@ export const ResumeBuilder = () => {
     <div className="space-y-6 pb-20">
       
       {/* Top Header Bar */}
-      <div className="no-print flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-xs">
-        <div className="flex items-center gap-3">
-          <FileText className="w-5 h-5 text-blue-600 shrink-0" />
-          <div>
+      <div className="no-print flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center gap-3 min-w-0">
+          <FileText className="w-5 h-5 text-neutral-500 shrink-0" />
+          <div className="min-w-0 flex-1">
             <input
               type="text"
               value={resumeData.name}
               onChange={(e) => setResumeData(prev => ({ ...prev, name: e.target.value }))}
-              className="font-bold text-sm text-neutral-900 dark:text-white bg-transparent border-b border-transparent hover:border-neutral-300 focus:border-neutral-900 focus:outline-none"
+              className="w-full min-w-0 font-semibold text-sm text-neutral-900 dark:text-white bg-transparent border-b border-transparent hover:border-neutral-300 dark:hover:border-neutral-700 focus:border-neutral-900 dark:focus:border-white focus:outline-none truncate"
             />
-            <div className="flex items-center gap-2 text-xs text-neutral-400 mt-0.5 font-mono">
-              <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-medium">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-400 mt-0.5 font-mono tabular-nums">
+              <span className="flex items-center gap-1 text-neutral-600 dark:text-neutral-300 font-medium">
                 {lastSavedTime === 'Saving...' ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-500" />
                 ) : (
@@ -595,8 +595,8 @@ export const ResumeBuilder = () => {
                 )}
                 <span>{lastSavedTime}</span>
               </span>
-              <span>•</span>
-              <span className="text-emerald-600 font-semibold">{liveAts.atsScore}% ATS Score</span>
+              <span>·</span>
+              <span className="text-emerald-700 dark:text-emerald-400 font-medium">{liveAts.atsScore}% ATS score</span>
             </div>
           </div>
         </div>
@@ -676,21 +676,23 @@ export const ResumeBuilder = () => {
         </div>
       </div>
 
-      {/* Mobile Tab Switcher */}
-      <div className="no-print flex md:hidden border-b border-neutral-200 dark:border-neutral-800">
+      {/* Mobile & Tablet Tab Switcher */}
+      <div className="no-print flex lg:hidden border-b border-neutral-200 dark:border-neutral-800">
         <button
+          type="button"
           onClick={() => setMobileTab('editor')}
-          className={`flex-1 py-2.5 text-xs font-semibold text-center border-b-2 ${mobileTab === 'editor' ? 'border-neutral-900 text-neutral-900' : 'border-transparent text-neutral-400'}`}
+          className={`flex-1 py-2.5 text-xs font-medium text-center border-b-2 transition-colors ${mobileTab === 'editor' ? 'border-neutral-900 text-neutral-900 dark:border-white dark:text-white' : 'border-transparent text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300'}`}
         >
-          <Edit3 className="w-3.5 h-3.5 inline mr-1" />
+          <Edit3 className="w-3.5 h-3.5 inline mr-1.5" />
           <span>Editor</span>
         </button>
         <button
+          type="button"
           onClick={() => setMobileTab('preview')}
-          className={`flex-1 py-2.5 text-xs font-semibold text-center border-b-2 ${mobileTab === 'preview' ? 'border-neutral-900 text-neutral-900' : 'border-transparent text-neutral-400'}`}
+          className={`flex-1 py-2.5 text-xs font-medium text-center border-b-2 transition-colors ${mobileTab === 'preview' ? 'border-neutral-900 text-neutral-900 dark:border-white dark:text-white' : 'border-transparent text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300'}`}
         >
-          <Eye className="w-3.5 h-3.5 inline mr-1" />
-          <span>Live A4 Preview</span>
+          <Eye className="w-3.5 h-3.5 inline mr-1.5" />
+          <span>Live A4 preview</span>
         </button>
       </div>
 
@@ -698,7 +700,7 @@ export const ResumeBuilder = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* LEFT COLUMN: Collapsible Section Forms */}
-        <div className={`no-print lg:col-span-6 space-y-4 ${mobileTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+        <div className={`no-print lg:col-span-6 space-y-4 ${mobileTab === 'preview' ? 'hidden lg:block' : 'block'}`}>
           
           {/* Readiness Health Checklist Bar */}
           <div className="p-3.5 rounded-xl bg-neutral-900 text-white text-xs space-y-2">
@@ -1374,9 +1376,12 @@ export const ResumeBuilder = () => {
         </div>
 
         {/* RIGHT COLUMN: Live A4 Resume Preview */}
-        <div className={`lg:col-span-6 sticky top-20 print:static ${mobileTab === 'editor' ? 'hidden md:block' : 'block'}`}>
-          <div className="p-3 bg-neutral-200 dark:bg-neutral-800/70 rounded-xl overflow-auto max-h-[84vh] flex justify-center shadow-inner print:p-0 print:bg-white print:shadow-none print:max-h-none print:overflow-visible">
-            <div id="resume-builder-preview-box" className="transform scale-[0.85] origin-top print:transform-none">
+        <div className={`lg:col-span-6 lg:sticky lg:top-20 print:static ${mobileTab === 'editor' ? 'hidden lg:block' : 'block'}`}>
+          <div className="p-2 sm:p-4 bg-neutral-200 dark:bg-neutral-800/70 rounded-xl overflow-auto max-h-[78vh] lg:max-h-[84vh] flex justify-center print:p-0 print:bg-white print:max-h-none print:overflow-visible">
+            <div
+              id="resume-builder-preview-box"
+              className="origin-top transform scale-[0.42] sm:scale-[0.65] md:scale-[0.78] lg:scale-[0.68] xl:scale-[0.78] 2xl:scale-[0.85] print:transform-none shrink-0"
+            >
               <ResumeRenderer resume={resumeData} templateId={resumeData.templateId || 'template_01'} />
             </div>
           </div>
