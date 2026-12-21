@@ -60,7 +60,7 @@ export const CommandPalette = () => {
         aria-modal="true"
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl max-w-xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl max-w-xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150"
       >
         
         {/* Search Input Bar */}
@@ -146,7 +146,7 @@ export const CommandPalette = () => {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2 bg-slate-50 dark:bg-[#111827] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div className="px-4 py-2 bg-slate-50 dark:bg-[#1F2937] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
           <span>Use <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px] whitespace-nowrap">Ctrl + K</kbd> anytime</span>
           <span>Press <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px] whitespace-nowrap">ESC</kbd> to close</span>
         </div>

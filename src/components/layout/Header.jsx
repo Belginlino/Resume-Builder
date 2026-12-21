@@ -45,7 +45,7 @@ export const Header = ({ onToggleMobileSidebar }) => {
   const latestAnalysis = analyses?.[0];
 
   return (
-    <header className="no-print h-14 sm:h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
+    <header className="no-print h-14 sm:h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1F2937] px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
       
       {/* Left: Mobile Menu Button & Search Trigger */}
       <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
@@ -101,12 +101,12 @@ export const Header = ({ onToggleMobileSidebar }) => {
           >
             <Bell className="w-4 h-4" />
             {notifications.length > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#0891B2]"></span>
             )}
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-3 z-50 text-xs">
+            <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-3 z-50 text-xs">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 font-medium text-slate-900 dark:text-white">
                 <span>Notifications</span>
                 {notifications.length > 0 && (
@@ -123,7 +123,7 @@ export const Header = ({ onToggleMobileSidebar }) => {
                 {notifications.length > 0 ? (
                   notifications.map((n) => (
                     <div key={n.id} className="flex gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0891B2] shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-slate-800 dark:text-slate-200">{n.message}</p>
                         <p className="text-slate-400 text-[10px]">{n.type.toUpperCase()}</p>
@@ -132,7 +132,7 @@ export const Header = ({ onToggleMobileSidebar }) => {
                   ))
                 ) : (
                   <div className="flex gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#0891B2] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium text-slate-800 dark:text-slate-200">
                         {latestAnalysis ? `Latest ATS Analysis: ${latestAnalysis.atsScore}/100` : 'ATS System Operational'}
@@ -162,7 +162,7 @@ export const Header = ({ onToggleMobileSidebar }) => {
             aria-expanded={showProfileMenu}
             className="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-[#1E3A8A] text-white flex items-center justify-center font-semibold text-xs overflow-hidden">
+            <div className="w-8 h-8 rounded-full bg-[#007BFF] text-white flex items-center justify-center font-semibold text-xs overflow-hidden">
               {user?.photoURL ? (
                 <img src={user.photoURL} alt={user.displayName} className="w-full h-full object-cover" />
               ) : (
@@ -175,7 +175,7 @@ export const Header = ({ onToggleMobileSidebar }) => {
           </button>
 
           {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-1.5 z-50 text-xs">
+            <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-1.5 z-50 text-xs">
               <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 mb-1">
                 <p className="font-medium text-slate-900 dark:text-white">{user?.displayName || 'User'}</p>
                 <p className="text-slate-400 truncate">{user?.email || 'user@example.com'}</p>
