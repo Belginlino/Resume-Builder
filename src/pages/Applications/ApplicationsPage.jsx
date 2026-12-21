@@ -329,22 +329,27 @@ export const ApplicationsPage = () => {
                       <td className="p-3.5 text-neutral-400 font-mono text-[11px] whitespace-nowrap">
                         {formatDate(job.updatedAt || job.createdAt)}
                       </td>
-                      <td className="p-3.5 text-right pr-4 whitespace-nowrap space-x-1">
-                        {job.source !== 'manual' && (
+                      <td className="p-3.5 text-right pr-4 whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          {job.source !== 'manual' && (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenMatch(job)}
+                              className="px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium"
+                            >
+                              View match
+                            </button>
+                          )}
                           <button
-                            onClick={() => handleOpenMatch(job)}
-                            className="px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium"
+                            type="button"
+                            onClick={() => deleteJob(job.id)}
+                            aria-label={`Remove ${role}`}
+                            className="p-1.5 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                            title="Remove application"
                           >
-                            View match
+                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
-                        )}
-                        <button
-                          onClick={() => deleteJob(job.id)}
-                          className="p-1 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
-                          title="Remove application"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        </div>
                       </td>
                     </tr>
                   );
