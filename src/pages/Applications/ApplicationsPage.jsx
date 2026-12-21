@@ -106,14 +106,14 @@ export const ApplicationsPage = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {statCards.map(({ label, value, icon: Icon, tone }) => (
-          <div key={label} className="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
-            <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">{label}</p>
-              <Icon className={`w-4 h-4 ${tone}`} />
+          <div key={label} className="p-4 sm:p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-neutral-500 truncate">{label}</p>
+              <Icon className={`w-4 h-4 shrink-0 ${tone}`} />
             </div>
-            <span className={`block mt-2 text-3xl font-bold font-mono ${tone}`}>{value}</span>
+            <span className={`block mt-2 text-2xl sm:text-3xl font-semibold font-mono tabular-nums ${tone}`}>{value}</span>
           </div>
         ))}
       </div>
@@ -261,7 +261,7 @@ export const ApplicationsPage = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[680px] text-left text-xs">
               <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="p-3.5 pl-4">Role</th>

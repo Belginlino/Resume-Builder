@@ -136,23 +136,23 @@ export const SettingsPage = () => {
             <span>Appearance & Theme</span>
           </h2>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
               onClick={() => setTheme('light')}
-              className={`flex-1 p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all ${theme === 'light' ? 'border-neutral-900 bg-neutral-100 text-neutral-900 dark:border-white dark:bg-neutral-800 dark:text-white ring-1 ring-neutral-900 dark:ring-white' : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'light' ? 'border-neutral-900 bg-neutral-100 text-neutral-900 dark:border-white dark:bg-neutral-800 dark:text-white ring-1 ring-neutral-900 dark:ring-white' : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
             >
               <Sun className="w-4 h-4 text-amber-500" />
-              <span>Light Mode</span>
+              <span>Light mode</span>
             </button>
 
             <button
               type="button"
               onClick={() => setTheme('dark')}
-              className={`flex-1 p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all ${theme === 'dark' ? 'border-neutral-900 bg-neutral-100 text-neutral-900 dark:border-white dark:bg-neutral-800 dark:text-white ring-1 ring-neutral-900 dark:ring-white' : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'dark' ? 'border-neutral-900 bg-neutral-100 text-neutral-900 dark:border-white dark:bg-neutral-800 dark:text-white ring-1 ring-neutral-900 dark:ring-white' : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
             >
               <Moon className="w-4 h-4 text-indigo-400" />
-              <span>Dark Mode</span>
+              <span>Dark mode</span>
             </button>
           </div>
         </div>
