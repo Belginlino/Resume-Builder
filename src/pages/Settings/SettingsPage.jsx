@@ -90,48 +90,48 @@ export const SettingsPage = () => {
     <div className="space-y-8 max-w-3xl pb-16">
       
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           Account & Application Settings
         </h1>
-        <p className="text-xs text-neutral-500 mt-1">Manage your profile, theme mode, ATS preferences, and data privacy.</p>
+        <p className="text-xs text-slate-500 mt-1">Manage your profile, theme mode, ATS preferences, and data privacy.</p>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
         
         {/* Profile Details */}
-        <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-            <User className="w-4 h-4 text-neutral-500" />
+        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <User className="w-4 h-4 text-slate-500" />
             <span>Profile Details</span>
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="settings-display-name" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Display Name</label>
+              <label htmlFor="settings-display-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Display Name</label>
               <input
                 id="settings-display-name"
                 type="text"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label htmlFor="settings-email" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Email Address</label>
+              <label htmlFor="settings-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
               <input
                 id="settings-email"
                 type="email"
                 disabled
                 value={user?.email || 'alex.morgan@example.com'}
-                className="w-full px-3 py-2 border border-neutral-200 dark:border-neutral-800 rounded-lg text-xs bg-neutral-100 dark:bg-neutral-800/40 text-neutral-500 cursor-not-allowed"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-xs bg-slate-100 dark:bg-slate-800/40 text-slate-500 cursor-not-allowed"
               />
             </div>
           </div>
         </div>
 
         {/* Theme & Appearance */}
-        <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Sun className="w-4 h-4 text-amber-500" />
             <span>Appearance & Theme</span>
           </h2>
@@ -140,7 +140,7 @@ export const SettingsPage = () => {
             <button
               type="button"
               onClick={() => setTheme('light')}
-              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'light' ? 'border-neutral-900 bg-neutral-100 text-neutral-900 dark:border-white dark:bg-neutral-800 dark:text-white ring-1 ring-neutral-900 dark:ring-white' : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'light' ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-white dark:bg-slate-800 dark:text-white ring-1 ring-indigo-600 dark:ring-indigo-400' : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
             >
               <Sun className="w-4 h-4 text-amber-500" />
               <span>Light mode</span>
@@ -149,7 +149,7 @@ export const SettingsPage = () => {
             <button
               type="button"
               onClick={() => setTheme('dark')}
-              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'dark' ? 'border-neutral-900 bg-neutral-100 text-neutral-900 dark:border-white dark:bg-neutral-800 dark:text-white ring-1 ring-neutral-900 dark:ring-white' : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+              className={`flex-1 p-3.5 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${theme === 'dark' ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-white dark:bg-slate-800 dark:text-white ring-1 ring-indigo-600 dark:ring-indigo-400' : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
             >
               <Moon className="w-4 h-4 text-indigo-400" />
               <span>Dark mode</span>
@@ -158,31 +158,31 @@ export const SettingsPage = () => {
         </div>
 
         {/* ATS Preferences */}
-        <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-neutral-500" />
+        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-slate-500" />
             <span>ATS Builder Preferences</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="settings-default-role" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Default Target Role</label>
+              <label htmlFor="settings-default-role" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Default Target Role</label>
               <input
                 id="settings-default-role"
                 type="text"
                 value={defaultRole}
                 onChange={(e) => setDefaultRole(e.target.value)}
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
-              <label htmlFor="settings-default-template" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Default Resume Template</label>
+              <label htmlFor="settings-default-template" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Default Resume Template</label>
               <select
                 id="settings-default-template"
                 value={defaultTemplate}
                 onChange={(e) => setDefaultTemplate(e.target.value)}
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               >
                 {demoTemplates.map(t => (
                   <option key={t.id} value={t.id}>{t.name} (ATS Safe)</option>
@@ -193,29 +193,29 @@ export const SettingsPage = () => {
         </div>
 
         {/* AI Writing Provider */}
-        <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" />
                 <span>AI Writing Provider</span>
               </h2>
-              <p className="text-xs text-neutral-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 Power the summary and bullet generators with your own AI key. Without a key, resumebuild uses truthful offline templates.
               </p>
             </div>
-            <span className={`self-start text-[10px] font-semibold px-2 py-1 rounded-full ${aiLive ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300'}`}>
+            <span className={`self-start text-[10px] font-semibold px-2 py-1 rounded-full ${aiLive ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
               {aiLive ? 'Live AI ready' : 'Offline templates'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Provider</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Provider</label>
               <select
                 value={aiProvider}
                 onChange={(e) => handleAiProviderChange(e.target.value)}
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               >
                 {Object.values(AI_PROVIDERS).map((provider) => (
                   <option key={provider.id} value={provider.id}>{provider.label}</option>
@@ -225,40 +225,40 @@ export const SettingsPage = () => {
 
             {aiProvider !== 'offline' && (
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Model</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Model</label>
                 <input
                   type="text"
                   value={aiModel}
                   onChange={(e) => { setAiModel(e.target.value); setAiTestState('idle'); }}
                   placeholder={AI_PROVIDERS[aiProvider]?.defaultModel || 'Model name'}
-                  className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
                 />
               </div>
             )}
 
             {aiProvider !== 'offline' && (
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">API Key</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">API Key</label>
                 <input
                   type="password"
                   value={aiApiKey}
                   onChange={(e) => { setAiApiKey(e.target.value); setAiTestState('idle'); }}
                   autoComplete="off"
                   placeholder="Stored locally in this browser"
-                  className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
                 />
               </div>
             )}
 
             {aiProvider === 'custom' && (
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Base URL</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Base URL</label>
                 <input
                   type="url"
                   value={aiBaseUrl}
                   onChange={(e) => { setAiBaseUrl(e.target.value); setAiTestState('idle'); }}
                   placeholder="https://your-endpoint/v1"
-                  className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
                 />
               </div>
             )}
@@ -270,7 +270,7 @@ export const SettingsPage = () => {
             </p>
           )}
           {aiProvider === 'custom' && (
-            <p className="text-[11px] text-neutral-500">
+            <p className="text-[11px] text-slate-500">
               Your proxy must forward requests to the provider and return CORS headers.
             </p>
           )}
@@ -281,7 +281,7 @@ export const SettingsPage = () => {
                 type="button"
                 onClick={handleTestAi}
                 disabled={aiTestState === 'testing' || !aiApiKey.trim() || !aiModel.trim()}
-                className="px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 disabled:opacity-50 flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 flex items-center gap-1.5"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${aiTestState === 'testing' ? 'animate-spin' : ''}`} />
                 <span>{aiTestState === 'testing' ? 'Testing...' : 'Test Connection'}</span>
@@ -313,19 +313,19 @@ export const SettingsPage = () => {
             </div>
           )}
 
-          <p className="text-[11px] text-neutral-500 flex items-start gap-1.5">
+          <p className="text-[11px] text-slate-500 flex items-start gap-1.5">
             <KeyRound className="w-3.5 h-3.5 mt-0.5 shrink-0" />
             <span>Your key stays in this browser and is sent only to the provider you choose. For shared or production deployments, proxy AI calls through a backend instead.</span>
           </p>
         </div>
 
         {/* Privacy & Danger Zone */}
-        <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-rose-200 dark:border-rose-950 space-y-4">
+        <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-rose-200 dark:border-rose-950 space-y-4">
           <h2 className="text-sm font-bold text-rose-700 flex items-center gap-2">
             <Trash2 className="w-4 h-4" />
             <span>Privacy & Data Controls</span>
           </h2>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-slate-500">
             Uploaded resumes and parsing history are private to your user account.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -351,7 +351,7 @@ export const SettingsPage = () => {
         <button
           type="submit"
           disabled={savingSettings}
-          className="px-5 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold hover:bg-neutral-800 disabled:opacity-60 flex items-center gap-2 shadow-xs"
+          className="px-5 py-2.5 bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white rounded-lg text-xs font-semibold hover:bg-slate-800 disabled:opacity-60 flex items-center gap-2 shadow-xs"
         >
           <Save className="w-4 h-4" />
           <span>{savingSettings ? 'Saving...' : 'Save Preferences'}</span>

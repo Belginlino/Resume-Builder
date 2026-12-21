@@ -173,22 +173,22 @@ export const JobMatcher = () => {
       
       {/* Title */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           Job Description Matcher & Keyword Gap Analysis
         </h1>
-        <p className="text-xs text-neutral-500 mt-1">
+        <p className="text-xs text-slate-500 mt-1">
           Compare your resume against target job postings to calculate match scores, detect missing skills, and tailor your profile.
         </p>
       </div>
 
       {/* Input Form */}
-      <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4">
+      <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Target Role Parameters</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Target Role Parameters</span>
           <button
             type="button"
             onClick={handleLoadSampleJob}
-            className="text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white font-medium flex items-center gap-1.5"
+            className="text-xs text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Load Sample Job (Stripe)</span>
@@ -198,13 +198,13 @@ export const JobMatcher = () => {
         <form onSubmit={handleMatchSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="sm:col-span-2 lg:col-span-1">
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Select Resume to Match
               </label>
               <select
                 value={selectedResumeId}
                 onChange={(e) => setSelectedResumeId(e.target.value)}
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
               >
                 {resumes.map(r => (
                   <option key={r.id} value={r.id}>{r.name} ({r.targetRole || 'General'})</option>
@@ -213,7 +213,7 @@ export const JobMatcher = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Target Role Title
               </label>
               <input
@@ -221,12 +221,12 @@ export const JobMatcher = () => {
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="Senior Frontend Engineer"
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Company Name
               </label>
               <input
@@ -234,13 +234,13 @@ export const JobMatcher = () => {
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder="Stripe, Vercel, Google, etc."
-                className="w-full px-3 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Job Description Text
             </label>
             <textarea
@@ -249,7 +249,7 @@ export const JobMatcher = () => {
               value={jobDescriptionText}
               onChange={(e) => setJobDescriptionText(e.target.value)}
               placeholder="Paste the full job posting description here..."
-              className="w-full p-3 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none"
+              className="w-full p-3 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none"
             />
           </div>
 
@@ -257,7 +257,7 @@ export const JobMatcher = () => {
             <button
               type="submit"
               disabled={matching}
-              className="px-5 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors flex items-center gap-2 disabled:opacity-60"
+              className="px-5 py-2.5 bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white rounded-lg text-xs font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors flex items-center gap-2 disabled:opacity-60"
             >
               <Cpu className="w-4 h-4" />
               <span>{matching ? 'Calculating match...' : 'Calculate job match'}</span>
@@ -265,7 +265,7 @@ export const JobMatcher = () => {
             <button
               type="button"
               onClick={() => navigate(`/resume-builder/${selectedResumeId}`)}
-              className="px-4 py-2.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-lg text-xs font-medium hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors flex items-center gap-2"
+              className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-2"
             >
               <Edit3 className="w-4 h-4" />
               <span>Open in builder</span>
@@ -279,30 +279,30 @@ export const JobMatcher = () => {
         <div className="space-y-6">
           
           {/* Main Score Banner */}
-          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-1 text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start gap-2">
-                <Building className="w-4 h-4 text-neutral-400 shrink-0" />
-                <span className="text-xs font-medium text-neutral-500">{jobData.company || 'Stripe'}</span>
+                <Building className="w-4 h-4 text-slate-400 shrink-0" />
+                <span className="text-xs font-medium text-slate-500">{jobData.company || 'Stripe'}</span>
               </div>
-              <h2 className="text-xl font-semibold text-neutral-900 dark:text-white">
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
                 {jobData.jobTitle || 'Senior Frontend Engineer'} match report
               </h2>
             </div>
 
-            <div className="flex items-center justify-center gap-4 bg-neutral-50 dark:bg-neutral-800/60 p-4 rounded-xl border border-neutral-200 dark:border-neutral-700 w-full lg:w-auto">
+            <div className="flex items-center justify-center gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700 w-full lg:w-auto">
               <div className="text-center">
-                <span className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-white">
+                <span className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white">
                   {jobData.matchScore}%
                 </span>
-                <span className="block text-[11px] text-neutral-500 font-mono">Weighted match</span>
+                <span className="block text-[11px] text-slate-500 font-mono">Weighted match</span>
               </div>
             </div>
           </div>
 
           {/* Breakdown bars */}
-          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <h3 className="text-xs font-medium text-neutral-500">Match category breakdown</h3>
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 className="text-xs font-medium text-slate-500">Match category breakdown</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               {[
                 { label: 'Required Skills (35%)', val: jobData.scoreBreakdown?.skills ?? 0 },
@@ -311,13 +311,13 @@ export const JobMatcher = () => {
                 { label: 'Responsibilities (15%)', val: jobData.scoreBreakdown?.responsibilities ?? 0 },
                 { label: 'Education (5%)', val: jobData.scoreBreakdown?.education ?? 0 },
               ].map((item, idx) => (
-                <div key={idx} className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
-                  <div className="flex justify-between text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                <div key={idx} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                  <div className="flex justify-between text-[11px] font-medium text-slate-700 dark:text-slate-300">
                     <span className="truncate">{item.label}</span>
-                    <span className="font-mono text-neutral-900 dark:text-white font-semibold">{item.val}%</span>
+                    <span className="font-mono text-slate-900 dark:text-white font-semibold">{item.val}%</span>
                   </div>
-                  <div className="w-full bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full overflow-hidden">
-                    <div className="bg-neutral-900 dark:bg-white h-full" style={{ width: `${item.val}%` }}></div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-indigo-600 dark:bg-indigo-400 h-full" style={{ width: `${item.val}%` }}></div>
                   </div>
                 </div>
               ))}
@@ -328,14 +328,14 @@ export const JobMatcher = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* Matching Skills */}
-            <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-3">
+            <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-600 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>You Match Well On ({(jobData.matchingSkills || []).length})</span>
               </h3>
               <div className="flex flex-wrap gap-2">
                 {(jobData.matchingSkills || []).length === 0 ? (
-                  <p className="text-xs text-neutral-500">No matched skills detected yet — run the match against this job description.</p>
+                  <p className="text-xs text-slate-500">No matched skills detected yet — run the match against this job description.</p>
                 ) : (
                   (jobData.matchingSkills || []).map((skill, idx) => (
                     <span key={idx} className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-300 text-xs font-medium">
@@ -347,7 +347,7 @@ export const JobMatcher = () => {
             </div>
 
             {/* Missing Skills */}
-            <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-3">
+            <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
                   <AlertCircle className="w-4 h-4" />
@@ -395,14 +395,14 @@ export const JobMatcher = () => {
           </div>
 
           {/* Tailored Cover Letter Generator */}
-          <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
+          <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <span>Application Letter Generator</span>
                 </h3>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-slate-500">
                   Builds a letter from your real resume facts and this job match. Nothing is invented.
                 </p>
               </div>
@@ -410,7 +410,7 @@ export const JobMatcher = () => {
                 <select
                   value={letterTone}
                   onChange={(e) => setLetterTone(e.target.value)}
-                  className="px-2.5 py-2 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-white"
+                  className="px-2.5 py-2 border border-slate-300 dark:border-slate-800 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
                   aria-label="Letter tone"
                 >
                   {COVER_LETTER_TONES.map((tone) => (
@@ -420,7 +420,7 @@ export const JobMatcher = () => {
                 <button
                   onClick={handleGenerateTailoredPitch}
                   disabled={generatingTailored}
-                  className="px-3.5 py-2 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-lg text-xs font-semibold hover:bg-neutral-800 flex items-center gap-1.5 shadow-xs disabled:opacity-60"
+                  className="px-3.5 py-2 bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white rounded-lg text-xs font-semibold hover:bg-slate-800 flex items-center gap-1.5 shadow-xs disabled:opacity-60"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   <span>{generatingTailored ? 'Generating...' : 'Generate Letter'}</span>
@@ -429,21 +429,21 @@ export const JobMatcher = () => {
             </div>
 
             {tailoredText && (
-              <div className="space-y-3 p-4 rounded-xl bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-700/60">
-                <div className="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-700 text-xs font-semibold">
+              <div className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">
+                <div className="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold">
                   <div className="flex items-center gap-2">
                     <span>Tailored Cover Letter</span>
                     {letterMeta && (
                       <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
                         letterMeta.provider === 'live'
                           ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-neutral-200 text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300'
+                          : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
                       }`}>
                         {letterMeta.provider === 'live' ? `Live AI · ${letterMeta.providerLabel}` : 'Offline template'}
                       </span>
                     )}
                     {letterMeta?.wordCount ? (
-                      <span className="text-[10px] text-neutral-400 font-normal">{letterMeta.wordCount} words</span>
+                      <span className="text-[10px] text-slate-400 font-normal">{letterMeta.wordCount} words</span>
                     ) : null}
                   </div>
                   <div className="flex items-center gap-3">
@@ -453,21 +453,21 @@ export const JobMatcher = () => {
                         setCopied(true);
                         setTimeout(() => setCopied(false), 2000);
                       }}
-                      className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+                      className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
                     >
                       {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copied ? 'Copied' : 'Copy'}</span>
                     </button>
                     <button
                       onClick={handleDownloadLetter}
-                      className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+                      className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download .txt</span>
                     </button>
                   </div>
                 </div>
-                <pre className="text-xs font-sans text-neutral-800 dark:text-neutral-200 whitespace-pre-wrap leading-relaxed">
+                <pre className="text-xs font-sans text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
                   {tailoredText}
                 </pre>
               </div>
@@ -475,13 +475,13 @@ export const JobMatcher = () => {
           </div>
 
           {/* Recommended Improvements */}
-          <div className="p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          <div className="p-6 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Recommended Resume Adjustments
             </h3>
-            <div className="space-y-2 text-xs text-neutral-800 dark:text-neutral-200">
+            <div className="space-y-2 text-xs text-slate-800 dark:text-slate-200">
               {(jobData.recommendations || []).map((rec, idx) => (
-                <div key={idx} className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 flex items-start gap-2">
+                <div key={idx} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex items-start gap-2">
                   <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                   <span>{rec}</span>
                 </div>
