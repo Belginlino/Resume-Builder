@@ -79,7 +79,7 @@ html.dark .a4-page [class*="dark:hover:bg-"] {
   filter: none !important;
   opacity: 1 !important;
   position: relative;
-  z-index: 9999;
+  z-index: 1;
 }
 
 .a4-page h1,
