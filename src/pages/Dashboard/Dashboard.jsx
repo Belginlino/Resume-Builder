@@ -262,20 +262,20 @@ export const Dashboard = () => {
           </p>
 
           {[
-            { label: 'ATS Compatibility', score: latestAnalysis?.scores?.atsCompatibility ?? 0 },
-            { label: 'Content Quality', score: latestAnalysis?.scores?.contentQuality ?? 0 },
-            { label: 'Keyword Coverage', score: latestAnalysis?.scores?.keywordMatch ?? 0 },
-            { label: 'Formatting Hierarchy', score: latestAnalysis?.scores?.formatting ?? 0 },
-            { label: 'Skills Coverage', score: latestAnalysis?.scores?.skillsCoverage ?? 0 },
+            { label: 'ATS Compatibility', score: latestAnalysis?.scores?.atsCompatibility ?? 0, color: 'bg-[#007BFF]' },
+            { label: 'Content Quality', score: latestAnalysis?.scores?.contentQuality ?? 0, color: 'bg-[#0891B2]' },
+            { label: 'Keyword Coverage', score: latestAnalysis?.scores?.keywordMatch ?? 0, color: 'bg-[#F97316]' },
+            { label: 'Formatting Hierarchy', score: latestAnalysis?.scores?.formatting ?? 0, color: 'bg-[#007BFF]' },
+            { label: 'Skills Coverage', score: latestAnalysis?.scores?.skillsCoverage ?? 0, color: 'bg-[#0891B2]' },
           ].map((item, idx) => (
-            <div key={idx} className="space-y-1">
+            <div key={idx} className="space-y-1.5">
               <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                 <span>{item.label}</span>
-                <span className="font-mono text-slate-900 dark:text-white">{item.score}%</span>
+                <span className="font-mono tabular-nums text-slate-900 dark:text-white">{item.score}%</span>
               </div>
-              <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-slate-100 dark:bg-slate-700/70 h-2 rounded-full overflow-hidden">
                 <div 
-                  className="bg-[#007BFF] h-full transition-all duration-500"
+                  className={`${item.color} h-full rounded-full transition-[width] duration-500`}
                   style={{ width: `${item.score}%` }}
                 ></div>
               </div>
