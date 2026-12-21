@@ -60,36 +60,36 @@ export const CommandPalette = () => {
         aria-modal="true"
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-2xl max-w-xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl max-w-xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150"
       >
         
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-neutral-200 dark:border-neutral-800">
-          <Search className="w-5 h-5 text-neutral-400 mr-3 shrink-0" />
+        <div className="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
+          <Search className="w-5 h-5 text-slate-400 mr-3 shrink-0" />
           <input
             type="text"
             placeholder="Search resumes, jobs, or commands (e.g. 'Build resume')..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent border-none text-neutral-900 dark:text-white placeholder-neutral-400 text-sm focus:outline-none"
+            className="w-full bg-transparent border-none text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none"
             autoFocus
           />
           <button 
             type="button"
             onClick={() => setIsCommandPaletteOpen(false)}
             aria-label="Close command palette"
-            className="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Results Body */}
-        <div className="max-h-80 overflow-y-auto p-2 divide-y divide-neutral-100 dark:divide-neutral-800">
+        <div className="max-h-80 overflow-y-auto p-2 divide-y divide-slate-100 dark:divide-slate-800">
           {/* Quick Actions */}
           {filteredQuickLinks.length > 0 && (
             <div className="py-2">
-              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Quick Navigation
               </div>
               {filteredQuickLinks.map((item) => {
@@ -99,13 +99,13 @@ export const CommandPalette = () => {
                     key={item.path}
                     type="button"
                     onClick={() => handleSelect(item.path)}
-                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors group"
+                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group"
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className="w-4 h-4 text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-white" />
+                      <Icon className="w-4 h-4 text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white" />
                       <span>{item.label}</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </button>
                 );
               })}
@@ -115,7 +115,7 @@ export const CommandPalette = () => {
           {/* Resumes Match */}
           {filteredResumes.length > 0 && (
             <div className="py-2">
-              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Your Resumes
               </div>
               {filteredResumes.map((res) => (
@@ -123,14 +123,14 @@ export const CommandPalette = () => {
                   key={res.id}
                   type="button"
                   onClick={() => handleSelect(`/resume-builder/${res.id}`)}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <FileText className="w-4 h-4 text-blue-600 shrink-0" />
                     <span className="font-medium truncate">{res.name}</span>
-                    <span className="text-xs text-neutral-400 truncate">({res.targetRole || 'General'})</span>
+                    <span className="text-xs text-slate-400 truncate">({res.targetRole || 'General'})</span>
                   </div>
-                  <span className={`text-xs px-2 py-0.5 rounded font-mono shrink-0 ${typeof res.atsScore === 'number' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'}`}>
+                  <span className={`text-xs px-2 py-0.5 rounded font-mono shrink-0 ${typeof res.atsScore === 'number' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}`}>
                     ATS {res.atsScore ?? '—'}
                   </span>
                 </button>
@@ -139,16 +139,16 @@ export const CommandPalette = () => {
           )}
 
           {filteredQuickLinks.length === 0 && filteredResumes.length === 0 && (
-            <div className="py-8 text-center text-xs text-neutral-500">
+            <div className="py-8 text-center text-xs text-slate-500">
               No commands or resumes match &ldquo;{query}&rdquo;.
             </div>
           )}
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2 bg-neutral-50 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-          <span>Use <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-mono text-[10px] whitespace-nowrap">Ctrl + K</kbd> anytime</span>
-          <span>Press <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-mono text-[10px] whitespace-nowrap">ESC</kbd> to close</span>
+        <div className="px-4 py-2 bg-slate-50 dark:bg-[#111827] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span>Use <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px] whitespace-nowrap">Ctrl + K</kbd> anytime</span>
+          <span>Press <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px] whitespace-nowrap">ESC</kbd> to close</span>
         </div>
       </div>
     </div>

@@ -13,10 +13,10 @@ export const AppLayout = () => {
 
   if (loading) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-[#F8F8F6] text-neutral-900">
+      <div className="h-screen w-full flex items-center justify-center bg-[#F4F6FB] text-slate-900">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-2 border-neutral-300 border-t-neutral-900 rounded-full animate-spin"></div>
-          <span className="text-xs font-mono tracking-wider text-neutral-500 uppercase">Loading Workspace...</span>
+          <div className="w-10 h-10 border-2 border-slate-300 border-t-slate-900 rounded-full animate-spin"></div>
+          <span className="text-xs font-mono tracking-wider text-slate-500 uppercase">Loading Workspace...</span>
         </div>
       </div>
     );
@@ -27,7 +27,7 @@ export const AppLayout = () => {
   }
 
   return (
-    <div className="h-screen w-full flex overflow-hidden bg-[#F8F8F6] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans print:h-auto print:overflow-visible">
+    <div className="h-screen w-full flex overflow-hidden bg-[#F4F6FB] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 font-sans print:h-auto print:overflow-visible">
       {/* Sidebar */}
       <Sidebar
         collapsed={sidebarCollapsed}
