@@ -1,104 +1,148 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   ShieldCheck, 
   ArrowRight, 
   Scan, 
   FileText, 
-  Cpu
+  Cpu,
+  Menu,
+  X
 } from 'lucide-react';
 import { demoTemplates } from '../../data/demoData';
 
 export const LandingPage = () => {
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F8F8F6] text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white">
+    <div className="min-h-screen bg-[#F8F8F6] text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white overflow-x-hidden">
       
       {/* 1. Header Navigation */}
       <header className="sticky top-0 z-40 bg-[#F8F8F6]/90 backdrop-blur-md border-b border-neutral-200/80">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center font-semibold text-sm">
               RB
             </div>
             <span className="font-semibold text-neutral-900 text-base tracking-tight">resumebuild</span>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-600">
-            <a href="#workflow" className="hover:text-neutral-900 transition-colors">How It Works</a>
+          <nav className="hidden lg:flex items-center gap-8 text-xs font-medium text-neutral-600">
+            <a href="#workflow" className="hover:text-neutral-900 transition-colors">How it works</a>
             <a href="#features" className="hover:text-neutral-900 transition-colors">Features</a>
             <a href="#templates" className="hover:text-neutral-900 transition-colors">Templates</a>
             <Link to="/analyzer" className="hover:text-neutral-900 transition-colors">Analyzer</Link>
-            <Link to="/job-matcher" className="hover:text-neutral-900 transition-colors">Job Matcher</Link>
+            <Link to="/job-matcher" className="hover:text-neutral-900 transition-colors">Job matcher</Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
             <Link
               to="/login"
-              className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-200/60 transition-all"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors"
             >
-              Sign In
+              Sign in
             </Link>
             <Link
               to="/dashboard"
-              className="px-4 py-2 rounded-lg text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 transition-all shadow-xs flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 transition-colors flex items-center gap-1.5"
             >
-              <span>Analyze My Resume</span>
+              <span>Open workspace</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden p-2 rounded-lg text-neutral-700 hover:bg-neutral-200/60 transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile / Tablet Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-neutral-200 bg-[#F8F8F6] px-4 sm:px-6 py-4 space-y-3">
+            <nav className="flex flex-col space-y-1 text-sm font-medium text-neutral-700">
+              <a href="#workflow" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-neutral-200/60 transition-colors">How it works</a>
+              <a href="#features" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-neutral-200/60 transition-colors">Features</a>
+              <a href="#templates" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-neutral-200/60 transition-colors">Templates</a>
+              <Link to="/analyzer" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-neutral-200/60 transition-colors">Analyzer</Link>
+              <Link to="/job-matcher" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-lg hover:bg-neutral-200/60 transition-colors">Job matcher</Link>
+            </nav>
+            <div className="flex sm:hidden flex-col gap-2 pt-3 border-t border-neutral-200">
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full text-center px-4 py-2.5 rounded-lg text-xs font-medium border border-neutral-300 bg-white text-neutral-900"
+              >
+                Sign in
+              </Link>
+              <Link
+                to="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full text-center px-4 py-2.5 rounded-lg text-xs font-medium bg-neutral-900 text-white"
+              >
+                Open workspace
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* 2. Hero Section */}
-      <section className="pt-16 pb-20 px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto space-y-6">
+      <section className="pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto space-y-5 sm:space-y-6">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-200/70 border border-neutral-300 text-[11px] font-medium text-neutral-800">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>92% Parsing Reliability Verified Across Greenhouse, Workday & Taleo</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+            <span>Single-column ATS layouts engineered for clean parsing</span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.12]">
             Build a resume that <br className="hidden sm:inline" />
-            gets noticed.
+            passes ATS screening
           </h1>
 
-          <p className="text-base md:text-lg text-neutral-600 leading-relaxed font-normal">
-            Analyze your resume against ATS requirements, optimize keywords, match with targeted job descriptions, and create professionally formatted resumes engineered for modern hiring systems.
+          <p className="text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl mx-auto">
+            Analyze your resume against real job descriptions, close keyword gaps with one-click fixes, and export selectable-text ATS PDFs from one calm workspace.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
+              type="button"
               onClick={() => navigate('/analyzer')}
-              className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-semibold bg-neutral-900 text-white hover:bg-neutral-800 transition-all shadow-sm flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-medium bg-neutral-900 text-white hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
             >
               <Scan className="w-4 h-4" />
-              <span>Analyze Resume</span>
+              <span>Analyze resume</span>
             </button>
             <button
+              type="button"
               onClick={() => navigate('/resume-builder')}
-              className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-semibold bg-white text-neutral-900 border border-neutral-300 hover:bg-neutral-50 transition-all shadow-xs flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-medium bg-white text-neutral-900 border border-neutral-300 hover:bg-neutral-50 transition-colors flex items-center justify-center gap-2"
             >
-              <FileText className="w-4 h-4 text-blue-600" />
-              <span>Build Resume</span>
+              <FileText className="w-4 h-4 text-neutral-600" />
+              <span>Build resume</span>
             </button>
           </div>
         </div>
 
         {/* Realistic Product Preview Mockup */}
-        <div className="mt-14 max-w-5xl mx-auto rounded-xl border border-neutral-300 bg-white p-4 sm:p-6 shadow-xl relative overflow-hidden">
-          <div className="flex items-center justify-between pb-4 mb-4 border-b border-neutral-200">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-rose-400"></div>
-              <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-              <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
-              <span className="ml-2 text-xs font-mono text-neutral-400">resumebuild.app/analyzer/report</span>
+        <div className="mt-12 sm:mt-14 max-w-5xl mx-auto rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm relative overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-neutral-200">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-2.5 h-2.5 rounded-full bg-neutral-300 shrink-0"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-neutral-300 shrink-0"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-neutral-300 shrink-0"></div>
+              <span className="ml-2 text-xs font-mono text-neutral-400 truncate">resumebuild / analyzer / report</span>
             </div>
-            <div className="flex items-center gap-2 text-xs font-medium text-neutral-500">
-              <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[11px]">ATS Score: 84/100</span>
-            </div>
+            <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] tabular-nums shrink-0">
+              ATS score: 84/100
+            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -165,7 +209,7 @@ export const LandingPage = () => {
             <p className="text-2xl font-bold text-neutral-900 mt-1">Four simple steps to your target offer</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
               { num: '01', title: 'Upload', desc: 'Drop your current PDF or DOCX resume for immediate parsing.' },
               { num: '02', title: 'Analyze', desc: 'Scan against 6 ATS parsing metrics and keyword coverage thresholds.' },
@@ -191,7 +235,7 @@ export const LandingPage = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <div className="p-6 rounded-xl bg-white border border-neutral-200 space-y-3">
             <ShieldCheck className="w-6 h-6 text-emerald-600" />
             <h3 className="text-lg font-semibold text-neutral-900">Explainable ATS Scoring</h3>
